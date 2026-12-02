@@ -1,0 +1,20 @@
+{
+  "heatmap": 30,
+  "tree": 22,
+  "swimlane": 18,
+  "sequence": 18,
+  "uml_sequence": 18,
+  "risk_matrix": 18,
+  "gantt": 16,
+  "kanban": 16,
+  "bars_compare": 14,
+  "matrix_compare": 14,
+  "org_chart": 16,
+  "deployment": 16,
+  "architecture_delta": 16,
+  "service_blueprint": 16,
+  "user_journey": 16,
+  "db_schema": 14,
+  "er_diagram": 14,
+  "component_dependency": 14
+}

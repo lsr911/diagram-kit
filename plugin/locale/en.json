@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Diagram Kit",
+    "description": "Render SVG/HTML into 2x PNG locally and run 12 bundled diagram templates (architecture, swimlane, waterfall, timeline, sequence, state machine, matrix, KPI cards, gantt, radar, heatmap) in blue / red / dark themes.",
+    "detail": "docs/DETAIL.md"
+  }
+}

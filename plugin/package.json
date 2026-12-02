@@ -1,0 +1,11 @@
+{
+  "name": "dsh-diagram-kit",
+  "version": "0.2.0",
+  "description": "Render SVG/HTML to 2x PNG and generate 40 editorial-grade technical diagrams (architecture, flows, charts, planning).",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "keywords": ["diagram", "architecture", "svg", "png", "dsh-plugin", "agent-skill", "charts"],
+  "repository": { "type": "git", "url": "https://github.com/lsr911/diagram-kit.git", "directory": "plugin" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,4 @@
+# Mount the Host half: three agent tools (render / list / run template).
+- insert:
+    - id: dsh-diagram-kit
+      name: '@local/dsh-diagram-kit'
