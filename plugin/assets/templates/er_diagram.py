@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 EW, ROW_H, HEAD_H = 280, 26, 38
@@ -36,7 +37,7 @@ def build() -> str:
     for i, (name, fields, x, y) in enumerate(ENTITIES):
         h = HEAD_H + len(fields) * ROW_H + 8
         pos[i] = (x, y, EW, h)
-        s += (f'<rect x="{x}" y="{y}" width="{EW}" height="{h}" rx="8" fill="#FFFFFF" '
+        s += (f'<rect x="{x}" y="{y}" width="{EW}" height="{h}" rx="8" fill="{CARD}" '
               f'stroke="{C["blue"]}" stroke-width="1.8"/>\n')
         s += (f'<rect x="{x}" y="{y}" width="{EW}" height="{HEAD_H}" rx="8" fill="{C["light"]}"/>\n')
         s += text(x + 14, y + 25, name, 14.5, C['dark'], 'bold', 'start')

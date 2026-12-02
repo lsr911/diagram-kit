@@ -18,6 +18,7 @@ from diagram_lib import (C, edge_label, frame, footnote, svg_close, svg_open,  #
 # 顶层先应用 --theme：下面的模块级颜色常量（如 CARDS/STEPS 里的 C[...]）才会跟随主题
 from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
+CARD = C['card']
 
 W, H = 1620, 760
 NW, NH = 210, 78
@@ -65,7 +66,7 @@ def build() -> str:
     s += frame(W, '状态机示例', '节点=状态，边=触发条件；斜向/回环的边显式给折点，避免穿框')
 
     for _, (x, y, title, color) in STATES.items():
-        s += (f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="10" fill="#F8FBFF" '
+        s += (f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="10" fill="{CARD}" '
               f'stroke="{color}" stroke-width="1.8"/>\n')
         s += text(x + NW / 2, y + NH / 2 + 6, title, 15.5, C['dark'], 'bold')
 

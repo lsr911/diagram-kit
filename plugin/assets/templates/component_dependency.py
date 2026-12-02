@@ -14,6 +14,7 @@ from diagram_lib import (C, edge_label, frame, footnote, svg_close, svg_open, te
                          theme_from_argv)  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 780
 NW, NH = 208, 76
@@ -82,7 +83,7 @@ def build() -> str:
                 s += edge_label(corner + 18, (y1 + y2) / 2 + 14, label, 11, anchor='start')
 
     for name, sub, x, y, color in NODES:
-        s += (f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="10" fill="#F8FBFF" '
+        s += (f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="10" fill="{CARD}" '
               f'stroke="{color}" stroke-width="1.8"/>\n')
         s += text(x + NW / 2, y + 32, name, 14.5, C['dark'], 'bold')
         s += text(x + NW / 2, y + 56, sub, 11.5, C['grey'])

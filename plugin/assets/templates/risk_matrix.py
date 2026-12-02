@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1300, 820
 RISKS = [
@@ -65,7 +66,7 @@ def build() -> str:
             dy = (k - (n - 1) / 2) * 46
             w = 168
             s += (f'<rect x="{cx - w / 2}" y="{cy + dy - 18}" width="{w}" height="36" rx="8" '
-                  f'fill="#FFFFFF" stroke="{LEVEL_COLOR[level]}" stroke-width="1.8"/>\n')
+                  f'fill="{CARD}" stroke="{LEVEL_COLOR[level]}" stroke-width="1.8"/>\n')
             s += text(cx - w / 2 + 14, cy + dy + 5, code, 12, LEVEL_COLOR[level], 'bold', 'start')
             s += text(cx - w / 2 + 46, cy + dy + 5, name, 12.5, C['dark'], 'normal', 'start')
 

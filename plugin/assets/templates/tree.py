@@ -12,9 +12,10 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 780
-ROOT = '智能客服问答能力'
+ROOT = '智能问答产品能力'
 B潮汐CHES = [
     ('理解', ['产品识别', '意图澄清', '多轮记忆'], C['blue']),
     ('知识', ['语料管理', '切分与召回', '答案溯源'], C['green']),
@@ -47,7 +48,7 @@ def build() -> str:
         s += (f'<path d="M{W / 2},{root_y + ROOT_H} L{W / 2},{root_y + 60} L{cx},{root_y + 60} '
               f'L{cx},{branch_y}" fill="none" stroke="{color}" stroke-width="1.8"/>\n')
         s += (f'<rect x="{bx}" y="{branch_y}" width="{B潮汐CH_W}" height="{B潮汐CH_H}" rx="8" '
-              f'fill="#F8FBFF" stroke="{color}" stroke-width="1.8"/>\n')
+              f'fill="{CARD}" stroke="{color}" stroke-width="1.8"/>\n')
         s += text(cx, branch_y + 34, bname, 15.5, C['dark'], 'bold')
 
         # 分支 → 叶子
@@ -60,7 +61,7 @@ def build() -> str:
         for li, leaf in enumerate(leaves):
             ly = start_y + li * (LEAF_H + leaf_gap)
             lx = cx - LEAF_W / 2
-            s += (f'<rect x="{lx}" y="{ly}" width="{LEAF_W}" height="{LEAF_H}" rx="8" fill="#FFFFFF" '
+            s += (f'<rect x="{lx}" y="{ly}" width="{LEAF_W}" height="{LEAF_H}" rx="8" fill="{CARD}" '
                   f'stroke="{color}" stroke-width="1.4"/>\n')
             s += text(cx, ly + 29, leaf, 13.5, C['dark'])
 

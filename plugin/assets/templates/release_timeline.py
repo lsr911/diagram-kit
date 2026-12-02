@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 780
 RELEASES = [
@@ -38,13 +39,13 @@ def build() -> str:
         cx = x0 + (x1 - x0) * (i + 0.5) / n
         up = i % 2 == 0
         s += f'<circle cx="{cx}" cy="{AXIS_Y}" r="11" fill="{color}"/>\n'
-        s += f'<circle cx="{cx}" cy="{AXIS_Y}" r="4" fill="#FFFFFF"/>\n'
+        s += f'<circle cx="{cx}" cy="{AXIS_Y}" r="4" fill="{CARD}"/>\n'
 
         card_y = AXIS_Y - CARD_H - 46 if up else AXIS_Y + 46
         s += (f'<line x1="{cx}" y1="{AXIS_Y + (-12 if up else 12)}" x2="{cx}" '
               f'y2="{card_y + (CARD_H if up else 0)}" stroke="{color}" stroke-width="1.6" stroke-dasharray="5 4"/>\n')
         s += (f'<rect x="{cx - CARD_W / 2}" y="{card_y}" width="{CARD_W}" height="{CARD_H}" rx="12" '
-              f'fill="#F8FBFF" stroke="{color}" stroke-width="2"/>\n')
+              f'fill="{CARD}" stroke="{color}" stroke-width="2"/>\n')
         s += f'<rect x="{cx - CARD_W / 2}" y="{card_y}" width="{CARD_W}" height="42" rx="12" fill="{color}" opacity="0.14"/>\n'
         s += text(cx - CARD_W / 2 + 18, card_y + 28, ver, 17, C['dark'], 'bold', 'start')
         s += text(cx + CARD_W / 2 - 18, card_y + 28, date, 12, C['grey'], 'normal', 'end')

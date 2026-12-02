@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1560, 760
 PANEL_W, PANEL_H = 540, 400
@@ -46,7 +47,7 @@ def panel(x0, title, nodes, tint):
     s += text(x0 + 20, PANEL_Y - 12, title, 14.5, C['dark'], 'bold', 'start')
     for name, sub, x, y, color in nodes:
         s += (f'<rect x="{x0 + x}" y="{PANEL_Y + y}" width="{NW}" height="{NH}" rx="8" '
-              f'fill="#FFFFFF" stroke="{color}" stroke-width="1.8"/>\n')
+              f'fill="{CARD}" stroke="{color}" stroke-width="1.8"/>\n')
         s += text(x0 + x + NW / 2, PANEL_Y + y + 30, name, 14, C['dark'], 'bold')
         s += text(x0 + x + NW / 2, PANEL_Y + y + 54, sub, 11, C['grey'])
     return s
@@ -63,7 +64,7 @@ def build() -> str:
     # 变更清单（中间竖条）
     cx = 640
     s += (f'<rect x="{cx}" y="{PANEL_Y}" width="280" height="{PANEL_H}" rx="12" '
-          f'fill="#FFFFFF" stroke="{C["blue"]}" stroke-width="1.6"/>\n')
+          f'fill="{CARD}" stroke="{C["blue"]}" stroke-width="1.6"/>\n')
     s += text(cx + 140, PANEL_Y + 34, '变更清单', 14.5, C['dark'], 'bold')
     color_of = {'add': C['green'], 'del': '#C00000', 'mod': C['orange']}
     tag_of = {'add': '＋', 'del': '－', 'mod': '～'}

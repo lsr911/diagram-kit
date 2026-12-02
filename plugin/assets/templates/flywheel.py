@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1300, 900
 HUB = ('知识飞轮', '每转一圈，语料更准、答案更好')
@@ -62,7 +63,7 @@ def build() -> str:
     # 节点
     for i, (name, sub, color) in enumerate(STEPS):
         x, y = pts[i]
-        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{NODE_R}" fill="#FFFFFF" stroke="{color}" stroke-width="2.2"/>\n'
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{NODE_R}" fill="{CARD}" stroke="{color}" stroke-width="2.2"/>\n'
         s += text(x, y - 6, name, 14.5, C['dark'], 'bold')
         s += text(x, y + 20, sub, 10.5, C['grey'])
         s += text(x, y - NODE_R - 14, f'{i + 1}', 12, color, 'bold')

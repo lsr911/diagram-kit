@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 ROOT = ('质量与效能中心', '统一质量标准 · 共享评测能力')
@@ -48,7 +49,7 @@ def build() -> str:
         cx = 80 + span * i + span / 2
         s += (f'<line x1="{cx}" y1="276" x2="{cx}" y2="{unit_y}" stroke="{C["grey"]}" stroke-width="2"/>\n')
         s += (f'<rect x="{cx - UNIT_W / 2}" y="{unit_y}" width="{UNIT_W}" height="{UNIT_H}" rx="10" '
-              f'fill="#F8FBFF" stroke="{color}" stroke-width="2"/>\n')
+              f'fill="{CARD}" stroke="{color}" stroke-width="2"/>\n')
         s += text(cx, unit_y + 36, name, 16, C['dark'], 'bold')
         s += text(cx, unit_y + 62, owner, 11.5, C['grey'])
         s += text(cx, unit_y + 82, f'{len(items)} 个小组', 10.5, color)
@@ -67,7 +68,7 @@ def build() -> str:
             s += (f'<line x1="{ix + ITEM_W / 2}" y1="{item_y - 20}" x2="{ix + ITEM_W / 2}" '
                   f'y2="{item_y}" stroke="{C["grey"]}" stroke-width="1.6"/>\n')
             s += (f'<rect x="{ix}" y="{item_y}" width="{ITEM_W}" height="{ITEM_H}" rx="8" '
-                  f'fill="#FFFFFF" stroke="{color}" stroke-width="1.4"/>\n')
+                  f'fill="{CARD}" stroke="{color}" stroke-width="1.4"/>\n')
             s += text(ix + ITEM_W / 2, item_y + 28, iname, 13, C['dark'], 'bold')
             s += text(ix + ITEM_W / 2, item_y + 50, iduty, 10.5, C['grey'])
 

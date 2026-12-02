@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1300, 820
 ITEMS = [
@@ -54,7 +55,7 @@ def build() -> str:
         x = PX + PW * effort / 100
         y = PY + PH * (1 - value / 100)
         s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="10" fill="{color}" opacity="0.9"/>\n'
-        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3.4" fill="#FFFFFF"/>\n'
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3.4" fill="{CARD}"/>\n'
         s += text(x + 16, y + 5, name, 12, C['dark'], 'bold', 'start')
 
     s += footnote('说明：价值/工作量先各自打分再落点；一张图 ≤ 8 个事项，否则按主题拆成多张。', W, H)

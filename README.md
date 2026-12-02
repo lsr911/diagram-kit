@@ -8,7 +8,7 @@ drive directly — architecture, flows, sequence, charts, planning — exported 
 > You: “画一张问答系统的技术架构图，深色主题。”
 > Agent: *calls* `diagram_template(c4_context, theme=dark)` → `c4_context-dark.png (1500×820 @2x)`
 
-![Ask for a diagram, get a diagram](examples/agent-demo.gif)
+![Ask for a diagram, get a diagram](examples/diagram-demo.gif)
 
 ## What you can ask for
 

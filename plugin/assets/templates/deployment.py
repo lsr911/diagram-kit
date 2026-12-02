@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1520, 820
 ZONES = [
@@ -58,7 +59,7 @@ def build() -> str:
         y0 = filled[zi]
         filled[zi] += NH + 24
         pos[i] = (x0, y0)
-        s += (f'<rect x="{x0}" y="{y0}" width="{NW}" height="{NH}" rx="9" fill="#FFFFFF" '
+        s += (f'<rect x="{x0}" y="{y0}" width="{NW}" height="{NH}" rx="9" fill="{CARD}" '
               f'stroke="{color}" stroke-width="1.8"/>\n')
         s += text(x0 + NW / 2, y0 + 34, name, 14.5, C['dark'], 'bold')
         s += text(x0 + NW / 2, y0 + 58, sub, 11.5, C['grey'])
