@@ -2,129 +2,103 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Editorial-grade technical diagrams as code — 40 hand-built SVG templates, 3 themes, one command to PNG.**
+**Say it in your agent, get the diagram.** 40 hand-built diagram templates that an AI agent can
+drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
-No Mermaid look. No shadowy gradients. No drag-and-drop. You edit a Python dict, run one command,
-and get a 2× PNG that looks like it belongs in a design-conscious deck.
+> You: “画一张问答系统的技术架构图，深色主题。”
+> Agent: *calls* `diagram_template(c4_context, theme=dark)` → `c4_context-dark.png (1500×820 @2x)`
 
-![Edit a dict, run one command, get a 2× PNG](examples/demo.gif)
+![Ask for a diagram, get a diagram](examples/demo.gif)
 
-![Diagram catalog](examples/00-map.png)
+## What you can ask for
 
----
-
-## Why another diagram tool
-
-Mermaid and PlantUML are great for quick sketches, and terrible for the slide that goes to your VP:
-everything has the same weight, the same grey, the same box. This project takes the opposite bet:
-
-- **Layout is hand-tuned per type.** Each of the 40 templates places every box on purpose.
-- **One accent, two callouts.** Colour means something: green = good, orange = risk, red = blocked.
-- **Labels sit on a white halo**, so a connector can pass behind text without making it unreadable.
-- **Diagrams are source code.** Diffable, reviewable, regenerable — no binary file drift.
-
-## What you get
-
-| | |
+| Say something like | You get |
 |---|---|
-| **40 templates** | architecture, flows, sequence, data charts, planning & decision diagrams |
-| **3 themes** | tech blue, vermilion, dark — semantic colours keep their meaning in all three |
-| **PNG / SVG output** | 2× device scale by default, CJK-friendly font stack, no external assets |
-| **Quality gate** | `check_svg.py`: a11y contract, overflow, diagonal connectors, text-on-line, overlaps, budget, fonts |
-| **Auto-fix** | `check_svg.py --fix` turns diagonals into orthogonal paths, pulls stray text back inside |
-| **Clickable catalog** | `docs/map.html` — search, scenario filters, multi-diagram recipes, three-theme thumbnails |
-| **Agent-ready** | ships as a Claude-style **skill** and a **DSH plugin** with 4 tools |
+| “画一张问答系统的技术架构图，深色主题” | C4 context / layered architecture / deployment topology |
+| “把这份评测结果画成对比图，突出提升幅度” | bar compare + score-structure, waterfall contribution |
+| “帮我做一页汇报方案 PPT 的图：现状、改造、排期” | architecture delta → gantt → risk matrix (a recipe) |
+| “质量问题是从哪来的，画个根因分析” | fishbone, decision tree, sankey |
+| “这次迁移影响哪些服务” | component dependency, architecture delta |
 
-## Install
+Under the hood the agent picks one of **40 templates**, fills a data dict, renders SVG → 2× PNG,
+and lints the result before handing it back.
 
-### As an agent skill
+## Three ways to use it
+
+**1. As a skill (Claude / Codex / any agent that reads `SKILL.md`)**
 
 ```bash
 git clone https://github.com/lsr911/diagram-kit.git
 cp -r diagram-kit/skill ~/.claude/skills/diagram-kit
-python ~/.claude/skills/diagram-kit/scripts/check_env.py   # verifies Python + headless browser
+python ~/.claude/skills/diagram-kit/scripts/check_env.py
 ```
 
-Requirements: Python 3.9+, Chrome / Chromium / Edge (headless). On Linux, install `fonts-noto-cjk`.
+Then just ask. The skill knows which of the 40 types fits which question, what the layout rules are,
+and how to verify the output.
 
-### As a DSH plugin
+**2. As a DSH plugin** — four tools: `diagram_render`, `diagram_templates`, `diagram_template`,
+`diagram_check`; rendering runs the linter automatically (`fail_on_error: true` makes it a gate).
 
 ```bash
-git clone https://github.com/lsr911/diagram-kit.git
-dsh plugin install ./diagram-kit/plugin     # or: Plugins → Add plugin → pick the folder
+dsh plugin install ./diagram-kit/plugin
 ```
 
-Four tools: `diagram_render`, `diagram_templates`, `diagram_template`, `diagram_check`.
-`diagram_render` runs the linter automatically and returns `check: {errors, warnings, passed}`;
-add `fail_on_error: true` to make the lint a hard gate.
+**3. Straight from the command line**
+
+```bash
+python templates/c4_context.py --theme dark     # → c4_context-dark.png (2×)
+python templates/run_all.py --report report.md  # render 40 + quality report
+```
 
 ## The 40 templates
 
-**Architecture & systems** — layered architecture · C4 context · deployment topology · component
-dependency · data-flow (DFD) · event/message flow · architecture delta · service blueprint ·
-database schema · UML class · ER model
+**Architecture** — layered · C4 context · deployment · component dependency · DFD · event flow ·
+architecture delta · service blueprint · DB schema · UML class · ER model
 
-**Behaviour & process** — swimlane · request sequence · UML sequence · state machine · decision
-tree · flywheel · user journey · kanban
+**Behaviour** — swimlane · request sequence · UML sequence · state machine · decision tree ·
+flywheel · user journey · kanban
 
-**Data & charts** — bar compare · grouped bar · waterfall · sankey · line trend · radar ·
-radar + baseline · heatmap · capacity gauge · KPI cards · treemap · funnel · fishbone
+**Data** — bar compare · grouped bar · waterfall · sankey · line trend · radar · radar+baseline ·
+heatmap · capacity gauge · KPI cards · treemap · funnel · fishbone
 
-**Planning & decisions** — timeline · release timeline · gantt · comparison matrix · priority
-matrix · risk matrix · tree · org chart
+**Planning** — timeline · release timeline · gantt · comparison matrix · priority matrix ·
+risk matrix · tree · org chart
 
-## Themes
+## 3 themes, one parameter
 
 ```bash
 python templates/radar.py --theme blue   # default
-python templates/radar.py --theme red    # vermilion, for covers & review decks
-python templates/radar.py --theme dark   # dark background, for projection
+python templates/radar.py --theme red    # vermilion — covers & review decks
+python templates/radar.py --theme dark   # dark background — projection
 ```
 
 ![Themes](examples/05-themes.png)
 
-## Quality gate
+## Quality gate (why the output looks tidy)
 
 ```bash
-python scripts/check_svg.py out/fig1.svg              # 7 rule families, non-zero exit on error
-python scripts/check_svg.py out/*.svg --fix           # auto-repair, then re-check
-python templates/run_all.py --report report.md        # render all 40 + markdown report
+python scripts/check_svg.py out/fig1.svg      # a11y, overflow, diagonals, text-on-line, overlaps, budget, fonts
+python scripts/check_svg.py out/*.svg --fix   # auto-repair, then re-check
 ```
 
-Current state: **40 templates, 0 errors, 0 warnings.**
+Current state: **40 templates, 0 errors, 0 warnings.** Every figure carries a footnote, uses one
+accent colour, and routes connectors orthogonally.
 
-## Making a new template
+## For humans too
 
-```bash
-cp templates/bars_compare.py templates/my_chart.py
-# edit the data dict, then:
-python templates/my_chart.py
-python scripts/check_svg.py templates/my_chart.svg
+Edit the data dict at the top of any template and re-run — no design work needed:
+
+```python
+ROWS = [('Query', 71.0, 94.0), ('Docs', 68.4, 88.0), ('Search', 74.2, 95.0)]
 ```
 
-Register it in `SKILL.md` (§4.1) and `plugin/lib/templates.js`, so agents can discover it.
-
-## Layout rules worth knowing
-
-- Chinese text ≈ `font-size` px per character; canvas ≤ 1500 px for wiki embedding.
-- Orthogonal connectors only; route around boxes with an explicit corridor x/y.
-- Every figure needs a footnote (source / unit / scope) — a diagram must be readable on its own.
-- Legend ≥ 40 px away from the first element; boxes < 42 px wide list values outside.
-
-## Demo catalog
-
-`docs/map.html` is one self-contained file (~3 MB, thumbnails inlined): double-click to open.
-Search, scenario filters (architecture / results / schedule / root cause / experience / trade-offs /
-data model / migration), multi-diagram recipes, three themes, and one-click copy of either the
-generate command or the template's data dict.
+`docs/map.html` is an offline catalog: search, scenario filters, multi-diagram recipes,
+three-theme thumbnails, one-click copy of the command or the data dict.
 
 ## Credits
 
-The design discipline (one accent, deletion over decoration, complexity budget, anti-pattern list)
-was inspired by [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT).
-That project targets self-contained HTML for browsers; this one targets PNG for documents, so the
-renderer, the accessibility layer and the linter are different code.
-
-## License
+Design discipline (single accent, deletion over decoration, complexity budget, anti-patterns)
+inspired by [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT).
+That one targets browser HTML; this one targets PNG for documents.
 
 MIT — see [LICENSE](LICENSE).

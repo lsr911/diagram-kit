@@ -1,11 +1,28 @@
 {
-  "name": "dsh-diagram-kit",
-  "version": "0.2.0",
-  "description": "Render SVG/HTML to 2x PNG and generate 40 editorial-grade technical diagrams (architecture, flows, charts, planning).",
+  "name": "@local/dsh-diagram-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Render diagram-kit SVG/HTML into 2x PNG with the local Edge/Chrome, and run the bundled Python templates.",
   "type": "module",
   "main": "index.js",
-  "license": "MIT",
-  "keywords": ["diagram", "architecture", "svg", "png", "dsh-plugin", "agent-skill", "charts"],
-  "repository": { "type": "git", "url": "https://github.com/lsr911/diagram-kit.git", "directory": "plugin" },
-  "engines": { "node": ">=18" }
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
 }

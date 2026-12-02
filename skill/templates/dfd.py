@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 ENTITIES = [('客户 / 坐席', '提问与反馈', 'E1'), ('运营人员', '语料与标注', 'E2')]
@@ -42,7 +43,7 @@ def build() -> str:
     for i, (name, sub, code) in enumerate(ENTITIES):
         y = 210 + i * 300
         ep[i] = (COL_E, y)
-        s += (f'<rect x="{COL_E}" y="{y}" width="{EW}" height="{EH}" rx="10" fill="#F8FBFF" '
+        s += (f'<rect x="{COL_E}" y="{y}" width="{EW}" height="{EH}" rx="10" fill="{CARD}" '
               f'stroke="{C["blue"]}" stroke-width="2"/>\n')
         s += text(COL_E + 18, y + 28, code, 11, C['grey'], 'bold', 'start')
         s += text(COL_E + EW / 2, y + 38, name, 14.5, C['dark'], 'bold')

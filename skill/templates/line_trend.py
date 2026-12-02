@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 760
 X = ['7 月', '8 月', '9 月', '10 月', '11 月', '12 月']
@@ -47,7 +48,7 @@ def build() -> str:
         pts = ' '.join(f'{x_of(i):.0f},{y_of(v):.0f}' for i, v in enumerate(values))
         s += f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.6"/>\n'
         for i, v in enumerate(values):
-            s += f'<circle cx="{x_of(i):.0f}" cy="{y_of(v):.0f}" r="5" fill="#FFFFFF" stroke="{color}" stroke-width="2.4"/>\n'
+            s += f'<circle cx="{x_of(i):.0f}" cy="{y_of(v):.0f}" r="5" fill="{CARD}" stroke="{color}" stroke-width="2.4"/>\n'
             if show:
                 s += text(x_of(i), y_of(v) - 14, f'{v:g}', 12, color, 'bold')
 

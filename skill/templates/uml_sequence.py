@@ -15,6 +15,7 @@ from diagram_lib import (C, edge_label, frame, footnote, svg_close, svg_open, te
                          theme_from_argv)  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 ACTORS = ['客户端', 'API 网关', '问答服务', '知识库', '兜底模型']
@@ -51,7 +52,7 @@ def build() -> str:
         x = actor_x(i)
         w = 168
         s += (f'<rect x="{x - w / 2}" y="{ACTOR_Y - 26}" width="{w}" height="52" rx="8" '
-              f'fill="#F8FBFF" stroke="{C["blue"]}" stroke-width="1.8"/>\n')
+              f'fill="{CARD}" stroke="{C["blue"]}" stroke-width="1.8"/>\n')
         s += text(x, ACTOR_Y + 6, name, 14.5, C['dark'], 'bold')
 
     # 生命线

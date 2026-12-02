@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 CW, ROW_H, HEAD_H = 300, 24, 40
@@ -33,7 +34,7 @@ def build() -> str:
     for i, (name, members, x, y, color) in enumerate(CLASSES):
         h = HEAD_H + len(members) * ROW_H + 12
         pos[i] = (x, y, CW, h)
-        s += (f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="6" fill="#FFFFFF" '
+        s += (f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="6" fill="{CARD}" '
               f'stroke="{color}" stroke-width="1.8"/>\n')
         s += f'<rect x="{x}" y="{y}" width="{CW}" height="{HEAD_H}" rx="6" fill="{C["light"]}"/>\n'
         s += text(x + CW / 2, y + 26, name, 14.5, C['dark'], 'bold')
@@ -54,7 +55,7 @@ def build() -> str:
         s += (f'<path d="M{sx},{cy} L{sx},{y_bus} L{tx},{y_bus} L{tx},{py + ph + 10}" '
               f'fill="none" stroke="{C["dark"]}" stroke-width="1.6"/>\n')
         s += (f'<path d="M{tx - 8},{py + ph + 10} L{tx + 8},{py + ph + 10} L{tx},{py + ph} z" '
-              f'fill="#FFFFFF" stroke="{C["dark"]}" stroke-width="1.6"/>\n')
+              f'fill="{CARD}" stroke="{C["dark"]}" stroke-width="1.6"/>\n')
         s += text(tx + 12, y_bus - 6, label, 10.5, C['grey'], 'normal', 'start')
 
     s += footnote('说明：类 ≤ 6 个、每类成员 ≤ 4 行；只画关键方法，构造函数与 getter 省略。', W, H)

@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 COLUMNS = [
@@ -47,7 +48,7 @@ def build() -> str:
             cy = TOP + HEAD_H + 18 + k * (CARD_H + CARD_GAP)
             border = '#C00000' if blocked else C['line']
             s += (f'<rect x="{x}" y="{cy}" width="{COL_W}" height="{CARD_H}" rx="8" '
-                  f'fill="#FFFFFF" stroke="{border}" stroke-width="1.8"/>\n')
+                  f'fill="{CARD}" stroke="{border}" stroke-width="1.8"/>\n')
             s += text(x + 16, cy + 30, title, 13.5, C['dark'], 'normal', 'start')
             s += f'<circle cx="{x + 26}" cy="{cy + 52}" r="11" fill="{C["light"]}"/>\n'
             s += text(x + 26, cy + 56, owner, 11, C['blue'], 'bold')

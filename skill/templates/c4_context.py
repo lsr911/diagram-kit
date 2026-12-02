@@ -14,6 +14,7 @@ from diagram_lib import (C, edge_label, frame, footnote, svg_close, svg_open, te
                          theme_from_argv)  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 820
 SYSTEM = '智能客服平台'
@@ -48,7 +49,7 @@ def build() -> str:
         for i, item in enumerate(items):
             y = top + i * step - NODE_H / 2
             pos[EXTERNAL.index(item)] = (x0, y)
-            s += (f'<rect x="{x0}" y="{y}" width="{NODE_W}" height="{NODE_H}" rx="10" fill="#F8FBFF" '
+            s += (f'<rect x="{x0}" y="{y}" width="{NODE_W}" height="{NODE_H}" rx="10" fill="{CARD}" '
                   f'stroke="{item[3]}" stroke-width="1.8"/>\n')
             s += text(x0 + NODE_W / 2, y + 36, item[0], 14.5, C['dark'], 'bold')
             s += text(x0 + NODE_W / 2, y + 60, item[1], 11.5, C['grey'])

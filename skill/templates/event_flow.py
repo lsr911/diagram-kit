@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 760
 PRODUCERS = [('问答服务', '每轮问答'), ('评测服务', '每批判测'), ('运营后台', '语料变更')]
@@ -38,7 +39,7 @@ def build() -> str:
     for i, (name, sub) in enumerate(PRODUCERS):
         y = 200 + i * 160
         py[i] = y
-        s += (f'<rect x="{PX}" y="{y}" width="{PW}" height="{PH}" rx="10" fill="#F8FBFF" '
+        s += (f'<rect x="{PX}" y="{y}" width="{PW}" height="{PH}" rx="10" fill="{CARD}" '
               f'stroke="{C["blue"]}" stroke-width="1.8"/>\n')
         s += text(PX + PW / 2, y + 32, name, 14.5, C['dark'], 'bold')
         s += text(PX + PW / 2, y + 56, sub, 11.5, C['grey'])
@@ -54,7 +55,7 @@ def build() -> str:
     for i, (name, sub) in enumerate(CONSUMERS):
         y = 200 + i * 160
         cy[i] = y
-        s += (f'<rect x="{CX}" y="{y}" width="{CW}" height="{CH}" rx="10" fill="#F8FBFF" '
+        s += (f'<rect x="{CX}" y="{y}" width="{CW}" height="{CH}" rx="10" fill="{CARD}" '
               f'stroke="{C["orange"]}" stroke-width="1.8"/>\n')
         s += text(CX + CW / 2, y + 32, name, 14.5, C['dark'], 'bold')
         s += text(CX + CW / 2, y + 56, sub, 11.5, C['grey'])

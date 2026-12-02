@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_from_argv  # noqa: E402
 
 theme_from_argv()
+CARD = C['card']
 
 W, H = 1500, 800
 ROOT = ('问答结果异常', '值班第一步：先定位是“答不出”还是“答不对”')
@@ -56,7 +57,7 @@ def build() -> str:
         cx = 80 + col_w * i + col_w / 2
         qw, qh = 300, 76
         s += (f'<line x1="{cx}" y1="{q_y - 34}" x2="{cx}" y2="{q_y}" stroke="{C["grey"]}" stroke-width="1.8"/>\n')
-        s += (f'<rect x="{cx - qw / 2}" y="{q_y}" width="{qw}" height="{qh}" rx="10" fill="#FFFFFF" '
+        s += (f'<rect x="{cx - qw / 2}" y="{q_y}" width="{qw}" height="{qh}" rx="10" fill="{CARD}" '
               f'stroke="{C["blue"]}" stroke-width="1.8"/>\n')
         s += text(cx, q_y + 32, f'判定 {i + 1}', 11, C['grey'], 'bold')
         s += text(cx, q_y + 56, question, 13.5, C['dark'], 'bold')
@@ -66,7 +67,7 @@ def build() -> str:
             s += (f'<line x1="{cx}" y1="{q_y + qh}" x2="{cx}" y2="{ay}" stroke="{color}" '
                   f'stroke-width="1.6" stroke-dasharray="5 4"/>\n')
             aw, ah = 320, 92
-            s += (f'<rect x="{cx - aw / 2}" y="{ay}" width="{aw}" height="{ah}" rx="10" fill="#F8FBFF" '
+            s += (f'<rect x="{cx - aw / 2}" y="{ay}" width="{aw}" height="{ah}" rx="10" fill="{CARD}" '
                   f'stroke="{color}" stroke-width="1.8"/>\n')
             s += text(cx, ay + 32, answer, 13, color, 'bold')
             s += text(cx, ay + 58, action, 11.5, C['grey'])
