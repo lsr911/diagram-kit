@@ -8,7 +8,7 @@
 > 你：「画一张问答系统的技术架构图，深色主题。」
 > Agent：*调用* `diagram_template(c4_context, theme=dark)` → `c4_context-dark.png (1500×820 @2x)`
 
-![说一句话，出图](examples/demo.gif)
+![说一句话，出图](examples/agent-demo.gif)
 
 ## 你可以这样说
 
