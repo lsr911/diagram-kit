@@ -113,6 +113,12 @@ Register it in `SKILL.md` (§4.1) and `plugin/lib/templates.js`, so agents can d
 - Every figure needs a footnote (source / unit / scope) — a diagram must be readable on its own.
 - Legend ≥ 40 px away from the first element; boxes < 42 px wide list values outside.
 
+## Demo catalog
+
+`docs/map.html` is a single self-contained file (~3 MB, all thumbnails inlined): open it by
+double-clicking. It gives you search, scenario filters, multi-diagram recipes, three-theme
+previews, and one-click copy of either the generate command or the template's data dict.
+
 ## Credits
 
 The design discipline (one accent, deletion over decoration, complexity budget, anti-pattern list)
