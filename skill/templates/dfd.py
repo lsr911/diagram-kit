@@ -52,7 +52,7 @@ def build() -> str:
     for i, (code, name, sub) in enumerate(PROCESSES):
         y = 200 + i * 230
         pp[i] = (COL_P, y)
-        s += (f'<rect x="{COL_P}" y="{y}" width="{PW}" height="{PH}" rx="12" fill="#EAF2FB" '
+        s += (f'<rect x="{COL_P}" y="{y}" width="{PW}" height="{PH}" rx="12" fill="{C["light"]}" '
               f'stroke="{C["green"]}" stroke-width="2"/>\n')
         s += text(COL_P + 18, y + 28, code, 11, C['grey'], 'bold', 'start')
         s += text(COL_P + PW / 2, y + 44, name, 15, C['dark'], 'bold')
@@ -61,7 +61,7 @@ def build() -> str:
     for i, (name, sub) in enumerate(STORES):
         y = 200 + i * 230
         sp[i] = (COL_S, y)
-        s += (f'<rect x="{COL_S}" y="{y}" width="{SW}" height="{SH}" rx="4" fill="#FFF9F0" '
+        s += (f'<rect x="{COL_S}" y="{y}" width="{SW}" height="{SH}" rx="4" fill="{C["orange_soft"]}" '
               f'stroke="{C["orange"]}" stroke-width="1.8"/>\n')
         s += (f'<line x1="{COL_S + 16}" y1="{y}" x2="{COL_S + 16}" y2="{y + SH}" '
               f'stroke="{C["orange"]}" stroke-width="1.4"/>\n')

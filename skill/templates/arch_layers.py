@@ -57,7 +57,7 @@ def build() -> str:
             s += box(cx, y, card_w, card_h, label, sub, C['lighter'], color, size=16, sub_size=12)
             if i < len(cards) - 1:
                 s += arrow(cx + card_w + 4, y + card_h / 2, cx + card_w + gap_x - 6, y + card_h / 2,
-                           color, 'arrow', 1.6)
+                           color, width=1.6)
         y += card_h + 36
 
     s += footnote('说明：示例数据，替换 LAYERS 即可复用；层间可再加纵向箭头表示上下游。', W, H)

@@ -26,7 +26,7 @@ RISKS = [
     ('R7', '文档缺失', 1, 1, 'L'),
 ]
 GRID_X, GRID_Y, GRID_W, GRID_H = 230, 170, 720, 540
-LEVEL_COLOR = {'H': '#C00000', 'M': '#C55A11', 'L': '#2E8B57'}
+LEVEL_COLOR = {'H': C['red'], 'M': C['orange'], 'L': C['green']}
 
 
 def build() -> str:
@@ -40,9 +40,9 @@ def build() -> str:
             prob = col + 1          # 1 左 → 3 右
             impact = 3 - row        # 3 上 → 1 下
             score = prob * impact
-            fill = '#FDECEC' if score >= 6 else ('#FDF3E7' if score >= 3 else '#EAF6EE')
+            fill = C['red_soft'] if score >= 6 else (C['orange_soft'] if score >= 3 else C['green_soft'])
             s += (f'<rect x="{GRID_X + col * cell_w}" y="{GRID_Y + row * cell_h}" '
-                  f'width="{cell_w}" height="{cell_h}" fill="{fill}" stroke="#FFFFFF" stroke-width="2"/>\n')
+                  f'width="{cell_w}" height="{cell_h}" fill="{fill}" stroke="{C["bg"]}" stroke-width="2"/>\n')
 
     # 轴标签
     s += text(GRID_X + GRID_W / 2, GRID_Y + GRID_H + 52, '发生概率  →', 14, C['dark'], 'bold')
@@ -72,7 +72,8 @@ def build() -> str:
 
     # 图例
     lx = 1000
-    for i, (label, color) in enumerate((('高（优先处理）', '#C00000'), ('中（计划处理）', '#C55A11'), ('低（观察）', '#2E8B57'))):
+    for i, (label, color) in enumerate((('高（优先处理）', C['red']), ('中（计划处理）', C['orange']),
+                                        ('低（观察）', C['green']))):
         s += f'<rect x="{lx}" y="{200 + i * 40}" width="18" height="14" fill="{color}"/>\n'
         s += text(lx + 26, 212 + i * 40, label, 12.5, C['dark'], 'normal', 'start')
 

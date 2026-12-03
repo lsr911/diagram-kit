@@ -47,7 +47,7 @@ def build() -> str:
     for i, (name, parts, sub) in enumerate(TOPICS):
         y = 190 + i * 160
         ty[i] = y
-        s += (f'<rect x="{TX}" y="{y}" width="{TW}" height="{TH}" rx="42" fill="#EAF2FB" '
+        s += (f'<rect x="{TX}" y="{y}" width="{TW}" height="{TH}" rx="42" fill="{C["light"]}" '
               f'stroke="{C["green"]}" stroke-width="2"/>\n')
         s += text(TX + TW / 2, y + 34, name, 15, C['dark'], 'bold')
         s += text(TX + TW / 2, y + 58, f'{parts} 分区 · {sub}', 11.5, C['grey'])

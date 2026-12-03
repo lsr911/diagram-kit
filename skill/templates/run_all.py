@@ -44,7 +44,9 @@ def main():
 
     check_rc = 0
     if args.check:
-        svgs = [os.path.join(HERE, f'{n}.svg') for n in names]
+        # 主题后缀必须带上：red/dark 产出 <name>-<theme>.svg，漏了就会去 lint 上一轮遗留的蓝色图
+        suffix = '' if args.theme == 'blue' else f'-{args.theme}'
+        svgs = [os.path.join(HERE, f'{n}{suffix}.svg') for n in names]
         svgs = [p for p in svgs if os.path.exists(p)]
         if svgs:
             print('\n质检：')

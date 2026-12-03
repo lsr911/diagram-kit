@@ -28,7 +28,7 @@ SHARE = [('优化前', [(77.0, C['blue'], '#FFFFFF'), (18.0, C['orange'], '#3D2A
 def build() -> str:
     s = svg_open(W, H)
     s += frame(W, '柱状对比 + 堆叠占比示例', '上半区：前后对比柱状图；下半区：分数结构堆叠条')
-    s += legend(900, 108, [('优化前', '#BDD7EE'), ('优化后', C['blue'])])
+    s += legend(900, 108, [('优化前', C['base_bar']), ('优化后', C['blue'])])
 
     base_y, top_y = 470, 170
     lo, hi = 60, 100
@@ -40,11 +40,11 @@ def build() -> str:
 
     x = 200
     for name, before, after in COMPARE:
-        for idx, (val, color) in enumerate(((before, '#BDD7EE'), (after, C['blue']))):
+        for idx, (val, color) in enumerate(((before, C['base_bar']), (after, C['blue']))):
             bh = (val - lo) * scale
             bx = x + idx * 84
             s += f'<rect x="{bx}" y="{base_y - bh:.1f}" width="72" height="{bh:.1f}" fill="{color}"/>\n'
-            s += text(bx + 36, base_y - bh - 10, f'{val:.1f}%', 13.5, color, 'bold')
+            s += text(bx + 36, base_y - bh - 10, f'{val:.1f}%', 13.5, C['dark'], 'bold')
         s += text(x + 80, base_y + 28, name, 16, C['dark'], 'bold')
         s += text(x + 80, base_y + 50, f'+{after - before:.1f}pt', 12.5, C['green'], 'bold')
         x += 232
