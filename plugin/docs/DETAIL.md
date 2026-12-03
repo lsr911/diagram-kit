@@ -26,3 +26,29 @@
 
 共 40 种：架构（分层/C4/部署/依赖/数据流/事件流…）、行为（泳道/时序/状态机/决策树）、
 数据（柱状/瀑布/桑基/趋势/雷达/热力/树图…）、规划（时间轴/甘特/矩阵/风险/看板/旅程）。
+
+
+## Schema safety
+
+DSH validates tool output schemas against a restricted JSON Schema subset. The rule that bit us:
+
+> **every `type: "object"` node must declare `additionalProperties: true|false` explicitly.**
+
+Miss one and `defineTool()` throws `JsonSchemaError` while the plugin registers its tools, which
+surfaces as *"new session fails"* — the plugin takes the whole agent creation down with it.
+
+What this plugin does about it:
+
+- every object schema declares `additionalProperties` (strict `false` for our fixed shapes);
+- `check` is `oneOf [null, {…}]`, because the linter can be switched off;
+- `diagram_template` declares `log`, which the runtime always returns;
+- `apply()` catches registration failures and degrades to "no tools" with a warning instead of
+  letting the exception escape — a plugin must never break the host session.
+
+Two checks ship with the plugin:
+
+```bash
+node tools/check-schema.mjs   # authoring rules + the exact shapes the tools return
+node tools/smoke-tools.mjs    # loads the plugin against a stub SDK; also proves a broken
+                              # schema degrades instead of throwing
+```

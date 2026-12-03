@@ -23,6 +23,31 @@ Requires Python 3.9+ and a headless Chrome/Chromium/Edge.
 
 `diagram_render` runs the linter automatically; pass `fail_on_error: true` to make it a hard gate.
 
+## Schema safety
+
+DSH validates tool output schemas against a restricted JSON Schema subset. The rule that bit us:
+
+> **every `type: "object"` node must declare `additionalProperties: true|false` explicitly.**
+
+Miss one and `defineTool()` throws `JsonSchemaError` while the plugin registers its tools, which
+surfaces as *"new session fails"* — the plugin takes the whole agent creation down with it.
+
+What this plugin does about it:
+
+- every object schema declares `additionalProperties` (strict `false` for our fixed shapes);
+- `check` is `oneOf [null, {…}]`, because the linter can be switched off;
+- `diagram_template` declares `log`, which the runtime always returns;
+- `apply()` catches registration failures and degrades to "no tools" with a warning instead of
+  letting the exception escape — a plugin must never break the host session.
+
+Two checks ship with the plugin:
+
+```bash
+node tools/check-schema.mjs   # authoring rules + the exact shapes the tools return
+node tools/smoke-tools.mjs    # loads the plugin against a stub SDK; also proves a broken
+                              # schema degrades instead of throwing
+```
+
 ## Templates
 
 40 types across architecture, behaviour, data charts and planning — see

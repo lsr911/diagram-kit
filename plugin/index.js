@@ -34,7 +34,23 @@ const RENDER_OUTPUT = {
     height: { type: 'integer', required: true },
     scale: { type: 'number', required: true },
     bytes: { type: 'integer', required: true },
-    check: { type: 'object' },
+    // 质检结果：跳过质检时为 null，否则是一个固定形状的对象。
+    // DSH 的 schema 子集要求每个 object 节点显式声明 additionalProperties。
+    check: {
+      oneOf: [
+        { type: 'null', const: null },
+        {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            errors: { type: 'integer', required: true },
+            warnings: { type: 'integer', required: true },
+            passed: { type: 'boolean', required: true },
+            note: { type: 'string' },
+          },
+        },
+      ],
+    },
   },
 };
 
@@ -43,7 +59,18 @@ const LIST_OUTPUT = {
   additionalProperties: false,
   properties: {
     themes: { type: 'array', required: true, items: { type: 'string' } },
-    templates: { type: 'array', required: true, items: { type: 'object' } },
+    templates: {
+      type: 'array',
+      required: true,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: { type: 'string', required: true },
+          description: { type: 'string', required: true },
+        },
+      },
+    },
   },
 };
 
@@ -65,6 +92,7 @@ const TEMPLATE_OUTPUT = {
     template: { type: 'string', required: true },
     theme: { type: 'string', required: true },
     png: { type: 'string', required: true },
+    log: { type: 'string', required: true },
   },
 };
 
@@ -229,22 +257,48 @@ function registerTools(agentCtx) {
   return disposers;
 }
 
+/**
+ * Plugins must never break the host session: a tool definition that violates DSH's
+ * schema subset throws while registering, and letting that escape would abort agent
+ * creation (the "new session fails" symptom). Catch it, report it once, keep going.
+ */
+function reportFailure(ctx, error) {
+  const message = `[dsh-diagram-kit] tools disabled: ${error?.message ?? String(error)}`;
+  try {
+    const logger = typeof ctx.logger === 'function' ? ctx.logger('dsh-diagram-kit') : undefined;
+    if (typeof logger?.warn === 'function') logger.warn(message);
+    else console.warn(message);
+  } catch {
+    console.warn(message);
+  }
+}
+
 export function apply(ctx) {
   ctx.on('agent/created', (...eventArgs) => {
-    const agent = eventArgs[0]?.agent;
-    if (!agent || typeof agent.ctx?.tools?.register !== 'function') return;
-    if (!isRootAgent(ctx, agent)) return;
-    agent.ctx.effect(() => {
-      const disposers = registerTools(agent.ctx);
-      return () => {
-        for (const dispose of disposers) {
-          try {
-            dispose();
-          } catch {
-            /* already disposed */
-          }
+    try {
+      const agent = eventArgs[0]?.agent;
+      if (!agent || typeof agent.ctx?.tools?.register !== 'function') return;
+      if (!isRootAgent(ctx, agent)) return;
+      agent.ctx.effect(() => {
+        let disposers = [];
+        try {
+          disposers = registerTools(agent.ctx);
+        } catch (error) {
+          reportFailure(ctx, error);
+          return () => {};
         }
-      };
-    }, 'dsh-diagram-kit.tools()');
+        return () => {
+          for (const dispose of disposers) {
+            try {
+              dispose();
+            } catch {
+              /* already disposed */
+            }
+          }
+        };
+      }, 'dsh-diagram-kit.tools()');
+    } catch (error) {
+      reportFailure(ctx, error);
+    }
   });
 }
