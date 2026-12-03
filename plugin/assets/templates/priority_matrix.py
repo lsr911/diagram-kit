@@ -32,10 +32,10 @@ def build() -> str:
 
     # 四象限底色与名称
     quads = [
-        (PX, PY, '高价值 · 低投入\n先做（Quick Win）', '#E8F5EC'),
-        (PX + PW / 2, PY, '高价值 · 高投入\n立项排期', '#FDF3E7'),
-        (PX, PY + PH / 2, '低价值 · 低投入\n顺手补', '#F3F7FD'),
-        (PX + PW / 2, PY + PH / 2, '低价值 · 高投入\n暂不做', '#FDECEC'),
+        (PX, PY, '高价值 · 低投入\n先做（Quick Win）', C['green_soft']),
+        (PX + PW / 2, PY, '高价值 · 高投入\n立项排期', C['orange_soft']),
+        (PX, PY + PH / 2, '低价值 · 低投入\n顺手补', C['lighter']),
+        (PX + PW / 2, PY + PH / 2, '低价值 · 高投入\n暂不做', C['red_soft']),
     ]
     for x, y, label, fill in quads:
         s += f'<rect x="{x}" y="{y}" width="{PW / 2}" height="{PH / 2}" fill="{fill}"/>\n'

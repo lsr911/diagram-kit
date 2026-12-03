@@ -3,5 +3,11 @@ __pycache__/
 .DS_Store
 node_modules/
 *.svg
+!plugin/icon.svg
 skill/templates/*.png
+plugin/assets/templates/*.png
+plugin/assets/templates/*.svg
 !examples/*.png
+.tmp/
+out/
+skill/check-report*.md

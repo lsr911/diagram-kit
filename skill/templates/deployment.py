@@ -40,7 +40,7 @@ def build() -> str:
     s += frame(W, '部署拓扑图示例', '按网络分区摆放节点，标出实例数与关键链路；适合架构评审与容量评估')
 
     for name, x, y, w, h, color in ZONES:
-        s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#FAFCFF" '
+        s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{C["lighter"]}" '
               f'stroke="{color}" stroke-width="1.6" stroke-dasharray="7 5"/>\n')
         s += text(x + 20, y + 32, name, 15, color, 'bold', 'start')
 

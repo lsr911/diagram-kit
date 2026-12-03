@@ -1,0 +1,39 @@
+name: Bug 报告 / Bug report
+description: 渲染、质检、插件或文档出问题
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 期望发生什么，实际发生了什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. python templates/radar.py --theme dark
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: 把 `python scripts/check_env.py` 的输出贴上来（会隐藏隐私路径）
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错 / 截图
+      render: text
+    validations:
+      required: false

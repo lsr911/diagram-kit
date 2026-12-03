@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
 import re
@@ -28,7 +29,7 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 
 
 def parse_size(svg: str):
-    m = re.match(r'<svg\b[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', svg)
+    m = re.match(r'<svg\b[^>]*(?<![-\w])width="([\d.]+)"[^>]*(?<![-\w])height="([\d.]+)"', svg)
     if m:
         return float(m.group(1)), float(m.group(2))
     m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
@@ -68,7 +69,7 @@ def texts(svg: str):
             mm = re.search(rf'\b{name}="(-?[\d.]+)"', a)
             return float(mm.group(1)) if mm else default
         size = num('font-size', 13)
-        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'middle'])[1]
+        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'start'])[1]
         out.append((num('x'), num('y'), size, anchor, body))
     return out
 
@@ -108,7 +109,7 @@ def fix_svg(svg: str) -> tuple[str, list[str]]:
             return float(mm.group(1)) if mm else default
         x, y = num('x'), num('y')
         size = num('font-size', 13)
-        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'middle'])[1]
+        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'start'])[1]
         tw = text_width(clean, size)
         left = x - tw / 2 if anchor == 'middle' else (x - tw if anchor == 'end' else x)
         new_x, new_y = x, y
@@ -139,7 +140,7 @@ def fix_svg(svg: str) -> tuple[str, list[str]]:
             mm = re.search(rf'\b{name}="(-?[\d.]+)"', a)
             return float(mm.group(1)) if mm else default
         size = num('font-size', 13)
-        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'middle'])[1]
+        anchor = (re.search(r'text-anchor="(\w+)"', a) or [None, 'start'])[1]
         x, y = num('x'), num('y')
         tw = text_width(body, size)
         left = x - tw / 2 if anchor == 'middle' else (x - tw if anchor == 'end' else x)
@@ -311,6 +312,60 @@ def budget_for(path: str, default: int = 12) -> int:
     return _budgets().get(stem, default)
 
 
+def _luminance(hex_color: str) -> float:
+    """相对亮度（0=黑，1=白），用于判断某个色块在深色底上会不会糊成白斑。"""
+    h = hex_color.lstrip('#')
+    if len(h) != 6:
+        return 0.0
+    def channel(c: str) -> float:
+        v = int(c, 16) / 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = channel(h[0:2]), channel(h[2:4]), channel(h[4:6])
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def dark_canvas_fills(svg: str) -> list[tuple[str, float, float]]:
+    """深色画布上的浅色填充块：返回 [(色值, 面积占比, 亮度), ...]。
+
+    只有"第一块 rect 同时占满 ≥60% 画布且亮度 < 0.2"才认为画布是深色——
+    否则一张白底图只要页头是深色色带，就会被误判成深色主题。
+    面积 < 2000px² 的（图例点、连线标签底衬）不算，避免误报。
+    """
+    first = re.search(r'<rect\b[^>]*>', svg)
+    if not first:
+        return []
+    tag = first.group(0)
+    fm = re.search(r'\bfill="(#[0-9A-Fa-f]{6})"', tag)
+    wm = re.search(r'(?<![-\w])width="([\d.]+)"', tag)
+    hm = re.search(r'(?<![-\w])height="([\d.]+)"', tag)
+    if not (fm and wm and hm):
+        return []
+    W, H = parse_size(svg)
+    canvas = max(W * H, 1)
+    bg_area = float(wm.group(1)) * float(hm.group(1))
+    if bg_area < 0.6 * canvas or _luminance(fm.group(1)) >= 0.2:
+        return []
+    out, seen = [], set()
+    for m in re.finditer(r'<rect\b[^>]*>', svg):
+        tag = m.group(0)
+        fm = re.search(r'\bfill="(#[0-9A-Fa-f]{6})"', tag)
+        wm = re.search(r'(?<![-\w])width="([\d.]+)"', tag)
+        hm = re.search(r'(?<![-\w])height="([\d.]+)"', tag)
+        if not (fm and wm and hm):
+            continue
+        area = float(wm.group(1)) * float(hm.group(1))
+        if area < 2000:
+            continue
+        color = fm.group(1).upper()
+        if color in seen:
+            continue
+        lum = _luminance(color)
+        if lum > 0.55:
+            seen.add(color)
+            out.append((color, area / canvas, lum))
+    return out
+
+
 def check(path: str, max_nodes: int | None = None) -> list[tuple[str, str]]:
     svg = open(path, encoding='utf-8').read()
     W, H = parse_size(svg)
@@ -374,6 +429,12 @@ def check(path: str, max_nodes: int | None = None) -> list[tuple[str, str]]:
     if 'Noto Sans CJK' not in svg and 'Microsoft YaHei' not in svg:
         problems.append(('warn', '未声明中文字体回退链（Linux 上可能出方块）'))
 
+    # 5.5 深色主题：浅色填充块（多为模板里硬编码的浅色字面量，换成主题令牌即可）
+    for color, ratio, lum in dark_canvas_fills(svg):
+        problems.append(
+            ('warn', f'深色底上用了浅色填充 {color}（面积 {ratio:.2%}）—— 改用 C[\'card\'] / '
+                     f'C[\'lighter\'] / C[\'red_soft\'] 等主题令牌，否则深色版会糊成白斑'))
+
     # 6. 盒子重叠
     for i in range(len(bs)):
         for j in range(i + 1, len(bs)):
@@ -404,7 +465,23 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     errors = warns = 0
-    for path in args.files:
+
+    # 自己展开通配符：Windows PowerShell 不对原生命令做 glob 展开，
+    # 直接收到 "templates/*.svg" 会让 open() 报 OSError 22（bash 里却正常）。
+    paths, seen = [], set()
+    for pattern in args.files:
+        matches = sorted(glob.glob(pattern)) if any(ch in pattern for ch in '*?[') else [pattern]
+        if not matches:
+            print(f'没有匹配的文件：{pattern}')
+            errors += 1
+            continue
+        for p in matches:
+            key = os.path.abspath(p)
+            if key not in seen:
+                seen.add(key)
+                paths.append(p)
+
+    for path in paths:
         if args.fix:
             src = open(path, encoding='utf-8').read()
             fixed, notes = fix_svg(src)

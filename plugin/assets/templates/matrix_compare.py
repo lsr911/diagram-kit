@@ -55,7 +55,7 @@ def build() -> str:
     y = y0 + 56
     for r, row in enumerate(ROWS):
         label, cells = row[0], list(row[1:])
-        fill = '#F4F8FD' if r % 2 == 0 else C['white']
+        fill = C['row_alt'] if r % 2 == 0 else C['card']
         s += rect(x0, y, sum(COL_W), ROW_H, fill, C['line'], 0, 1)
         s += text(x0 + 24, y + ROW_H / 2 + 6, label, 14.5, C['dark'], 'bold', 'start')
         x = x0 + COL_W[0]

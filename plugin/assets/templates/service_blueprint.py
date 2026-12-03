@@ -43,7 +43,7 @@ def build() -> str:
     for r, (row_name, values, _) in enumerate(ROWS):
         y = TOP + r * ROW_H
         s += (f'<rect x="{LEFT - 190}" y="{y + 6}" width="170" height="40" rx="6" '
-              f'fill="{C["lighter"] if r < VISIBLE_LINE_AFTER else "#F7F8FA"}" stroke="{C["line"]}"/>\n')
+              f'fill="{C["row_alt"] if r < VISIBLE_LINE_AFTER else C["card"]}" stroke="{C["line"]}"/>\n')
         s += text(LEFT - 105, y + 32, row_name, 13, C['dark'], 'bold')
         for i, v in enumerate(values):
             cx = LEFT + i * COL_W + (COL_W - 14) / 2

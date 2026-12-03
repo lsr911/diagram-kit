@@ -63,7 +63,7 @@ def build() -> str:
     # 节点
     for i, (name, v) in enumerate(LEFT):
         y, h = lpos[i]
-        s += f'<rect x="{COL_L}" y="{y:.1f}" width="{NODE_W}" height="{h:.1f}" rx="4" fill="{C["dark"]}"/>\n'
+        s += f'<rect x="{COL_L}" y="{y:.1f}" width="{NODE_W}" height="{h:.1f}" rx="4" fill="{C["deep"]}"/>\n'
         s += text(COL_L - 16, y + h / 2 + 5, name, 14.5, C['dark'], 'bold', 'end')
         s += text(COL_L - 16, y + h / 2 + 26, f'{v}', 12, C['grey'], 'normal', 'end')
     for i, (name, v) in enumerate(RIGHT):

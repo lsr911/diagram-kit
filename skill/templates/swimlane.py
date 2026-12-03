@@ -53,7 +53,7 @@ def build() -> str:
 
     for idx, name in enumerate(LANES):
         y = LANE_TOP + idx * LANE_H
-        s += rect(LANE_X, y, LANE_W, LANE_H, '#F4F8FD' if idx % 2 == 0 else C['white'], C['line'], rx=0, sw=1)
+        s += rect(LANE_X, y, LANE_W, LANE_H, C['row_alt'] if idx % 2 == 0 else C['card'], C['line'], rx=0, sw=1)
         s += text(80, y + 30, name, 15, C['dark'], 'bold', 'start')
 
     for lane, col, label, color in TASKS:

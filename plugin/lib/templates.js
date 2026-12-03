@@ -11,8 +11,11 @@ export const TEMPLATES = join(ASSETS, 'templates');
 const DESCRIPTIONS = {
   arch_layers: '分层架构图（层标题 + 每层卡片 + 层内箭头）',
   swimlane: '泳道流程图（角色 × 阶段）',
+  flowchart: '通用流程图（起止 + 处理 + 判定菱形分支）',
   bars_compare: '柱状对比 + 堆叠占比条',
   waterfall: '瀑布图（起点 → 各贡献项 → 终点）',
+  pareto: '帕累托图（降序柱 + 累计占比线，标出关键少数）',
+  slope: '斜率图（改造前后同一指标的变化）',
   timeline: '竖向时间轴（里程碑 / 优化历程）',
   sequence: '链路时序（步骤 + 耗时 + 问题标注）',
   state_machine: '状态机（显式边路径，不穿框）',
