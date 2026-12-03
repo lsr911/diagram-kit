@@ -1,0 +1,55 @@
+name: 新图型请求 / New diagram type
+description: 想要 diagram-kit 里还没有的图型
+title: "[diagram] "
+labels: ["type/diagram-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提之前先看一眼 `skill/SKILL.md` 的速查表（43 个图型）和 `docs/map.html`，
+        很多需求用现有图型换个数据就能满足。
+
+  - type: input
+    id: name
+    attributes:
+      label: 图型名称
+      placeholder: 例如：帕累托图 / 事件风暴 / RACI 矩阵
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 典型场景
+      description: 什么会上用、解决什么问题；能给一个真实例子最好
+      placeholder: 例如：季度质量复盘，要说明"80% 的问题来自 3 类原因"
+    validations:
+      required: true
+
+  - type: textarea
+    id: shape
+    attributes:
+      label: 输入数据形状
+      description: 用文字或伪代码描述数据，越具体越好
+      placeholder: |
+        ROWS = [('原因', 38), ('原因', 27), ...]   # 数量，脚本自动降序 + 累计占比
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考样例
+      description: 截图 / 链接 / 论文图都行（注意别直接照搬别人的设计）
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: 验收标准（我们会按这个收）
+      options:
+        - label: 三套主题（blue / red / dark）都能出图
+        - label: "`python scripts/check_svg.py xxx.svg --strict` 为 0 error / 0 warn"
+        - label: 图上有脚注（口径/来源/单位）
+        - label: "`python tools/check_registry.py` 通过"

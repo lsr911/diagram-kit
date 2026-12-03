@@ -61,7 +61,7 @@ diagram-kit/
 │   ├── render_svg.py        # SVG/HTML → PNG（Edge/Chrome headless，2x）
 │   ├── svg_a11y.py          # 无障碍契约注入（role/title/desc）
 │   └── check_svg.py         # 自动质检：越界/斜线/重叠/预算/字体
-├── templates/               # 40 个可直接跑的模板（见下方速查表）
+├── templates/               # 43 个可直接跑的模板（见下方速查表）
 └── references/
     └── style-guide.md       # 完整规范 + 常见返工点 + Word/Wiki 插图尺寸
 ```
@@ -72,8 +72,11 @@ diagram-kit/
 |---|---|---|
 | 分层架构、能力分层 | `arch_layers.py` | 层标题 + 每层 N 张卡片，层内横向箭头 |
 | 角色 × 阶段的任务分工 | `swimlane.py` | 四泳道六阶段，`TASKS` 一个元组一张卡 |
+| 通用流程（含判定分支） | `flowchart.py` | 起止胶囊 + 处理卡 + 判定菱形，分支左右分开、连线正交 |
 | 改造前后对比（柱状 + 堆叠） | `bars_compare.py` | 上：分组柱状；下：堆叠占比条 + 右侧数值列 |
 | 提升拆解（起点→贡献项→终点） | `waterfall.py` | 单段贡献 = 变化 × 权重 |
+| 关键少数（帕累托） | `pareto.py` | 降序柱 + 累计占比线，80% 线标出先动手的几类 |
+| 前后变化（斜率图） | `slope.py` | 左右两轴、一线一指标；只强调最大提升与最大回退 |
 | 里程碑 / 优化历程 | `timeline.py` | 竖向时间轴，4~7 条事件 |
 | 接口链路 / 兜底时序（带耗时） | `sequence.py` | 左侧时间 + 步骤卡，右侧问题说明 |
 | 状态流转（识别→检索→兜底→话术） | `state_machine.py` | 边路径**显式给折点**，避免穿框 |
@@ -111,7 +114,8 @@ diagram-kit/
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
-模板总数 40 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表。
+模板总数 43 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
+同时在**仓库根**跑 `python tools/check_registry.py`，确认五处注册（模板 / 插件描述表 / 本表 / 文档计数 / 离线目录）一致。
 
 ## 4.2 主题（换肤）
 
@@ -127,13 +131,15 @@ diagram-kit/
 
 ```powershell
 python templates\arch_layers.py --theme red     # 输出 arch_layers-red.png
-python templates\run_all.py --theme dark        # 批量：12 个模板全出深色版
+python templates\run_all.py --theme dark        # 批量：43 个模板全出深色版
 ```
 
 要点：
 1. **主题在脚本顶层就应用**（模板里 `_theme_from_argv()` 写在 import 之后），保证模块级颜色常量也跟随；
 2. `use_theme()` 是**原地更新** `C`，所以 `from diagram_lib import C` 的模板不会拿到旧配色；
 3. 自己写新图时：颜色一律取 `C['blue'] / C['dark'] / C['light'] / C['line'] / C['bg']`，不要硬编码色值；
+   语义浅色底用 `C['red_soft'] / C['orange_soft'] / C['green_soft'] / C['base_bar']`（风险格、告警带、基线柱），
+   深色实心块用 `C['deep']`；**不要用 `C['dark']` 当填充色**，它在深色主题里是文字白，会变成白块；
 4. 语义色（绿=正向、橙=风险、红=阻断）在三套主题里都保留，只换主色与底色。
 
 ## 4.3 跨机器兼容（Windows / macOS / Linux，含旧版 Chrome）
@@ -229,8 +235,9 @@ s += edge_label(632, 300, '识别成功', 11.5, anchor='start')  # 放线右侧
 质检的“文字压线”规则认得这层白底，不会误报。裸 `text()` 放线上仍会被判 warn。
 
 ### 图型地图（给同事看的两份）
-- `docs-plugin-showcase/43-map.png`：竖版海报，可插 Word / 发群；
-- `docs-plugin-showcase/图型地图.html`：单文件可点版，40 张缩略图内联，支持搜索、点开看大图、复制命令。
+- `examples/00-map.png`：竖版海报，可插 Word / 发群；
+- `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令
+  （离线目录是生成物：模板新增后需在装有 Edge/Chrome 的机器上重新生成）。
 
 ### 自动质检（渲染后自动跑）
 ```bash
@@ -240,7 +247,8 @@ python scripts/check_svg.py out/fig1.svg --fix     # 自动修斜线与越界文
 python templates/run_all.py --fix                  # 批量渲染 + 自动修复（有 error 返回 1）
 ```
 检查项：无障碍契约、内容越界、斜线连接、**文字压在连线上**、盒子重叠（含容器包含例外）、
-盒子数量预算、中文字体回退。文字压线判定会跳过被不透明盒子盖住的文字，并忽略浅色网格线，
+盒子数量预算、中文字体回退、**深色底上的浅色填充块**（会把深色版糊成白斑）。
+文字压线判定会跳过被不透明盒子盖住的文字，并忽略浅色网格线，
 避免把“标签贴在坐标轴上方”误判成缺陷。
 
 批量报告：`python templates/run_all.py --report check-report.md` 会输出一张“文件 / 结果 / 明细”的
