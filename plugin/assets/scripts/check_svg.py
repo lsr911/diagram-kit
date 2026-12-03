@@ -327,19 +327,28 @@ def _luminance(hex_color: str) -> float:
 def dark_canvas_fills(svg: str) -> list[tuple[str, float, float]]:
     """深色画布上的浅色填充块：返回 [(色值, 面积占比, 亮度), ...]。
 
-    第一块 rect 是画布底色；底色亮度 < 0.2 视为深色主题。
+    只有"第一块 rect 同时占满 ≥60% 画布且亮度 < 0.2"才认为画布是深色——
+    否则一张白底图只要页头是深色色带，就会被误判成深色主题。
     面积 < 2000px² 的（图例点、连线标签底衬）不算，避免误报。
     """
-    first = re.search(r'<rect\b[^>]*\bfill="(#[0-9A-Fa-f]{6})"', svg)
-    if not first or _luminance(first.group(1)) >= 0.2:
+    first = re.search(r'<rect\b[^>]*>', svg)
+    if not first:
+        return []
+    tag = first.group(0)
+    fm = re.search(r'\bfill="(#[0-9A-Fa-f]{6})"', tag)
+    wm = re.search(r'(?<![-\w])width="([\d.]+)"', tag)
+    hm = re.search(r'(?<![-\w])height="([\d.]+)"', tag)
+    if not (fm and wm and hm):
         return []
     W, H = parse_size(svg)
     canvas = max(W * H, 1)
+    bg_area = float(wm.group(1)) * float(hm.group(1))
+    if bg_area < 0.6 * canvas or _luminance(fm.group(1)) >= 0.2:
+        return []
     out, seen = [], set()
     for m in re.finditer(r'<rect\b[^>]*>', svg):
         tag = m.group(0)
         fm = re.search(r'\bfill="(#[0-9A-Fa-f]{6})"', tag)
-        # (?<![-\w]) 是必须的：\bwidth 会命中 stroke-width，把描边宽度当成矩形宽度
         wm = re.search(r'(?<![-\w])width="([\d.]+)"', tag)
         hm = re.search(r'(?<![-\w])height="([\d.]+)"', tag)
         if not (fm and wm and hm):
