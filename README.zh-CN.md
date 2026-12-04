@@ -70,7 +70,7 @@ python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 ![架构演进](examples/04-architecture-delta.png)
 
 浏览全部：`docs/map.html`（离线单文件，三主题缩略图 + 一键复制数据字典）。它是生成物——
-新增模板后需在有 Edge/Chrome 的机器上重新生成，`tools/check_registry.py` 会在它落后时告警。
+`python tools/build_catalog.py` 重建（`--check` 只检查是否落后，不渲染）。
 
 ![图型地图](examples/00-map.png)
 
