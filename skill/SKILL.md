@@ -115,7 +115,9 @@ diagram-kit/
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
 模板总数 43 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
-同时在**仓库根**跑 `python tools/check_registry.py`，确认五处注册（模板 / 插件描述表 / 本表 / 文档计数 / 离线目录）一致。
+再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
+`python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
+手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
 ## 4.2 主题（换肤）
 
 内置三套配色，全部模板通用：

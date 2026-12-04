@@ -28,16 +28,17 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
    ```
 4. **Register it in the same commit** — `check_registry.py` fails loudly if you forget one:
    - `skill/templates/your_type.py` (source of truth) and its copy under `plugin/assets/templates/`
-   - `plugin/lib/templates.js` → `DESCRIPTIONS`
+   - `tools/catalog_meta.py` → display name, group, scene tags, search keywords **and the
+     plugin description** (`DESC`); the plugin's description table and the catalog are both
+     generated from this file
    - `skill/SKILL.md` → the scenario table
-   - `tools/catalog_meta.py` → display name, group, scene tags, search keywords
    - every README / `plugin/docs/DETAIL.md` that states the template count
-5. **Regenerate the offline catalog** (needs Edge/Chrome; it embeds 3-theme thumbnails):
+5. **Regenerate the two generated artifacts**:
    ```bash
-   python tools/build_catalog.py
+   python tools/gen_descriptions.py     # plugin/lib/templates.js
+   python tools/build_catalog.py        # docs/map.html (needs Edge/Chrome; --only your_type is faster)
    ```
-   `python tools/build_catalog.py --check` tells you whether it is stale; `--only your_type`
-   re-renders just that one and reuses the rest.
+   `--check` on either script tells you whether it is stale without writing anything.
 6. **Demo material (optional but welcome)**:
    ```bash
    python tools/make_demo_gif.py --mode themes --templates radar,bars_compare

@@ -99,20 +99,26 @@ def compare_dirs(src: Path, dst: Path, label: str, rep: Report) -> None:
 
 
 def check_js_descriptions(names: list[str], rep: Report) -> None:
-    path = ROOT / 'plugin' / 'lib' / 'templates.js'
-    text = path.read_text(encoding='utf-8')
-    block = re.search(r'const DESCRIPTIONS = \{(.*?)\n\};', text, re.S)
-    if not block:
-        rep.error('plugin/lib/templates.js: 找不到 DESCRIPTIONS 常量')
+    """插件描述表由 tools/gen_descriptions.py 从 catalog_meta.DESC 生成，这里核对没被手改。"""
+    try:
+        import gen_descriptions as gd  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        rep.error(f'import tools/gen_descriptions.py 失败：{exc}')
         return
-    keys = set(re.findall(r'^\s{2}([a-z0-9_]+):', block.group(1), re.M))
-    missing, extra = sorted(set(names) - keys), sorted(keys - set(names))
-    if missing:
-        rep.error(f'plugin/lib/templates.js: 缺 {len(missing)} 个描述 {missing}')
-    if extra:
-        rep.error(f'plugin/lib/templates.js: 多出 {len(extra)} 个无效键 {extra}（模板已删？）')
-    if not (missing or extra):
-        rep.ok(f'plugin/lib/templates.js: 描述表覆盖 {len(keys)} 个模板')
+    path = gd.TARGET
+    if not path.exists():
+        rep.error('plugin/lib/templates.js 不存在')
+        return
+    text = path.read_text(encoding='utf-8')
+    try:
+        expected = gd.transform(text)
+    except SystemExit as exc:              # DESC 与 CARDS 对不上
+        rep.error(f'tools/catalog_meta.py 的 DESC 与 CARDS 不一致：{exc}')
+        return
+    if expected != text:
+        rep.error('plugin/lib/templates.js 的描述表过期：python tools/gen_descriptions.py')
+        return
+    rep.ok(f'plugin/lib/templates.js: {len(names)} 条描述由 catalog_meta 生成')
 
 
 def check_skill_table(names: list[str], rep: Report) -> None:
