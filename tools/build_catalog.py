@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import ast
 import base64
+import hashlib
 import importlib
 import io
 import json
@@ -48,6 +49,16 @@ THEMES = ('blue', 'red', 'dark')
 
 def template_names() -> list[str]:
     return sorted(p.stem for p in TEMPLATES.glob('*.py') if p.stem != 'run_all')
+
+
+def source_hash(stem: str) -> str:
+    """模板源码指纹（12 位）：让 --check 能发现"只改了 build()、缩略图没重建"。
+
+    按**文本**（read_text 会把 CRLF 归一成 LF）而不是原始字节算：
+    否则 Windows 工作区与 Linux CI 检出同一提交会得到不同指纹，页面永远"落后"。
+    """
+    text = (TEMPLATES / f'{stem}.py').read_text(encoding='utf-8')
+    return hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]
 
 
 # ---------- 数据字典 ----------
@@ -196,10 +207,13 @@ def card_html(stem: str, title: str, group_color: str, group_tint: str,
     mime = thumb.get('mime', 'image/jpeg')
     key = ' '.join([stem, title, *scenes, *kw])
     blue = thumb.get('blue', '')
+    # data-src 是模板源码指纹：--check 复用页面里的旧缩略图重算，
+    # 只有这个字段能把"改了 build() 但没重建目录"暴露出来（重算文本会变）。
+    src = source_hash(stem)
     return (
         f'      <button class="card" data-key="{key}" data-title="{title}"\n'
         f'              data-cmd="python templates/{stem}.py" data-stem="{stem}"\n'
-        f'              data-mime="{mime}" data-b="{blue}"\n'
+        f'              data-src="{src}" data-mime="{mime}" data-b="{blue}"\n'
         f'              data-r="{thumb.get("red", "")}" data-d="{thumb.get("dark", "")}"\n'
         f'              style="--c:{group_color};--t:{group_tint}">\n'
         f'        <img class="thumb" alt="{title} 示例" data-t="blue" '
