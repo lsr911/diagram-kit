@@ -30,9 +30,15 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
    - `skill/templates/your_type.py` (source of truth) and its copy under `plugin/assets/templates/`
    - `plugin/lib/templates.js` → `DESCRIPTIONS`
    - `skill/SKILL.md` → the scenario table
+   - `tools/catalog_meta.py` → display name, group, scene tags, search keywords
    - every README / `plugin/docs/DETAIL.md` that states the template count
-   - `docs/map.html` is a **generated** artifact; regenerate it if you have Chrome (see below)
-5. **Demo material (optional but welcome)**:
+5. **Regenerate the offline catalog** (needs Edge/Chrome; it embeds 3-theme thumbnails):
+   ```bash
+   python tools/build_catalog.py
+   ```
+   `python tools/build_catalog.py --check` tells you whether it is stale; `--only your_type`
+   re-renders just that one and reuses the rest.
+6. **Demo material (optional but welcome)**:
    ```bash
    python tools/make_demo_gif.py --mode themes --templates radar,bars_compare
    ```

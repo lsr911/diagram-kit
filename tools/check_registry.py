@@ -20,7 +20,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -160,24 +162,35 @@ def check_counts(names: list[str], rep: Report) -> None:
 
 
 def check_catalog(names: list[str], rep: Report) -> None:
-    """docs/map.html 是生成物（内联缩略图，要靠本机 Chrome 才能重建），落后只记 warn。
+    """docs/map.html 是生成物（内联缩略图），用 build_catalog.py --check 比对。
 
-    PR 里不该因为"没装浏览器"就拦人，所以普通 CI 跑非 strict；
-    每周定时任务用 --strict 把这条漂移暴露出来。
+    重建需要本机 Edge/Chrome，所以这里只报 warn：PR 不该因为"没装浏览器"被拦，
+    但会明确给出可执行的修复命令。每周定时任务会把它当失败跑一次。
     """
-    path = ROOT / 'docs' / 'map.html'
-    if not path.exists():
-        rep.warn('docs/map.html 不存在，跳过离线目录检查')
+    script = ROOT / 'tools' / 'build_catalog.py'
+    if not script.exists():
+        rep.warn('tools/build_catalog.py 不存在，跳过离线目录检查')
         return
-    text = path.read_text(encoding='utf-8')
-    block = re.search(r'const SNIPS = \{(.*?)\};', text, re.S)
-    keys = set(re.findall(r'"([a-z0-9_]+)"\s*:', block.group(1))) if block else set()
-    missing = sorted(set(names) - keys)
-    if missing:
-        rep.warn(f'docs/map.html: 离线目录落后，缺 {len(missing)} 个 {missing}；'
-                 f'需在装有 Edge/Chrome 的机器上重建（见 CONTRIBUTING.md「Demo material」）')
-    else:
-        rep.ok(f'docs/map.html: 离线目录覆盖 {len(keys)} 个模板')
+    env = dict(os.environ, PYTHONIOENCODING='utf-8')   # Windows 管道默认 cp1252，中文会炸
+    try:
+        proc = subprocess.run([sys.executable, str(script), '--check'],
+                              capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', env=env)
+    except OSError as exc:
+        rep.warn(f'离线目录检查没跑起来：{exc}')
+        return
+    out = (proc.stdout or '') + (proc.stderr or '')
+    if proc.returncode == 0:
+        rep.ok('docs/map.html: 离线目录与模板一致')
+        return
+    detail = ' '.join(line.strip() for line in out.splitlines() if line.strip())
+    # 元数据缺项 / 重复 / 多余属于"注册漏了"，跟目录过期是两件事，修复命令也不同
+    if any(key in detail for key in ('catalog_meta.py 缺', '重复条目', '已删除的模板', '分组不在')):
+        rep.error(f'tools/catalog_meta.py 与模板不一致：{detail[:260]}'
+                  f'  修复：在 catalog_meta.py 里补/删条目后跑 python tools/build_catalog.py')
+        return
+    rep.warn(f'docs/map.html 落后：{detail[:260]}'
+             f'  修复：python tools/build_catalog.py（需 Edge/Chrome）')
 
 
 def main(argv: list[str] | None = None) -> int:

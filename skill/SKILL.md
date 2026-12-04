@@ -116,7 +116,6 @@ diagram-kit/
 
 模板总数 43 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
 同时在**仓库根**跑 `python tools/check_registry.py`，确认五处注册（模板 / 插件描述表 / 本表 / 文档计数 / 离线目录）一致。
-
 ## 4.2 主题（换肤）
 
 内置三套配色，全部模板通用：
@@ -237,7 +236,7 @@ s += edge_label(632, 300, '识别成功', 11.5, anchor='start')  # 放线右侧
 ### 图型地图（给同事看的两份）
 - `examples/00-map.png`：竖版海报，可插 Word / 发群；
 - `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令
-  （离线目录是生成物：模板新增后需在装有 Edge/Chrome 的机器上重新生成）。
+  （生成物：`python tools/build_catalog.py` 重建；`--check` 只校验是否落后，元数据在 `tools/catalog_meta.py`）。
 
 ### 自动质检（渲染后自动跑）
 ```bash

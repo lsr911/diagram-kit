@@ -5,13 +5,17 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # 每周巡检离线目录：它是生成物（内联 129 张缩略图），重建要本机 Edge/Chrome，
+  # PR 里不该因此拦人，所以放在定时任务里用 --check 抓漂移。
+  schedule:
+    - cron: '0 1 * * 1'
 
 permissions:
   contents: read
 
 # 注意：`check_registry.py --strict` 会把"离线目录 docs/map.html 落后"算失败。
-# 重建目录需要本机 Edge/Chrome，而仓库里还没有 build_catalog 脚本，所以 CI 只跑非 strict
-# （该告警仍在 PR 输出里可见）；等生成脚本落地后再加定时 strict 巡检。
+# 重建需要本机 Edge/Chrome，所以普通 CI 只跑非 strict（该告警仍在输出里可见）；
+# 每周的 catalog 任务负责把漂移变红，修复命令：python tools/build_catalog.py
 
 # 连续 push 时只保留最新一轮：渲染 job 要几分钟，旧的那轮没人看
 concurrency:
@@ -39,6 +43,18 @@ jobs:
         run: python tools/check_registry.py
       - name: skill/ and plugin/assets/ must be byte-identical
         run: python tools/sync_assets.py --check
+
+  catalog:
+    name: catalog freshness (weekly)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline catalog must match the templates
+        run: python tools/build_catalog.py --check
 
   plugin:
     name: plugin schema + smoke

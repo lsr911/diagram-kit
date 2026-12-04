@@ -73,8 +73,8 @@ risk matrix · tree · org chart
 ![Architecture delta](examples/04-architecture-delta.png)
 
 Browse them in `docs/map.html` (offline single file: search, three-theme thumbnails, one-click copy
-of each data dict). It is a generated artifact — regenerate after adding templates on a machine with
-Edge/Chrome, and `tools/check_registry.py` warns when it lags behind.
+of each data dict). It is a generated artifact — `python tools/build_catalog.py` rebuilds it
+(`--check` only reports whether it is stale).
 
 ![Diagram map](examples/00-map.png)
 
@@ -122,6 +122,7 @@ A template lives in five places, so one command keeps them honest:
 ```bash
 python tools/check_registry.py     # templates ↔ plugin descriptions ↔ SKILL.md ↔ doc counts
 python tools/sync_assets.py        # mirror skill/ into plugin/assets/
+python tools/build_catalog.py      # regenerate docs/map.html (needs Edge/Chrome)
 python tools/make_demo_gif.py      # regenerate a demo GIF (needs Edge/Chrome)
 ```
 
