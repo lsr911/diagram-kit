@@ -2,14 +2,19 @@
 # -*- coding: utf-8 -*-
 """校验 diagram-kit 的"到处注册"是否一致 —— 新增/删除模板后必跑。
 
-模板在 5 个地方出现，以前靠人肉同步，于是出现过"目录里 40 张卡、数据字典只有 39 个"的漂移：
+模板手工维护 4 处，另 2 处由脚本生成（这里一并核对，防止有人手改生成物）：
 
-1. `skill/templates/*.py`                 模板本体（唯一的真源）
-2. `plugin/assets/templates/*.py`         插件分发的副本（必须逐字节一致）
-3. `plugin/lib/templates.js`              DESCRIPTIONS 描述表
-4. `skill/SKILL.md`                       人/Agent 看的速度查表
-5. `docs/map.html`                        离线目录（生成物，这里只做落后提示）
-另外还要检查 `scripts/_budget.json` 的键，以及各 README/DETAIL 里写的模板数量。
+| 位置 | 谁维护 |
+|---|---|
+| `skill/templates/*.py` | 手写（唯一真源） |
+| `plugin/assets/templates/*.py` | `tools/sync_assets.py` 复制，必须逐字节一致 |
+| `tools/catalog_meta.py`（CARDS + DESC） | 手写（策展信息：展示名/分组/场景/关键词/描述） |
+| `skill/SKILL.md` 速查表 | 手写 |
+| 文档里的模板数量（README / DETAIL / locale / issue 表单…） | 手写 |
+| `plugin/lib/templates.js` 的 DESCRIPTIONS | `tools/gen_descriptions.py` 生成 |
+| `docs/map.html` 离线目录 | `tools/build_catalog.py` 生成 |
+
+另外还要检查 `scripts/_budget.json` 的键都有对应模板。
 
 用法：
     python tools/check_registry.py            # 有 error 返回 1

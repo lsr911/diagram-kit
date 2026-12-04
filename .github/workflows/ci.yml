@@ -17,9 +17,11 @@ permissions:
 # 重建需要本机 Edge/Chrome，所以普通 CI 只跑非 strict（该告警仍在输出里可见）；
 # 每周的 catalog 任务负责把漂移变红，修复命令：python tools/build_catalog.py
 
-# 连续 push 时只保留最新一轮：渲染 job 要几分钟，旧的那轮没人看
+# 连续 push 时只保留最新一轮：渲染 job 要几分钟，旧的那轮没人看。
+# group 里带上 event_name：否则每周定时的 catalog 巡检会被同时段的 master push 取消
+# （cancelled 不算失败，等于那周唯一的目录漂移门禁静默失效）。
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 env:

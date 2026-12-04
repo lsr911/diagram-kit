@@ -237,8 +237,11 @@ s += edge_label(632, 300, '识别成功', 11.5, anchor='start')  # 放线右侧
 
 ### 图型地图（给同事看的两份）
 - `examples/00-map.png`：竖版海报，可插 Word / 发群；
-- `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令
-  （生成物：`python tools/build_catalog.py` 重建；`--check` 只校验是否落后，元数据在 `tools/catalog_meta.py`）。
+- `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令。
+
+> 上面两份都在**仓库**里（`skill/` 单独分发时不含 `docs/` 与 `tools/`）。
+> 需要重建时在仓库根跑 `python tools/build_catalog.py`；元数据在 `tools/catalog_meta.py`，
+> `python tools/build_catalog.py --check` 只校验是否落后，不渲染。
 
 ### 自动质检（渲染后自动跑）
 ```bash
