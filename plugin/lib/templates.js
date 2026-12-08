@@ -31,6 +31,7 @@ const DESCRIPTIONS = {
   user_journey: '用户旅程图（阶段 × 情绪）',
   kanban: '看板（WIP 限制 / 阻塞）',
   flowchart: '通用流程图（起止 + 处理 + 判定菱形分支）',
+  agent_loop: 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
   ci_pipeline: 'CI/CD 流水线阶段图（阶段 + 门禁 + 失败占比）',
   bars_compare: '柱状对比 + 堆叠占比条',
   grouped_bar: '分组柱状图（多期对比）',

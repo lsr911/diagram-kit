@@ -47,6 +47,7 @@ CARDS = [
     ('user_journey', '用户旅程', '行为与流程', ['讲体验'], []),
     ('kanban', '看板', '行为与流程', ['讲排期', '讲迁移'], []),
     ('flowchart', '流程图', '行为与流程', ['讲架构', '讲迁移'], ['流程', '判定', '分支', '异常']),
+    ('agent_loop', 'Agent 循环', '行为与流程', ['讲架构', '讲体验'], ['ReAct', 'Agent', '循环', '工具调用']),
     ('ci_pipeline', 'CI/CD 流水线', '行为与流程', ['讲架构', '讲排期'], ['CI/CD', '流水线', '发布', 'DevOps']),
     # ---- 数据与图表 ----
     ('bars_compare', '柱状对比', '数据与图表', ['讲效果'], []),
@@ -78,6 +79,7 @@ CARDS = [
 # 插件工具里展示的一句话描述（plugin/lib/templates.js 由 tools/gen_descriptions.py 生成）
 # 格式：模板名 -> 描述；与 CARDS 的展示名可以不同，描述更强调「这张图长什么样」。
 DESC = {
+    'agent_loop': 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
     'c4_container': 'C4 Container 图（系统内可部署单元 + 外部依赖）',
     'ci_pipeline': 'CI/CD 流水线阶段图（阶段 + 门禁 + 失败占比）',
     'arch_layers': '分层架构图（层标题 + 每层卡片 + 层内箭头）',

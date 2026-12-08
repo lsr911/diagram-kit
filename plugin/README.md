@@ -1,7 +1,7 @@
 # dsh-diagram-kit
 
 A [DSH](https://github.com/deepseek-ai) plugin that turns `diagram-kit` into four agent tools:
-render SVG/HTML to 2× PNG, list the 45 built-in templates, run one template, and lint the result.
+render SVG/HTML to 2× PNG, list the 46 built-in templates, run one template, and lint the result.
 
 ## Install
 
@@ -50,7 +50,7 @@ node tools/smoke-tools.mjs    # loads the plugin against a stub SDK; also proves
 
 ## Templates
 
-45 types across architecture, behaviour, data charts and planning — see
+46 types across architecture, behaviour, data charts and planning — see
 [`lib/templates.js`](lib/templates.js) or the parent repository README.
 
 ## Configuration
