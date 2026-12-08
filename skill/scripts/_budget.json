@@ -16,5 +16,6 @@
   "user_journey": 16,
   "db_schema": 14,
   "er_diagram": 14,
-  "component_dependency": 14
+  "component_dependency": 14,
+  "rag_pipeline": 20
 }
