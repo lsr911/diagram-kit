@@ -2,14 +2,19 @@
 # -*- coding: utf-8 -*-
 """校验 diagram-kit 的"到处注册"是否一致 —— 新增/删除模板后必跑。
 
-模板在 5 个地方出现，以前靠人肉同步，于是出现过"目录里 40 张卡、数据字典只有 39 个"的漂移：
+模板手工维护 4 处，另 2 处由脚本生成（这里一并核对，防止有人手改生成物）：
 
-1. `skill/templates/*.py`                 模板本体（唯一的真源）
-2. `plugin/assets/templates/*.py`         插件分发的副本（必须逐字节一致）
-3. `plugin/lib/templates.js`              DESCRIPTIONS 描述表
-4. `skill/SKILL.md`                       人/Agent 看的速度查表
-5. `docs/map.html`                        离线目录（生成物，这里只做落后提示）
-另外还要检查 `scripts/_budget.json` 的键，以及各 README/DETAIL 里写的模板数量。
+| 位置 | 谁维护 |
+|---|---|
+| `skill/templates/*.py` | 手写（唯一真源） |
+| `plugin/assets/templates/*.py` | `tools/sync_assets.py` 复制，必须逐字节一致 |
+| `tools/catalog_meta.py`（CARDS + DESC） | 手写（策展信息：展示名/分组/场景/关键词/描述） |
+| `skill/SKILL.md` 速查表 | 手写 |
+| 文档里的模板数量（README / DETAIL / locale / issue 表单…） | 手写 |
+| `plugin/lib/templates.js` 的 DESCRIPTIONS | `tools/gen_descriptions.py` 生成 |
+| `docs/map.html` 离线目录 | `tools/build_catalog.py` 生成 |
+
+另外还要检查 `scripts/_budget.json` 的键都有对应模板。
 
 用法：
     python tools/check_registry.py            # 有 error 返回 1
@@ -20,7 +25,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -97,20 +104,26 @@ def compare_dirs(src: Path, dst: Path, label: str, rep: Report) -> None:
 
 
 def check_js_descriptions(names: list[str], rep: Report) -> None:
-    path = ROOT / 'plugin' / 'lib' / 'templates.js'
-    text = path.read_text(encoding='utf-8')
-    block = re.search(r'const DESCRIPTIONS = \{(.*?)\n\};', text, re.S)
-    if not block:
-        rep.error('plugin/lib/templates.js: 找不到 DESCRIPTIONS 常量')
+    """插件描述表由 tools/gen_descriptions.py 从 catalog_meta.DESC 生成，这里核对没被手改。"""
+    try:
+        import gen_descriptions as gd  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        rep.error(f'import tools/gen_descriptions.py 失败：{exc}')
         return
-    keys = set(re.findall(r'^\s{2}([a-z0-9_]+):', block.group(1), re.M))
-    missing, extra = sorted(set(names) - keys), sorted(keys - set(names))
-    if missing:
-        rep.error(f'plugin/lib/templates.js: 缺 {len(missing)} 个描述 {missing}')
-    if extra:
-        rep.error(f'plugin/lib/templates.js: 多出 {len(extra)} 个无效键 {extra}（模板已删？）')
-    if not (missing or extra):
-        rep.ok(f'plugin/lib/templates.js: 描述表覆盖 {len(keys)} 个模板')
+    path = gd.TARGET
+    if not path.exists():
+        rep.error('plugin/lib/templates.js 不存在')
+        return
+    text = path.read_text(encoding='utf-8')
+    try:
+        expected = gd.transform(text)
+    except SystemExit as exc:              # DESC 与 CARDS 对不上
+        rep.error(f'tools/catalog_meta.py 的 DESC 与 CARDS 不一致：{exc}')
+        return
+    if expected != text:
+        rep.error('plugin/lib/templates.js 的描述表过期：python tools/gen_descriptions.py')
+        return
+    rep.ok(f'plugin/lib/templates.js: {len(names)} 条描述由 catalog_meta 生成')
 
 
 def check_skill_table(names: list[str], rep: Report) -> None:
@@ -160,24 +173,35 @@ def check_counts(names: list[str], rep: Report) -> None:
 
 
 def check_catalog(names: list[str], rep: Report) -> None:
-    """docs/map.html 是生成物（内联缩略图，要靠本机 Chrome 才能重建），落后只记 warn。
+    """docs/map.html 是生成物（内联缩略图），用 build_catalog.py --check 比对。
 
-    PR 里不该因为"没装浏览器"就拦人，所以普通 CI 跑非 strict；
-    每周定时任务用 --strict 把这条漂移暴露出来。
+    重建需要本机 Edge/Chrome，所以这里只报 warn：PR 不该因为"没装浏览器"被拦，
+    但会明确给出可执行的修复命令。每周定时任务会把它当失败跑一次。
     """
-    path = ROOT / 'docs' / 'map.html'
-    if not path.exists():
-        rep.warn('docs/map.html 不存在，跳过离线目录检查')
+    script = ROOT / 'tools' / 'build_catalog.py'
+    if not script.exists():
+        rep.warn('tools/build_catalog.py 不存在，跳过离线目录检查')
         return
-    text = path.read_text(encoding='utf-8')
-    block = re.search(r'const SNIPS = \{(.*?)\};', text, re.S)
-    keys = set(re.findall(r'"([a-z0-9_]+)"\s*:', block.group(1))) if block else set()
-    missing = sorted(set(names) - keys)
-    if missing:
-        rep.warn(f'docs/map.html: 离线目录落后，缺 {len(missing)} 个 {missing}；'
-                 f'需在装有 Edge/Chrome 的机器上重建（见 CONTRIBUTING.md「Demo material」）')
-    else:
-        rep.ok(f'docs/map.html: 离线目录覆盖 {len(keys)} 个模板')
+    env = dict(os.environ, PYTHONIOENCODING='utf-8')   # Windows 管道默认 cp1252，中文会炸
+    try:
+        proc = subprocess.run([sys.executable, str(script), '--check'],
+                              capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', env=env)
+    except OSError as exc:
+        rep.warn(f'离线目录检查没跑起来：{exc}')
+        return
+    out = (proc.stdout or '') + (proc.stderr or '')
+    if proc.returncode == 0:
+        rep.ok('docs/map.html: 离线目录与模板一致')
+        return
+    detail = ' '.join(line.strip() for line in out.splitlines() if line.strip())
+    # 元数据缺项 / 重复 / 多余属于"注册漏了"，跟目录过期是两件事，修复命令也不同
+    if any(key in detail for key in ('catalog_meta.py 缺', '重复条目', '已删除的模板', '分组不在')):
+        rep.error(f'tools/catalog_meta.py 与模板不一致：{detail[:260]}'
+                  f'  修复：在 catalog_meta.py 里补/删条目后跑 python tools/build_catalog.py')
+        return
+    rep.warn(f'docs/map.html 落后：{detail[:260]}'
+             f'  修复：python tools/build_catalog.py（需 Edge/Chrome）')
 
 
 def main(argv: list[str] | None = None) -> int:

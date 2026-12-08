@@ -115,8 +115,9 @@ diagram-kit/
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
 模板总数 43 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
-同时在**仓库根**跑 `python tools/check_registry.py`，确认五处注册（模板 / 插件描述表 / 本表 / 文档计数 / 离线目录）一致。
-
+再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
+`python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
+手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
 ## 4.2 主题（换肤）
 
 内置三套配色，全部模板通用：
@@ -236,8 +237,11 @@ s += edge_label(632, 300, '识别成功', 11.5, anchor='start')  # 放线右侧
 
 ### 图型地图（给同事看的两份）
 - `examples/00-map.png`：竖版海报，可插 Word / 发群；
-- `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令
-  （离线目录是生成物：模板新增后需在装有 Edge/Chrome 的机器上重新生成）。
+- `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令。
+
+> 上面两份都在**仓库**里（`skill/` 单独分发时不含 `docs/` 与 `tools/`）。
+> 需要重建时在仓库根跑 `python tools/build_catalog.py`；元数据在 `tools/catalog_meta.py`，
+> `python tools/build_catalog.py --check` 只校验是否落后，不渲染。
 
 ### 自动质检（渲染后自动跑）
 ```bash

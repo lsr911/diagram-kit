@@ -18,21 +18,30 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
 
 1. **Copy the closest template** in `skill/templates/` and change its data dict. Every template is
    `build() -> str`; the data lives at the top of the file.
-2. **Render and look at it** — `python templates/your_type.py --theme dark`. Fix overflow,
-   labels on lines, or arrows crossing boxes; usually 1–3 rounds.
-3. **Make it pass the gate**:
+2. **Render and look at it** (in `skill/`) — `cd skill && python templates/your_type.py --theme dark`.
+   Fix overflow, labels on lines, or arrows crossing boxes; usually 1–3 rounds.
+3. **Make it pass the gate** (still in `skill/` for the lint, then back at the repo root):
    ```bash
+   cd skill
    python scripts/check_svg.py templates/your_type.svg --strict     # 0 error / 0 warn
+   cd ..
    python tools/sync_assets.py                                      # copy to plugin/assets/
-   python tools/check_registry.py                                   # 5 registries in sync
+   python tools/check_registry.py                                   # all registries in sync
    ```
-4. **Register it in the same commit** — `check_registry.py` fails loudly if you forget one:
+4. **Register it in the same commit** (repo root) — `check_registry.py` fails loudly if you forget:
    - `skill/templates/your_type.py` (source of truth) and its copy under `plugin/assets/templates/`
-   - `plugin/lib/templates.js` → `DESCRIPTIONS`
+   - `tools/catalog_meta.py` → display name, group, scene tags, search keywords **and the
+     plugin description** (`DESC`); the plugin's description table and the catalog are both
+     generated from this file
    - `skill/SKILL.md` → the scenario table
    - every README / `plugin/docs/DETAIL.md` that states the template count
-   - `docs/map.html` is a **generated** artifact; regenerate it if you have Chrome (see below)
-5. **Demo material (optional but welcome)**:
+5. **Regenerate the two generated artifacts** (repo root):
+   ```bash
+   python tools/gen_descriptions.py     # plugin/lib/templates.js
+   python tools/build_catalog.py        # docs/map.html (needs Edge/Chrome; --only your_type is faster)
+   ```
+   `--check` on either script tells you whether it is stale without writing anything.
+6. **Demo material (optional but welcome)**:
    ```bash
    python tools/make_demo_gif.py --mode themes --templates radar,bars_compare
    ```
@@ -69,14 +78,19 @@ python tools/sync_assets.py && python tools/check_registry.py
 
 ## 中文补充
 
-- 图型速查表在 `skill/SKILL.md`；`docs/map.html` 是离线目录（生成物，新增模板后需在有 Edge/Chrome 的机器上重新生成）。
-- 提交前跑这四行即可（注意前两行在仓库根，后两行在 `skill/`）：
+- 图型速查表在 `skill/SKILL.md`；`docs/map.html` 是离线目录（生成物：`python tools/build_catalog.py` 重建）。
+- 提交前跑这一组即可（先 `cd skill` 渲染与质检，再回仓库根跑门禁与生成）：
   ```bash
-  python tools/check_registry.py
-  python tools/sync_assets.py --check
   cd skill
   python templates/run_all.py --theme dark
   python scripts/check_svg.py "templates/*.svg" --strict
+  cd ..
+  python tools/sync_assets.py
+  python tools/gen_descriptions.py
+  python tools/build_catalog.py
+  python tools/check_registry.py
   ```
   `check_svg.py` 会自己展开通配符，所以 PowerShell / bash 下写法一致。
+- 新增模板时**不要手改** `plugin/lib/templates.js`（文件头有"不要手改"横幅）和 `docs/map.html`，
+  它们由上面的生成命令写出。
 - 新图型请一个 PR 只放一个，并在 PR 描述里贴一张出图效果。

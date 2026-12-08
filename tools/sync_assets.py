@@ -75,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
             print('跑 python tools/sync_assets.py 修复')
         if problems:
             print(f'另有 {problems} 个文件只存在于分发目录，需要先删掉')
+        if not changed and not problems:
+            print(f'✓ {checked} 个源文件两棵树一致')
         return 1 if (changed or problems) else 0
 
     for path in changed:

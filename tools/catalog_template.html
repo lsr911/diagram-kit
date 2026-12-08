@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>diagram-kit 图型地图</title>
+<style>
+  :root { --ink:#12324F; --muted:#64748B; --line:#E2E8F0; --bg:#FFFFFF; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:48px 56px 72px; background:var(--bg); color:var(--ink);
+         font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif; }
+  header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+            border-bottom:2px solid var(--line); padding-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:34px; letter-spacing:-.5px; }
+  .sub { margin:0; color:var(--muted); font-size:14.5px; }
+  .meta-r { text-align:right; color:var(--muted); font-size:13px; line-height:1.7; }
+  .theme-switch { display:flex; gap:6px; margin-top:8px; justify-content:flex-end; }
+  .theme-switch button { border:1.4px solid var(--line); background:#fff; border-radius:8px; padding:5px 10px;
+      font-size:12.5px; color:var(--muted); cursor:pointer; }
+  .theme-switch button.on { border-color:#2E75B6; color:#2E75B6; font-weight:700; background:#F1F6FD; }
+  .tools { margin:18px 0 4px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  input[type=search] { flex:1; min-width:260px; max-width:340px; padding:10px 13px; font-size:14.5px;
+      border:1.5px solid var(--line); border-radius:10px; outline:none; color:var(--ink); }
+  input[type=search]:focus { border-color:#2E75B6; }
+  .hint { color:var(--muted); font-size:13px; }
+  .scenes { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 2px; }
+  .scene { border:1.4px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px;
+      font-size:13.5px; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:7px; }
+  .scene .n { font-size:12px; color:var(--muted); }
+  .scene.on { background:#12324F; color:#fff; border-color:#12324F; }
+  .scene.on .n { color:#CBD5E1; }
+  .group { margin-top:28px; }
+  h2 { display:flex; align-items:center; gap:10px; font-size:20px; margin:0 0 12px; }
+  h2::before { content:""; width:8px; height:22px; border-radius:4px; background:var(--c); }
+  .count { font-size:12.5px; color:var(--muted); font-weight:400; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+  .card { padding:0; overflow:hidden; cursor:pointer; text-align:left; font:inherit; color:var(--ink);
+           background:#fff; border:1.4px solid color-mix(in srgb, var(--c) 35%, #fff); border-radius:12px;
+           transition:.15s transform,.15s box-shadow; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(18,50,79,.13); }
+  .thumb { display:block; width:100%; height:130px; object-fit:contain; padding:8px 6px 0;
+            background:var(--t); border-bottom:1px solid var(--line); }
+  .meta { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--t); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--c); flex:none; }
+  .label { font-size:15.5px; font-weight:700; }
+  .stem { margin-left:auto; font-size:11.5px; color:var(--muted); font-family:Consolas,monospace; }
+  #recipes { margin:14px 0 2px; }
+  .recipe { border:1.6px solid #DCE7F5; border-radius:14px; padding:14px 18px; margin-bottom:12px;
+             background:linear-gradient(180deg,#F7FAFF,#FFFFFF); }
+  .recipe h3 { margin:0 0 10px; font-size:16px; display:flex; align-items:center; gap:10px; }
+  .recipe h3 .tag { font-size:11.5px; font-weight:400; color:var(--muted); border:1px solid var(--line);
+                     border-radius:999px; padding:2px 9px; }
+  .flow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .step { display:flex; align-items:center; gap:8px; padding:7px 12px; border-radius:10px;
+           background:#fff; border:1.4px solid var(--line); font-size:14px; cursor:pointer; }
+  .step:hover { border-color:#2E75B6; }
+  .step .no { width:20px; height:20px; border-radius:50%; background:#12324F; color:#fff; font-size:12px;
+               display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .step .n2 { color:var(--muted); font-size:11.5px; font-family:Consolas,monospace; }
+  .arrow { color:#94A3B8; }
+  .why { color:var(--muted); font-size:13px; margin:0; }
+  .acts2 { margin-left:auto; display:flex; gap:8px; }
+  .card.pick { outline:2.5px solid #F59E0B; outline-offset:2px; }
+  footer { margin-top:34px; padding-top:16px; border-top:1.5px solid var(--line); color:var(--muted); font-size:13px; }
+  #ov { position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+         background:rgba(10,25,40,.72); z-index:50; padding:32px; }
+  #ov.on { display:flex; }
+  .sheet { background:#fff; border-radius:16px; max-width:min(1300px,94vw); max-height:92vh; overflow:auto;
+            box-shadow:0 24px 70px rgba(0,0,0,.35); }
+  .sheet img { display:block; width:100%; height:auto; }
+  .bar { display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid var(--line);
+          position:sticky; top:0; background:#fff; }
+  .bar b { font-size:17px; }
+  .bar .acts { margin-left:auto; display:flex; gap:8px; }
+  .btn { border:1.4px solid var(--line); background:#fff; border-radius:8px; padding:6px 11px; font-size:12.5px;
+          cursor:pointer; color:var(--ink); }
+  .btn:hover { border-color:#2E75B6; color:#2E75B6; }
+  .bar .close { background:none; border:0; font-size:22px; cursor:pointer; color:var(--muted); }
+  #toast { position:fixed; left:50%; bottom:32px; transform:translate(-50%,16px); opacity:0; background:#12324F;
+            color:#fff; padding:11px 18px; border-radius:10px; font-size:13.5px; transition:.2s;
+            pointer-events:none; z-index:60; }
+  #toast.on { opacity:1; transform:translate(-50%,0); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>diagram-kit 图型地图</h1>
+    <p class="sub">{{COUNT}} 种技术汇报常用图 · 按场景筛选 · 点开看示例与数据字典</p>
+  </div>
+  <div class="meta-r">v{{VERSION}}<br>3 套主题 · {{COUNT}} 模板
+    <div class="theme-switch">
+      <button data-theme="blue" class="on">科技蓝</button>
+      <button data-theme="red">朱砂红</button>
+      <button data-theme="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="搜索图型，例如：桑基 / 时序 / sankey">
+  <span class="hint" id="stat">全部 {{COUNT}} 种</span>
+</div>
+<div class="scenes">{{SCENES}}
+</div>
+<div id="recipes"></div>
+
+  {{CARDS}}
+
+
+<footer>用法：① 选场景或搜图型 → ② 看缩略图（可切主题）→ ③ 点开复制命令与数据字典 → ④ 改数据后跑 check_svg.py 再交付。</footer>
+
+<div id="ov"><div class="sheet">
+  <div class="bar">
+    <b id="ovTitle"></b>
+    <div class="acts">
+      <button class="btn" id="btnCmd">复制生成命令</button>
+      <button class="btn" id="btnDict">复制数据字典</button>
+    </div>
+    <button class="close" id="ovClose" aria-label="关闭">×</button>
+  </div>
+  <img id="ovImg" alt="示例大图">
+</div></div>
+<div id="toast"></div>
+
+<script>
+const SNIPS = {{SNIPS}};
+const cards = [...document.querySelectorAll('.card')];
+const q = document.getElementById('q'), stat = document.getElementById('stat');
+const ov = document.getElementById('ov'), ovImg = document.getElementById('ovImg');
+const ovTitle = document.getElementById('ovTitle'), toast = document.getElementById('toast');
+let curStem = null, curTheme = 'blue', curScene = '', timer;
+
+/* 主题切换 */
+function applyTheme(t) {
+  curTheme = t;
+  document.querySelectorAll('.theme-switch button').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+  cards.forEach(c => {
+    const src = t === 'blue' ? c.dataset.b : (t === 'red' ? c.dataset.r : c.dataset.d);
+    c.querySelector('.thumb').src = 'data:' + c.dataset.mime + ';base64,' + src;
+  });
+  if (curStem) {
+    const c = cards.find(x => x.dataset.stem === curStem);
+    const src = t === 'blue' ? c.dataset.b : (t === 'red' ? c.dataset.r : c.dataset.d);
+    ovImg.src = 'data:' + c.dataset.mime + ';base64,' + src;
+  }
+}
+document.querySelectorAll('.theme-switch button').forEach(b =>
+  b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+/* 搜索 + 场景 */
+function filter() {
+  const k = q.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(c => {
+    const okScene = !curScene || c.dataset.key.includes(curScene);
+    const okText = !k || c.dataset.key.toLowerCase().includes(k);
+    const hit = okScene && okText;
+    c.classList.toggle('hidden', !hit);
+    if (hit) shown++;
+  });
+  document.querySelectorAll('.group').forEach(g => {
+    g.classList.toggle('hidden', ![...g.querySelectorAll('.card')].some(c => !c.classList.contains('hidden')));
+  });
+  stat.textContent = (curScene || k) ? `匹配 ${shown} 种` : `全部 ${cards.length} 种`;
+}
+/* 推荐组合 */
+const RECIPES = {"讲架构": [["架构三件套", ["c4_context", "arch_layers", "deployment"], "先圈范围（谁在系统外），再拆分层（内部怎么长），最后落基础设施（跑在哪里）。"], ["改造前后", ["architecture_delta", "component_dependency"], "先给增删改清单，再用依赖图说明波及面。"]], "讲效果": [["效果三板斧", ["bars_compare", "waterfall", "line_trend"], "先给结果（现在多好），再拆贡献（是谁挣来的），最后看趋势（能不能持续）。"], ["多维对标", ["radar_baseline", "heatmap"], "能力形状看差距，热力图看哪几个维度不均衡。"]], "讲排期": [["节奏三张", ["timeline", "gantt", "kanban"], "先讲里程碑（分几步），再排期（谁什么时候交），最后看当下在途卡片。"]], "讲根因 / 排障": [["排障四步", ["decision_tree", "fishbone", "state_machine"], "先给判定路径（怎么查），再拆原因（为什么），最后用状态机说清从哪里掉下去。"]], "讲体验": [["体验链路", ["user_journey", "service_blueprint", "flywheel"], "先看用户哪里不爽，再看底下是谁支撑，最后说明改完能不能转起来。"]], "讲数据模型": [["数据三层", ["er_diagram", "db_schema", "dfd"], "先看实体关系（谁和谁有关系），再看表结构（字段与索引），最后看数据怎么流转。"], ["模型到代码", ["er_diagram", "uml_class"], "先数据模型、再领域模型，说明存储结构与代码结构的对应。"]], "讲迁移": [["迁移四步", ["architecture_delta", "gantt", "risk_matrix", "kanban"], "先说改什么（前后对比），再说怎么排（节奏），然后说风险，最后用看板说当下在途。"], ["影响面", ["component_dependency", "architecture_delta"], "先给波及范围（谁被牵连），再给改动清单。"]], "讲取舍": [["决策三张", ["matrix_compare", "priority_matrix", "risk_matrix"], "先比方案（怎么选），再排优先级（先做哪个），最后给风险兜底。"]]};
+const SEP = String.fromCharCode(10);
+const recipesBox = document.getElementById('recipes');
+let curRecipe = [];
+
+function renderRecipes(scene) {
+  const list = RECIPES[scene] || [];
+  curRecipe = [];
+  if (!list.length) { recipesBox.innerHTML = ''; return; }
+  recipesBox.innerHTML = list.map((r, idx) => `
+    <div class="recipe">
+      <h3>${r[0]} <span class="tag">${r[1].length} 张图</span>
+        <span class="acts2"><button class="btn" data-copy-recipe="${idx}">复制整套命令</button></span></h3>
+      <div class="flow">
+        ${r[1].map((stem, i) => `
+          <span class="step" data-stem="${stem}"><span class="no">${i + 1}</span>
+            <span class="nm">${labelOf(stem)}</span><span class="n2">${stem}</span></span>
+          ${i < r[1].length - 1 ? '<span class="arrow">→</span>' : ''}`).join('')}
+      </div>
+      <p class="why">${r[2]}</p>
+    </div>`).join('');
+
+  recipesBox.querySelectorAll('.step').forEach(el => el.addEventListener('click', () => {
+    const stem = el.dataset.stem;
+    const card = cards.find(c => c.dataset.stem === stem);
+    if (card) {
+      card.classList.add('pick');
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(() => card.classList.remove('pick'), 2200);
+    }
+  }));
+  recipesBox.querySelectorAll('[data-copy-recipe]').forEach(b => b.addEventListener('click', () => {
+    const r = list[Number(b.dataset.copyRecipe)];
+    copy(r[1].map(stem => `python templates/${stem}.py`).join(SEP));
+  }));
+}
+
+function labelOf(stem) {
+  const c = cards.find(x => x.dataset.stem === stem);
+  return c ? c.dataset.title : stem;
+}
+
+filter();  // 初始渲染一次（含配方区）
+
+q.addEventListener('input', filter);
+document.querySelectorAll('.scene').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.scene').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curScene = b.dataset.scene;
+  renderRecipes(curScene);
+  filter();
+}));
+
+/* 预览 */
+let curCmd = '';
+cards.forEach(c => c.addEventListener('click', () => {
+  curStem = c.dataset.stem; curCmd = c.dataset.cmd;
+  ovTitle.textContent = c.dataset.title;
+  const src = curTheme === 'blue' ? c.dataset.b : (curTheme === 'red' ? c.dataset.r : c.dataset.d);
+  ovImg.src = 'data:' + c.dataset.mime + ';base64,' + src;
+  ov.classList.add('on');
+}));
+
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add('on');
+  clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 1600);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); showToast('已复制（' + text.length + ' 字符）'); }
+  catch (e) { showToast('复制失败，请手动选择'); }
+}
+document.getElementById('btnCmd').addEventListener('click', () => copy(curCmd));
+document.getElementById('btnDict').addEventListener('click', () =>
+  copy(SNIPS[curStem] || '# 该模板没有可复制的字典区'));
+document.getElementById('ovClose').addEventListener('click', () => ov.classList.remove('on'));
+ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ov.classList.remove('on'); });
+
+/* 自检用：file:///…html?t=dark&s=讲效果 直接进入指定主题/场景 */
+const P = new URLSearchParams(location.search);
+if (P.get('t')) applyTheme(P.get('t'));
+if (P.get('s')) {
+  const b = [...document.querySelectorAll('.scene')].find(x => x.dataset.scene === P.get('s'));
+  if (b) b.click();
+}
+</script>
+</body>
+</html>
