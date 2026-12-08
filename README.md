@@ -5,10 +5,15 @@
 **Say it in your agent, get the diagram.** 51 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
-> You: “画一张问答系统的技术架构图，深色主题。”
-> Agent: *calls* `diagram_template(c4_context, theme=dark)` → `c4_context-dark.png (1500×820 @2x)`
+> You: “画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。”
+> Agent: *calls* `diagram_template(rag_pipeline)` → `rag_pipeline.png (1700×700 @2x)`
+>        → *runs* `check_svg --strict` → `0 error / 0 warn`
 
 ![Ask for a diagram, get a diagram](examples/diagram-demo.gif)
+
+Two lanes, one parameter + one fallback per stage — and the linter checked it before it was handed over:
+
+![RAG pipeline](examples/06-rag-pipeline.png)
 
 ## What you can ask for
 
@@ -19,6 +24,11 @@ drive directly — architecture, flows, sequence, charts, planning — exported 
 | “帮我做一页汇报方案 PPT 的图：现状、改造、排期” | architecture delta → gantt → risk matrix (a recipe) |
 | “质量问题是从哪来的，画个根因分析” | fishbone, decision tree, sankey |
 | “这次迁移影响哪些服务” | component dependency, architecture delta |
+| “画一张 RAG 链路图：离线入库、在线问答分开” | RAG pipeline — per-stage parameters + fallbacks |
+| “项目启动，把 WBS、RACI、SIPOC 都画了” | WBS (person-days) · RACI matrix · SIPOC |
+| “一屏看这一个季度的问题分布” | calendar heatmap |
+| “这次上线要过哪些门禁、卡在哪” | CI/CD pipeline with failure rates |
+| “讲讲 Agent 的一轮在干什么” | agent loop (ReAct) with a hard budget |
 
 Under the hood the agent picks one of **51 templates**, fills a data dict, renders SVG → 2× PNG,
 and lints the result before handing it back.
@@ -33,7 +43,7 @@ cp -r diagram-kit/skill ~/.claude/skills/diagram-kit
 python ~/.claude/skills/diagram-kit/scripts/check_env.py
 ```
 
-Then just ask. The skill knows which of the 43 types fits which question, what the layout rules are,
+Then just ask. The skill knows which of the 51 types fits which question, what the layout rules are,
 and how to verify the output.
 
 **2. As a DSH plugin** — four tools: `diagram_render`, `diagram_templates`, `diagram_template`,
@@ -67,10 +77,18 @@ radar+baseline · heatmap · calendar heatmap · capacity gauge · KPI cards · 
 
 ![Sankey](examples/02-sankey.png)
 
+One cell per day, a quarter at a glance:
+
+![Calendar heatmap](examples/08-calendar-heatmap.png)
+
 **Planning** — timeline · release timeline · gantt · comparison matrix · RACI matrix · priority matrix ·
 risk matrix · WBS · SIPOC · tree · org chart
 
 ![Architecture delta](examples/04-architecture-delta.png)
+
+Goal → phase → work package, with person-days:
+
+![WBS](examples/07-wbs.png)
 
 Browse them in `docs/map.html` (offline single file: search, three-theme thumbnails, one-click copy
 of each data dict). It is a generated artifact — `python tools/build_catalog.py` rebuilds it
