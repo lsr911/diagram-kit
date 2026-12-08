@@ -61,7 +61,7 @@ diagram-kit/
 │   ├── render_svg.py        # SVG/HTML → PNG（Edge/Chrome headless，2x）
 │   ├── svg_a11y.py          # 无障碍契约注入（role/title/desc）
 │   └── check_svg.py         # 自动质检：越界/斜线/重叠/预算/字体
-├── templates/               # 47 个可直接跑的模板（见下方速查表）
+├── templates/               # 48 个可直接跑的模板（见下方速查表）
 └── references/
     └── style-guide.md       # 完整规范 + 常见返工点 + Word/Wiki 插图尺寸
 ```
@@ -87,6 +87,7 @@ diagram-kit/
 | 排期 / 阶段计划 | `gantt.py` | 横轴按单位分列，深色=进度 |
 | 多维评分对比 | `radar.py` | 4~7 个维度，2~3 个系列叠加 |
 | 矩阵分布 / 密度 | `heatmap.py` | 数值写进格子，色阶只做辅助 |
+| 日历热力图（按天） | `calendar_heatmap.py` | 一格一天，一屏看一个季度；空格=无数据 |
 | 流量 / 成本拆解（桑基图） | `sankey.py` | 左右两列流量，带宽=数值 |
 | 多期分组柱状图 | `grouped_bar.py` | 同组并列多个系列，看逐期提升 |
 | 能力分类树 | `tree.py` | 根 → 分支 → 叶子，两级分类 |
@@ -118,7 +119,7 @@ diagram-kit/
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
-模板总数 47 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
+模板总数 48 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
 再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
 `python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
 手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
@@ -136,7 +137,7 @@ diagram-kit/
 
 ```powershell
 python templates\arch_layers.py --theme red     # 输出 arch_layers-red.png
-python templates\run_all.py --theme dark        # 批量：47 个模板全出深色版
+python templates\run_all.py --theme dark        # 批量：48 个模板全出深色版
 ```
 
 要点：
