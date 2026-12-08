@@ -59,6 +59,7 @@ CARDS = [
     ('radar', '雷达图', '数据与图表', ['讲效果'], []),
     ('radar_baseline', '雷达+基线', '数据与图表', ['讲效果'], []),
     ('heatmap', '热力图', '数据与图表', ['讲效果'], []),
+    ('calendar_heatmap', '日历热力图', '数据与图表', ['讲效果', '讲根因 / 排障'], ['日历', '热力', '贡献格', '按天']),
     ('capacity_gauge', '容量水位', '数据与图表', ['讲根因 / 排障'], []),
     ('kpi_cards', '指标卡', '数据与图表', ['讲效果'], []),
     ('treemap', '矩形树图', '数据与图表', ['讲效果'], []),
@@ -80,6 +81,7 @@ CARDS = [
 # 插件工具里展示的一句话描述（plugin/lib/templates.js 由 tools/gen_descriptions.py 生成）
 # 格式：模板名 -> 描述；与 CARDS 的展示名可以不同，描述更强调「这张图长什么样」。
 DESC = {
+    'calendar_heatmap': '日历热力图（一屏看一个季度，按天着色）',
     'rag_pipeline': 'RAG / LLM 链路图（离线入库 + 在线问答，参数与兜底）',
     'agent_loop': 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
     'c4_container': 'C4 Container 图（系统内可部署单元 + 外部依赖）',

@@ -42,6 +42,7 @@ const DESCRIPTIONS = {
   radar: '雷达图（多维评分对比）',
   radar_baseline: '雷达图 + 基线对比',
   heatmap: '热力图（矩阵分布 / 密度）',
+  calendar_heatmap: '日历热力图（一屏看一个季度，按天着色）',
   capacity_gauge: '容量水位图（阈值带）',
   kpi_cards: '关键指标数字卡（4~6 张大数字）',
   treemap: '矩形树图（占比）',
