@@ -46,6 +46,7 @@ COUNT_CLAIMS = [
     ('README.md', r'## The (\d+) templates'),
     ('README.md', r'(\d+) templates, 0 errors'),
     ('README.md', r'render (\d+) \+ quality report'),
+    ('README.md', r'which of the (\d+) types fits'),
     ('README.zh-CN.md', r'(\d+) 个手写图模板'),
     ('README.zh-CN.md', r'\*\*(\d+) 个模板\*\*'),
     ('README.zh-CN.md', r'## (\d+) 个模板'),

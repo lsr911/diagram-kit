@@ -5,10 +5,15 @@
 **在 Agent 里说一句话，直接拿到能进汇报的图。** 51 个手写图模板，AI 可自己挑、自己填数据、
 自己质检，输出 2 倍 PNG。
 
-> 你：「画一张问答系统的技术架构图，深色主题。」
-> Agent：*调用* `diagram_template(c4_context, theme=dark)` → `c4_context-dark.png (1500×820 @2x)`
+> 你：「画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。」
+> Agent：*调用* `diagram_template(rag_pipeline)` → `rag_pipeline.png (1700×700 @2x)`
+>        → *跑* `check_svg --strict` → `0 error / 0 warn`
 
 ![说一句话，出图](examples/diagram-demo.gif)
+
+两条泳道，每个环节一行参数 + 一行兜底——交付前质检器已经跑过：
+
+![RAG 链路](examples/06-rag-pipeline.png)
 
 ## 你可以这样说
 
@@ -19,6 +24,11 @@
 | 「做一页汇报方案：现状、改造、排期」 | 架构演进 → 甘特 → 风险矩阵（一套配方） |
 | 「质量问题从哪来的，画个根因分析」 | 鱼骨图、决策树、桑基 |
 | 「这次迁移影响哪些服务」 | 组件依赖、架构演进 |
+| 「画一张 RAG 链路图：离线入库、在线问答分开」 | RAG 链路（每段参数 + 失败兜底） |
+| 「项目启动，把 WBS、RACI、SIPOC 都画了」 | WBS（人天）· RACI 矩阵 · SIPOC |
+| 「一屏看这一个季度的问题分布」 | 日历热力图 |
+| 「这次上线要过哪些门禁、卡在哪」 | CI/CD 流水线（带失败占比） |
+| 「讲讲 Agent 的一轮在干什么」 | Agent 循环（ReAct）+ 硬预算 |
 
 背后是 Agent 从 **51 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
 
@@ -65,9 +75,17 @@ python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 
 ![桑基图](examples/02-sankey.png)
 
+一格一天，一屏一个季度：
+
+![日历热力图](examples/08-calendar-heatmap.png)
+
 **规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · RACI 矩阵 · 优先级矩阵 · 风险矩阵 · WBS · SIPOC · 树状分类 · 组织架构
 
 ![架构演进](examples/04-architecture-delta.png)
+
+目标 → 阶段 → 工作包，带人天：
+
+![WBS 工作分解](examples/07-wbs.png)
 
 浏览全部：`docs/map.html`（离线单文件，三主题缩略图 + 一键复制数据字典）。它是生成物——
 `python tools/build_catalog.py` 重建（`--check` 只检查是否落后，不渲染）。
