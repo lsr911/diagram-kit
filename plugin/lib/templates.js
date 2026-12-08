@@ -59,6 +59,7 @@ const DESCRIPTIONS = {
   risk_matrix: '风险矩阵（概率 × 影响）',
   tree: '树状分类图（能力地图 / 模块树）',
   wbs: 'WBS 工作分解结构（目标 → 阶段 → 工作包 + 人天）',
+  sipoc: 'SIPOC 图（供应商 / 输入 / 过程 / 输出 / 客户，五列对齐）',
   org_chart: '组织架构图（汇报线）',
 };
 
