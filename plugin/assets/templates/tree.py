@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """模板 15：树状分类图（两级分类 / 模块树）。
 
-改哪里：ROOT = 根节点文字；B潮汐CHES = [(分支名, [子节点, ...], 颜色), ...]
+改哪里：ROOT = 根节点文字；BRANCHES = [(分支名, [子节点, ...], 颜色), ...]
 """
 import os
 import sys
@@ -16,7 +16,7 @@ CARD = C['card']
 
 W, H = 1500, 780
 ROOT = '智能问答产品能力'
-B潮汐CHES = [
+BRANCHES = [
     ('理解', ['产品识别', '意图澄清', '多轮记忆'], C['blue']),
     ('知识', ['语料管理', '切分与召回', '答案溯源'], C['green']),
     ('生成', ['深度思考', '兜底降级', '安全围栏'], C['orange']),
@@ -24,7 +24,7 @@ B潮汐CHES = [
 ]
 
 ROOT_W, ROOT_H = 320, 62
-B潮汐CH_W, B潮汐CH_H = 210, 54
+BRANCH_W, BRANCH_H = 210, 54
 LEAF_W, LEAF_H = 180, 46
 
 
@@ -37,17 +37,17 @@ def build() -> str:
           f'fill="{C["light"]}" stroke="{C["dark"]}" stroke-width="2"/>\n')
     s += text(W / 2, root_y + 39, ROOT, 17, C['dark'], 'bold')
 
-    n = len(B潮汐CHES)
+    n = len(BRANCHES)
     col_w = (W - 120) / n
     branch_y = 270
     leaf_y = 400
-    for i, (bname, leaves, color) in enumerate(B潮汐CHES):
+    for i, (bname, leaves, color) in enumerate(BRANCHES):
         cx = 60 + col_w * i + col_w / 2
-        bx = cx - B潮汐CH_W / 2
+        bx = cx - BRANCH_W / 2
         # 根 → 分支
         s += (f'<path d="M{W / 2},{root_y + ROOT_H} L{W / 2},{root_y + 60} L{cx},{root_y + 60} '
               f'L{cx},{branch_y}" fill="none" stroke="{color}" stroke-width="1.8"/>\n')
-        s += (f'<rect x="{bx}" y="{branch_y}" width="{B潮汐CH_W}" height="{B潮汐CH_H}" rx="8" '
+        s += (f'<rect x="{bx}" y="{branch_y}" width="{BRANCH_W}" height="{BRANCH_H}" rx="8" '
               f'fill="{CARD}" stroke="{color}" stroke-width="1.8"/>\n')
         s += text(cx, branch_y + 34, bname, 15.5, C['dark'], 'bold')
 
@@ -56,7 +56,7 @@ def build() -> str:
         total_h = len(leaves) * LEAF_H + (len(leaves) - 1) * leaf_gap
         start_y = leaf_y + (250 - total_h) / 2
         spine_end = start_y + (len(leaves) - 1) * (LEAF_H + leaf_gap) + LEAF_H / 2
-        s += (f'<line x1="{cx}" y1="{branch_y + B潮汐CH_H}" x2="{cx}" y2="{spine_end}" '
+        s += (f'<line x1="{cx}" y1="{branch_y + BRANCH_H}" x2="{cx}" y2="{spine_end}" '
               f'stroke="{color}" stroke-width="1.8"/>\n')
         for li, leaf in enumerate(leaves):
             ly = start_y + li * (LEAF_H + leaf_gap)
