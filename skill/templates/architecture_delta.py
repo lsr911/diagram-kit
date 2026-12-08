@@ -58,8 +58,8 @@ def build() -> str:
     s += frame(W, '架构演进对比示例', '左 Before、右 After，中间列出增删改；适合讲“这次改造到底动了什么”')
 
     left_x, right_x = 60, 960
-    s += panel(left_x, 'Before · 现状', BEFORE, '#F7F8FA')
-    s += panel(right_x, 'After · 目标', AFTER, '#F5FAFF')
+    s += panel(left_x, 'Before · 现状', BEFORE, C['lighter'])
+    s += panel(right_x, 'After · 目标', AFTER, C['light'])
 
     # 变更清单（中间竖条）
     cx = 640

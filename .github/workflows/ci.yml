@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 注意：`check_registry.py --strict` 会把"离线目录 docs/map.html 落后"算失败。
+# 重建目录需要本机 Edge/Chrome，而仓库里还没有 build_catalog 脚本，所以 CI 只跑非 strict
+# （该告警仍在 PR 输出里可见）；等生成脚本落地后再加定时 strict 巡检。
+
+# 连续 push 时只保留最新一轮：渲染 job 要几分钟，旧的那轮没人看
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Windows runner 的管道 stdout 默认是 cp1252，脚本里一打中文就 UnicodeEncodeError
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  registry:
+    name: registry consistency (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Templates / descriptions / docs must agree
+        run: python tools/check_registry.py
+      - name: skill/ and plugin/assets/ must be byte-identical
+        run: python tools/sync_assets.py --check
+
+  plugin:
+    name: plugin schema + smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Output schemas match what the tools return
+        run: node plugin/tools/check-schema.mjs
+      - name: A broken schema degrades instead of breaking the session
+        run: node plugin/tools/smoke-tools.mjs
+
+  render:
+    name: render + lint (${{ matrix.theme }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [blue, red, dark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CJK fonts (otherwise Chinese renders as tofu)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Environment self-check
+        run: python scripts/check_env.py
+        working-directory: skill
+      - name: Render this theme (lints each template as it goes)
+        run: python templates/run_all.py --theme "${{ matrix.theme }}" --report "check-report-${{ matrix.theme }}.md"
+        working-directory: skill
+      - name: Strict lint (warnings fail)
+        run: python scripts/check_svg.py "templates/*.svg" --strict
+        working-directory: skill
+      - name: Upload quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagram-kit-report-${{ matrix.theme }}
+          path: skill/check-report-*.md
+          if-no-files-found: ignore
+

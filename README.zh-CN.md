@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**在 Agent 里说一句话，直接拿到能进汇报的图。** 40 个手写图模板，AI 可自己挑、自己填数据、
+**在 Agent 里说一句话，直接拿到能进汇报的图。** 43 个手写图模板，AI 可自己挑、自己填数据、
 自己质检，输出 2 倍 PNG。
 
 > 你：「画一张问答系统的技术架构图，深色主题。」
@@ -20,7 +20,7 @@
 | 「质量问题从哪来的，画个根因分析」 | 鱼骨图、决策树、桑基 |
 | 「这次迁移影响哪些服务」 | 组件依赖、架构演进 |
 
-背后是 Agent 从 **40 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
+背后是 Agent 从 **43 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
 
 ## 三种用法
 
@@ -48,17 +48,31 @@ python templates/c4_context.py --theme dark     # → c4_context-dark.png（2 �
 python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 ```
 
-## 40 个模板
+## 43 个模板
 
 **架构** — 分层架构 · C4 上下文 · 部署拓扑 · 组件依赖 · 数据流 DFD · 事件流 · 架构演进 ·
 服务蓝图 · 表结构 · UML 类图 · ER 模型
 
-**行为** — 泳道流程 · 链路时序 · UML 时序 · 状态机 · 决策树 · 飞轮循环 · 用户旅程 · 看板
+![分层架构](examples/01-architecture.png)
 
-**数据** — 柱状对比 · 分组柱状 · 瀑布 · 桑基 · 趋势折线 · 雷达 · 雷达+基线 · 热力图 ·
-容量水位 · 指标卡 · 矩形树图 · 漏斗 · 鱼骨图
+**行为** — 泳道流程 · 链路时序 · UML 时序 · 通用流程图 · 状态机 · 决策树 · 飞轮循环 ·
+用户旅程 · 看板
+
+![飞轮循环](examples/03-flywheel.png)
+
+**数据** — 柱状对比 · 分组柱状 · 瀑布 · 帕累托 · 桑基 · 斜率图 · 趋势折线 · 雷达 ·
+雷达+基线 · 热力图 · 容量水位 · 指标卡 · 矩形树图 · 漏斗 · 鱼骨图
+
+![桑基图](examples/02-sankey.png)
 
 **规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · 优先级矩阵 · 风险矩阵 · 树状分类 · 组织架构
+
+![架构演进](examples/04-architecture-delta.png)
+
+浏览全部：`docs/map.html`（离线单文件，三主题缩略图 + 一键复制数据字典）。它是生成物——
+新增模板后需在有 Edge/Chrome 的机器上重新生成，`tools/check_registry.py` 会在它落后时告警。
+
+![图型地图](examples/00-map.png)
 
 ## 三套主题，一个参数
 
@@ -70,6 +84,10 @@ python templates/radar.py --theme dark   # 深色：投影与深色 PPT
 
 ![三套主题](examples/05-themes.png)
 
+同一张图换三套主题（这条动图用 `python tools/make_demo_gif.py` 生成，改完主题重新跑一次即可）：
+
+![主题切换](examples/theme-switch.gif)
+
 ## 质检（图为什么看起来整齐）
 
 ```bash
@@ -77,7 +95,11 @@ python scripts/check_svg.py out/fig1.svg      # 无障碍 / 越界 / 斜线 / �
 python scripts/check_svg.py out/*.svg --fix   # 先自动修，再复检
 ```
 
-当前状态：**40 个模板，0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
+`--fix` 会把斜线连接改成正交折线、把越界文字拉回画布内——这两处正是"手工画的图"最容易显脏的地方：
+
+![自动修复](examples/fix-before-after.gif)
+
+当前状态：**43 个模板，0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
 
 ## 人也一样好用
 

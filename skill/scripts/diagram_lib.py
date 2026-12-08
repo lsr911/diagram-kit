@@ -24,18 +24,37 @@ THEMES = {
         'blue': '#2E75B6', 'dark': '#1F3864', 'light': '#EAF2FB', 'lighter': '#F8FBFF',
         'green': '#2E8B57', 'orange': '#C55A11', 'red': '#C00000', 'grey': '#6B7280',
         'line': '#E2E8F0', 'white': '#FFFFFF', 'card': '#FFFFFF', 'bg': '#FFFFFF', 'accent2': '#4472C4',
+        # 语义浅色底：红/橙/绿/蓝的 8% 填充，用于风险格、告警块、基线柱
+        'red_soft': '#FDECEC', 'orange_soft': '#FDF3E7', 'green_soft': '#EAF6EE', 'base_bar': '#BDD7EE',
+        # mid_bar：三档序列色里的中间那档（浅→中→深），配合 base_bar / blue 表示时间推进
+        'mid_bar': '#7EB6E8',
+        # row_alt：表格/泳道的隔行底色。深色主题下 C['lighter'] 与 C['card'] 会撞成同一个值，
+        # 隔行斑马就消失了，所以单独给一个与 card 有差别的令牌。
+        'row_alt': '#F2F6FC',
+        # deep：比主色更深的实心块（桑基左列、强调条），深色主题下改用中蓝，避免变成浅色块
+        'deep': '#1F3864',
     },
     # 朱砂红：适合汇报封面、评审材料
     'red': {
         'blue': '#C8102E', 'dark': '#5A0F1C', 'light': '#FBECEE', 'lighter': '#FFF8F8',
         'green': '#2E7D4F', 'orange': '#C55A11', 'red': '#8B0000', 'grey': '#6B7280',
         'line': '#F0DADD', 'white': '#FFFFFF', 'card': '#FFFFFF', 'bg': '#FFFFFF', 'accent2': '#E4506A',
+        'red_soft': '#FDECEC', 'orange_soft': '#FDF3E7', 'green_soft': '#EAF6EE', 'base_bar': '#BDD7EE',
+        'mid_bar': '#E4506A',
+        'row_alt': '#FFF2F3',
+        'deep': '#5A0F1C',
     },
     # 深色底：适合投屏、暗色 PPT
     'dark': {
         'blue': '#4C9BE8', 'dark': '#E8EEF7', 'light': '#1B2A40', 'lighter': '#16233A',
         'green': '#3DBE7B', 'orange': '#E8934A', 'red': '#FF6B6B', 'grey': '#9AA7BD',
         'line': '#2B3B55', 'white': '#FFFFFF', 'card': '#16233A', 'bg': '#0F1B2D', 'accent2': '#6FB1F0',
+        # 深色主题下同样的语义色要压成低亮度底，否则白底会糊在深背景上；
+        # base_bar 要能在深底上看清（≥3:1），所以用中蓝而不是更深的藏青。
+        'red_soft': '#2B1720', 'orange_soft': '#2A2018', 'green_soft': '#152A1F', 'base_bar': '#3D6A9E',
+        'mid_bar': '#4A93D6',
+        'row_alt': '#1A2942',
+        'deep': '#2F5A96',
     },
 }
 
@@ -130,8 +149,17 @@ _LEGACY_FILL = {
     '#F8FBFF': 'lighter',
     '#F7F8FA': 'lighter',
     '#F5FAFF': 'lighter',
+    '#FAFCFF': 'lighter',
+    '#F4F8FD': 'lighter',
+    '#F3F7FD': 'lighter',
     '#FFFFFF': 'card',
     '#EAf2FB'.upper(): 'light',
+    '#FDECEC': 'red_soft',
+    '#FDF3E7': 'orange_soft',
+    '#EAF6EE': 'green_soft',
+    '#E8F5EC': 'green_soft',
+    '#FFF9F0': 'orange_soft',
+    '#BDD7EE': 'base_bar',
 }
 
 
@@ -144,14 +172,17 @@ def norm_fill(color):
     return C[token] if token else color
 
 
-def rect(x, y, w, h, fill=C['light'], stroke=C['blue'], rx=10, sw=1.6, dash=None) -> str:
-    fill = norm_fill(fill)
+def rect(x, y, w, h, fill=None, stroke=None, rx=10, sw=1.6, dash=None) -> str:
+    # 默认值写成 None 再在调用期解析：函数默认参数在 import 时就求值，
+    # 写成 fill=C['light'] 会把蓝主题的颜色永久绑死，换主题后不跟随。
+    fill = norm_fill(fill if fill is not None else C['light'])
+    stroke = stroke or C['blue']
     d = f' stroke-dasharray="{dash}"' if dash else ''
     return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" '
             f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>\n')
 
 
-def box(x, y, w, h, label: str, sub: str = None, fill=C['light'], stroke=C['blue'],
+def box(x, y, w, h, label: str, sub: str = None, fill=None, stroke=None,
         size: float = 17, sub_size: float = 12.5, rx=10) -> str:
     """卡片：居中标题（+可选副标题）。文字超过框宽会溢出，调用方自己控制。"""
     out = rect(x, y, w, h, fill, stroke, rx)
@@ -163,9 +194,11 @@ def box(x, y, w, h, label: str, sub: str = None, fill=C['light'], stroke=C['blue
     return out
 
 
-def hbox(x, y, w, h, title: str, lines, color=C['blue'], fill=C['lighter'],
+def hbox(x, y, w, h, title: str, lines, color=None, fill=None,
          title_size: float = 15, line_size: float = 12.5, band: int = 40) -> str:
     """带色带的左对齐卡片：标题 + 多行正文（推荐用于流程节点/说明卡）。"""
+    color = color or C['blue']
+    fill = norm_fill(fill if fill is not None else C['lighter'])
     out = rect(x, y, w, h, fill, color, 10)
     out += f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{band}" rx="10" fill="{color}" opacity="0.14"/>\n'
     out += text(x + 14, y + band - 12, title, title_size, C['dark'], 'bold', 'start')
@@ -176,22 +209,38 @@ def hbox(x, y, w, h, title: str, lines, color=C['blue'], fill=C['lighter'],
     return out
 
 
-def arrow(x1, y1, x2, y2, color=None, marker='arrow', width=1.8, dash=None) -> str:
+def marker_for(color) -> str:
+    """按线条颜色挑箭头 marker：绿线配绿箭头，橙线配橙箭头，否则蓝箭头。
+
+    以前 arrow() 的 marker 默认恒为 'arrow'（蓝色），于是绿/橙分支顶着蓝箭头——
+    三套主题都一样错，而且每个新模板都要自己记得传 marker。
+    颜色比较不区分大小写，避免模板写成 #3dbe7b 时静默退回蓝箭头。
+    """
+    table = {C['green'].upper(): 'arrowG', C['orange'].upper(): 'arrowO', C['red'].upper(): 'arrowR'}
+    return table.get(str(color).upper(), 'arrow')
+
+
+def arrow(x1, y1, x2, y2, color=None, marker=None, width=1.8, dash=None) -> str:
     color = color or C['blue']
+    marker = marker or marker_for(color)
     d = f' stroke-dasharray="{dash}"' if dash else ''
     return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" '
             f'stroke-width="{width}" marker-end="url(#{marker})"{d}/>\n')
 
 
-def path(d: str, color=None, marker='arrow', width=2, dash='6 5') -> str:
+def path(d: str, color=None, marker=None, width=2, dash='6 5') -> str:
     color = color or C['green']
-    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" '
-            f'stroke-dasharray="{dash}" marker-end="url(#{marker})"/>\n')
+    marker = marker or marker_for(color)
+    dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
+    return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"'
+            f'{dash_attr} marker-end="url(#{marker})"/>\n')
 
 
-def callout(x, y, w, h, title: str, lines, fill='#FDECEC', stroke=C['red'],
+def callout(x, y, w, h, title: str, lines, fill=None, stroke=None,
             title_size: float = 15, line_size: float = 12.5) -> str:
     """问题/结论说明卡：标题 + 多行文本。"""
+    fill = norm_fill(fill if fill is not None else C['red_soft'])
+    stroke = stroke or C['red']
     out = rect(x, y, w, h, fill, stroke, 10, 1.4)
     out += text(x + 16, y + 30, title, title_size, C['dark'], 'bold', 'start')
     ty = y + 56
@@ -212,13 +261,15 @@ def legend(x, y, items, gap=150, size: float = 13) -> str:
 
 
 # ---------- 常用图表 ----------
-def edge_label(x, y, s, size=11.5, color=None, anchor='middle', pad=4, bg='#FFFFFF',
+def edge_label(x, y, s, size=11.5, color=None, anchor='middle', pad=4, bg=None,
                chars_per_em=1.0) -> str:
-    """连线标签：先铺一层白底再写字，压在线上也不会糊（也满足质检的“文字压线”规则）。
+    """连线标签：先铺一层底衬再写字，压在线上也不会糊（也满足质检的“文字压线”规则）。
 
     x, y 是文字基线中心；anchor 与 text() 一致（start / middle / end）。
+    bg 默认取当前主题的卡片色 C['card']：深色主题下是深面板，不会出现白色补丁。
     """
     color = color or C['grey']
+    bg = norm_fill(bg if bg is not None else C['card'])
     w = sum(size * (1.0 if '\u4e00' <= ch <= '\u9fff' else 0.55) for ch in str(s))
     left = x - w / 2 if anchor == 'middle' else (x - w if anchor == 'end' else x)
     height = size + pad * 2
@@ -253,7 +304,7 @@ def stacked(x, y, w, h, segments, label_inline_min=42) -> str:
         sw = w * value / 100.0
         if sw <= 0:
             continue
-        out += f'<rect x="{cx:.1f}" y="{y}" width="{sw:.1f}" height="{h}" fill="{color}" stroke="#FFFFFF" stroke-width="1"/>\n'
+        out += f'<rect x="{cx:.1f}" y="{y}" width="{sw:.1f}" height="{h}" fill="{color}" stroke="{C["bg"]}" stroke-width="1"/>\n'
         if sw >= label_inline_min:
             out += text(cx + sw / 2, y + h * 0.65, f'{value:g}', 12.5, text_color, 'bold')
         cx += sw
@@ -261,8 +312,10 @@ def stacked(x, y, w, h, segments, label_inline_min=42) -> str:
 
 
 def waterfall(x, y, w, h, base, steps, lo=None, hi=None, bar_w=80, gap=110,
-              color=C['green'], base_color='#BDD7EE') -> str:
+              color=None, base_color=None) -> str:
     """瀑布图：base 起点值，steps = [(名称, 增量, 附加说明), ...]。"""
+    color = color or C['green']
+    base_color = norm_fill(base_color or C['base_bar'])
     lo = lo if lo is not None else base - 6
     hi = hi if hi is not None else base + sum(s[1] for s in steps) + 4
     scale = h / (hi - lo)
