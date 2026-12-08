@@ -61,7 +61,7 @@ diagram-kit/
 │   ├── render_svg.py        # SVG/HTML → PNG（Edge/Chrome headless，2x）
 │   ├── svg_a11y.py          # 无障碍契约注入（role/title/desc）
 │   └── check_svg.py         # 自动质检：越界/斜线/重叠/预算/字体
-├── templates/               # 43 个可直接跑的模板（见下方速查表）
+├── templates/               # 44 个可直接跑的模板（见下方速查表）
 └── references/
     └── style-guide.md       # 完整规范 + 常见返工点 + Word/Wiki 插图尺寸
 ```
@@ -73,6 +73,7 @@ diagram-kit/
 | 分层架构、能力分层 | `arch_layers.py` | 层标题 + 每层 N 张卡片，层内横向箭头 |
 | 角色 × 阶段的任务分工 | `swimlane.py` | 四泳道六阶段，`TASKS` 一个元组一张卡 |
 | 通用流程（含判定分支） | `flowchart.py` | 起止胶囊 + 处理卡 + 判定菱形，分支左右分开、连线正交 |
+| 发布流水线（阶段/门禁/失败率） | `ci_pipeline.py` | 横向阶段卡 + 门禁说明 + 失败占比条（≥8% 橙、≥20% 红） |
 | 改造前后对比（柱状 + 堆叠） | `bars_compare.py` | 上：分组柱状；下：堆叠占比条 + 右侧数值列 |
 | 提升拆解（起点→贡献项→终点） | `waterfall.py` | 单段贡献 = 变化 × 权重 |
 | 关键少数（帕累托） | `pareto.py` | 降序柱 + 累计占比线，80% 线标出先动手的几类 |
@@ -114,7 +115,7 @@ diagram-kit/
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
-模板总数 43 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
+模板总数 44 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
 再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
 `python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
 手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
@@ -132,7 +133,7 @@ diagram-kit/
 
 ```powershell
 python templates\arch_layers.py --theme red     # 输出 arch_layers-red.png
-python templates\run_all.py --theme dark        # 批量：43 个模板全出深色版
+python templates\run_all.py --theme dark        # 批量：44 个模板全出深色版
 ```
 
 要点：
