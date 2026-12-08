@@ -59,7 +59,7 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
 
 ## Changing a shared primitive
 
-`skill/scripts/diagram_lib.py` and `check_svg.py` are used by all 49 templates, so after editing run:
+`skill/scripts/diagram_lib.py` and `check_svg.py` are used by all 50 templates, so after editing run:
 
 ```bash
 cd skill

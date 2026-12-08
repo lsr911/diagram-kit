@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**在 Agent 里说一句话，直接拿到能进汇报的图。** 49 个手写图模板，AI 可自己挑、自己填数据、
+**在 Agent 里说一句话，直接拿到能进汇报的图。** 50 个手写图模板，AI 可自己挑、自己填数据、
 自己质检，输出 2 倍 PNG。
 
 > 你：「画一张问答系统的技术架构图，深色主题。」
@@ -20,7 +20,7 @@
 | 「质量问题从哪来的，画个根因分析」 | 鱼骨图、决策树、桑基 |
 | 「这次迁移影响哪些服务」 | 组件依赖、架构演进 |
 
-背后是 Agent 从 **49 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
+背后是 Agent 从 **50 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
 
 ## 三种用法
 
@@ -48,7 +48,7 @@ python templates/c4_context.py --theme dark     # → c4_context-dark.png（2 �
 python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 ```
 
-## 49 个模板
+## 50 个模板
 
 **架构** — 分层架构 · C4 上下文 · C4 容器图 · 部署拓扑 · 组件依赖 · 数据流 DFD · 事件流 · RAG 链路 · 架构演进 ·
 服务蓝图 · 表结构 · UML 类图 · ER 模型
@@ -65,7 +65,7 @@ python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 
 ![桑基图](examples/02-sankey.png)
 
-**规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · RACI 矩阵 · 优先级矩阵 · 风险矩阵 · 树状分类 · 组织架构
+**规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · RACI 矩阵 · 优先级矩阵 · 风险矩阵 · WBS · 树状分类 · 组织架构
 
 ![架构演进](examples/04-architecture-delta.png)
 
@@ -99,7 +99,7 @@ python scripts/check_svg.py out/*.svg --fix   # 先自动修，再复检
 
 ![自动修复](examples/fix-before-after.gif)
 
-当前状态：**49 个模板，0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
+当前状态：**50 个模板，0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
 
 ## 人也一样好用
 

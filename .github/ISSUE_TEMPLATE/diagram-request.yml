@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        提之前先看一眼 `skill/SKILL.md` 的速查表（49 个图型）和 `docs/map.html`，
+        提之前先看一眼 `skill/SKILL.md` 的速查表（50 个图型）和 `docs/map.html`，
         很多需求用现有图型换个数据就能满足。
 
   - type: input
