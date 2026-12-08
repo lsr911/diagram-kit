@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Say it in your agent, get the diagram.** 45 hand-built diagram templates that an AI agent can
+**Say it in your agent, get the diagram.** 46 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
 > You: “画一张问答系统的技术架构图，深色主题。”
@@ -20,7 +20,7 @@ drive directly — architecture, flows, sequence, charts, planning — exported 
 | “质量问题是从哪来的，画个根因分析” | fishbone, decision tree, sankey |
 | “这次迁移影响哪些服务” | component dependency, architecture delta |
 
-Under the hood the agent picks one of **45 templates**, fills a data dict, renders SVG → 2× PNG,
+Under the hood the agent picks one of **46 templates**, fills a data dict, renders SVG → 2× PNG,
 and lints the result before handing it back.
 
 ## Three ways to use it
@@ -47,17 +47,17 @@ dsh plugin install ./diagram-kit/plugin
 
 ```bash
 python templates/c4_context.py --theme dark     # → c4_context-dark.png (2×)
-python templates/run_all.py --report report.md  # render 45 + quality report
+python templates/run_all.py --report report.md  # render 46 + quality report
 ```
 
-## The 45 templates
+## The 46 templates
 
 **Architecture** — layered · C4 context · C4 container · deployment · component dependency · DFD · event flow ·
 architecture delta · service blueprint · DB schema · UML class · ER model
 
 ![Layered architecture](examples/01-architecture.png)
 
-**Behaviour** — swimlane · request sequence · UML sequence · flowchart · CI/CD pipeline · state machine ·
+**Behaviour** — swimlane · request sequence · UML sequence · flowchart · CI/CD pipeline · agent loop · state machine ·
 decision tree · flywheel · user journey · kanban
 
 ![Flywheel](examples/03-flywheel.png)
@@ -104,7 +104,7 @@ canvas — the two things that make a hand-made diagram look careless:
 
 ![Auto-fix](examples/fix-before-after.gif)
 
-Current state: **45 templates, 0 errors, 0 warnings.** Every figure carries a footnote, uses one
+Current state: **46 templates, 0 errors, 0 warnings.** Every figure carries a footnote, uses one
 accent colour, and routes connectors orthogonally.
 
 The linter also catches theme mistakes — for example a hard-coded `fill="#FFFFFF"` that would turn
