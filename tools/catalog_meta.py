@@ -72,6 +72,7 @@ CARDS = [
     ('release_timeline', '版本演进', '规划与决策', ['讲排期'], []),
     ('gantt', '甘特', '规划与决策', ['讲排期', '讲迁移'], []),
     ('matrix_compare', '对比矩阵', '规划与决策', ['讲排期', '讲取舍'], []),
+    ('raci_matrix', 'RACI 矩阵', '规划与决策', ['讲排期', '讲取舍'], ['RACI', '责任', '分工', '矩阵']),
     ('priority_matrix', '优先级矩阵', '规划与决策', ['讲取舍'], []),
     ('risk_matrix', '风险矩阵', '规划与决策', ['讲取舍', '讲迁移'], []),
     ('tree', '树状分类', '规划与决策', ['讲取舍'], []),
@@ -81,6 +82,7 @@ CARDS = [
 # 插件工具里展示的一句话描述（plugin/lib/templates.js 由 tools/gen_descriptions.py 生成）
 # 格式：模板名 -> 描述；与 CARDS 的展示名可以不同，描述更强调「这张图长什么样」。
 DESC = {
+    'raci_matrix': 'RACI 矩阵（任务 × 角色：R/A/C/I 自动上色）',
     'calendar_heatmap': '日历热力图（一屏看一个季度，按天着色）',
     'rag_pipeline': 'RAG / LLM 链路图（离线入库 + 在线问答，参数与兜底）',
     'agent_loop': 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
