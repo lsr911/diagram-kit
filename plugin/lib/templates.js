@@ -12,6 +12,7 @@ export const TEMPLATES = join(ASSETS, 'templates');
 const DESCRIPTIONS = {
   arch_layers: '分层架构图（层标题 + 每层卡片 + 层内箭头）',
   c4_context: 'C4 系统上下文图（外部角色与系统）',
+  c4_container: 'C4 Container 图（系统内可部署单元 + 外部依赖）',
   deployment: '部署拓扑图（分区 + 节点 + 链路）',
   component_dependency: '组件依赖图（强/弱依赖）',
   dfd: '数据流图（实体-处理-存储）',
