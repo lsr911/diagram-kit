@@ -61,7 +61,7 @@ diagram-kit/
 │   ├── render_svg.py        # SVG/HTML → PNG（Edge/Chrome headless，2x）
 │   ├── svg_a11y.py          # 无障碍契约注入（role/title/desc）
 │   └── check_svg.py         # 自动质检：越界/斜线/重叠/预算/字体
-├── templates/               # 48 个可直接跑的模板（见下方速查表）
+├── templates/               # 49 个可直接跑的模板（见下方速查表）
 └── references/
     └── style-guide.md       # 完整规范 + 常见返工点 + Word/Wiki 插图尺寸
 ```
@@ -83,6 +83,7 @@ diagram-kit/
 | 接口链路 / 兜底时序（带耗时） | `sequence.py` | 左侧时间 + 步骤卡，右侧问题说明 |
 | 状态流转（识别→检索→兜底→话术） | `state_machine.py` | 边路径**显式给折点**，避免穿框 |
 | 方案对比矩阵（✓/✗/△） | `matrix_compare.py` | 单元格符号自动上色 |
+| RACI 责任矩阵 | `raci_matrix.py` | 任务 × 角色，R/A/C/I 四色；每行一个 A |
 | 效果页关键数字 | `kpi_cards.py` | 4~6 个大数字卡 |
 | 排期 / 阶段计划 | `gantt.py` | 横轴按单位分列，深色=进度 |
 | 多维评分对比 | `radar.py` | 4~7 个维度，2~3 个系列叠加 |
@@ -119,7 +120,7 @@ diagram-kit/
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
-模板总数 48 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
+模板总数 49 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
 再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
 `python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
 手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
@@ -137,7 +138,7 @@ diagram-kit/
 
 ```powershell
 python templates\arch_layers.py --theme red     # 输出 arch_layers-red.png
-python templates\run_all.py --theme dark        # 批量：48 个模板全出深色版
+python templates\run_all.py --theme dark        # 批量：49 个模板全出深色版
 ```
 
 要点：

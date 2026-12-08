@@ -54,6 +54,7 @@ const DESCRIPTIONS = {
   release_timeline: '版本演进时间线',
   gantt: '甘特条（阶段排期 / 进度）',
   matrix_compare: '对比矩阵（✓/✗/△ 自动上色）',
+  raci_matrix: 'RACI 矩阵（任务 × 角色：R/A/C/I 自动上色）',
   priority_matrix: '优先级散点矩阵',
   risk_matrix: '风险矩阵（概率 × 影响）',
   tree: '树状分类图（能力地图 / 模块树）',
