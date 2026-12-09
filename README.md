@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Say it in your agent, get the diagram.** 57 hand-built diagram templates that an AI agent can
+**Say it in your agent, get the diagram.** 58 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
 > You: “画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。”
@@ -81,7 +81,7 @@ One cell per day, a quarter at a glance:
 
 ![Calendar heatmap](examples/08-calendar-heatmap.png)
 
-**Planning** — timeline · release timeline · gantt · comparison matrix · RACI matrix · SWOT · priority matrix ·
+**Planning** — timeline · release timeline · gantt · comparison matrix · ADR · RACI matrix · SWOT · priority matrix ·
 risk matrix · WBS · SIPOC · tree · org chart
 
 ![Architecture delta](examples/04-architecture-delta.png)
