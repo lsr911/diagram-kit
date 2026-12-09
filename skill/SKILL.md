@@ -106,6 +106,7 @@ diagram-kit/
 | 趋势折线图 | `line_trend.py` | 指标随时间变化，双系列对比 |
 | 组件依赖图 | `component_dependency.py` | 服务方块 + 强/弱依赖连线 |
 | 数据流图（DFD） | `dfd.py` | 实体 → 处理 → 数据存储三列 |
+| 数据血缘 / 影响面 | `data_lineage.py` | 四层从左到右，红色只画本次改动的链路 |
 | 事件流 / 消息流图 | `event_flow.py` | 生产者 → Topic → 消费组 |
 | 容量水位图 | `capacity_gauge.py` | 当前水位 + 三色阈值带 |
 | 雷达 + 基线对比 | `radar_baseline.py` | 虚线基线 vs 实心当前 |
