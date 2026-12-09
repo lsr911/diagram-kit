@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-diagram-kit",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Render diagram-kit SVG/HTML into 2x PNG with the local Edge/Chrome, and run the bundled Python templates.",
   "type": "module",
@@ -26,6 +26,9 @@
     }
   },
   "scripts": {
-    "check:schema": "node tools/check-schema.mjs"
+    "check:schema": "node tools/check-schema.mjs",
+    "build:assets": "python ../tools/sync_assets.py",
+    "check:assets": "python ../tools/sync_assets.py --check",
+    "prepack": "python ../tools/sync_assets.py"
   }
 }

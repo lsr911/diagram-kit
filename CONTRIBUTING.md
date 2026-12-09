@@ -74,6 +74,24 @@ cd ..
 python tools/sync_assets.py && python tools/check_registry.py
 ```
 
+## Two copies of the Python side (`skill/` and `plugin/assets/`)
+
+`plugin/assets/` is a committed copy of `skill/`. It is **deliberate**, not an
+oversight:
+
+- `dsh plugin install ./plugin` installs that folder on its own, so the Python
+  scripts and templates have to be inside it at install time. A copy generated
+  during install would break clone → install (the path the README advertises)
+  and would make installing depend on npm lifecycle scripts running.
+- The cost is small and bounded: ~72 text files, ~0.28 MB. Nothing binary is
+  duplicated.
+- Drift is prevented, not hoped for: `tools/sync_assets.py --check` runs in the
+  `registry` CI job on **both** Linux and Windows, and `plugin/package.json` runs
+  the same sync as `prepack`, so a tarball is never stale.
+
+So: edit `skill/…`, then `python tools/sync_assets.py`. Never hand-edit
+`plugin/assets/` — the next sync reverts it.
+
 ## Pull requests
 
 - One diagram type (or one concern) per PR — easier to review, easier to revert.
