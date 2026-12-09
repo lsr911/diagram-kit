@@ -34,7 +34,12 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
      plugin description** (`DESC`); the plugin's description table and the catalog are both
      generated from this file
    - `skill/SKILL.md` → the scenario table
-   - every README / `plugin/docs/DETAIL.md` that states the template count
+   - the two READMEs: add the type to its group line, and bump the count in the first sentence
+     (the only places that state a number — everything else says "all templates")
+
+   > **Don't write the template count into other docs.** `docs/intro.zh-CN.md`, the plugin
+   > README/DETAIL, the locale files and the issue forms deliberately say "50+" or "all
+   > templates", so adding a template never turns into a repo-wide search-and-replace.
 5. **Regenerate the two generated artifacts** (repo root):
    ```bash
    python tools/gen_descriptions.py     # plugin/lib/templates.js
@@ -59,7 +64,7 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
 
 ## Changing a shared primitive
 
-`skill/scripts/diagram_lib.py` and `check_svg.py` are used by all 51 templates, so after editing run:
+`skill/scripts/diagram_lib.py` and `check_svg.py` are used by every template, so after editing run:
 
 ```bash
 cd skill

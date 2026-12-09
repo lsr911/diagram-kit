@@ -61,7 +61,7 @@ diagram-kit/
 │   ├── render_svg.py        # SVG/HTML → PNG（Edge/Chrome headless，2x）
 │   ├── svg_a11y.py          # 无障碍契约注入（role/title/desc）
 │   └── check_svg.py         # 自动质检：越界/斜线/重叠/预算/字体
-├── templates/               # 51 个可直接跑的模板（见下方速查表）
+├── templates/               # 可直接跑的模板（见下方速查表）
 └── references/
     └── style-guide.md       # 完整规范 + 常见返工点 + Word/Wiki 插图尺寸
 ```
@@ -122,7 +122,7 @@ diagram-kit/
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |
 | 数据库表结构 | `db_schema.py` | 字段类型 / 索引 / 约束 |
 
-模板总数 51 个。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
+模板总数以 `python tools/check_registry.py` 的输出为准。新增模板时：复制最接近的一份 → 改数据 → 用 `python templates/xxx.py` 自渲染 → 确认无溢出后写入本表；
 再在 `tools/catalog_meta.py` 里补一行（展示名/分组/场景/关键词/描述），最后在**仓库根**跑
 `python tools/gen_descriptions.py && python tools/build_catalog.py` 生成插件描述表与离线目录。
 手工要维护的只剩四处：模板本体、`catalog_meta.py`、本表、文档里的数量。
@@ -140,7 +140,7 @@ diagram-kit/
 
 ```powershell
 python templates\arch_layers.py --theme red     # 输出 arch_layers-red.png
-python templates\run_all.py --theme dark        # 批量：51 个模板全出深色版
+python templates\run_all.py --theme dark        # 批量：全部模板全出深色版
 ```
 
 要点：
@@ -191,7 +191,7 @@ python scripts/check_env.py
 
 ## 4.5 质量纪律（借鉴 diagram-design 的取舍）
 
-参考开源项目 `cathrynlavery/diagram-design`（MIT，52 种图型、编辑级设计系统）后，采纳了下面几条，
+参考开源项目 `cathrynlavery/diagram-design`（MIT，编辑级设计系统）后，采纳了下面几条，
 其余做法（单文件 HTML + Google Fonts + 网页交互）不引入——我们的产物是给 Word / Wiki 用的 PNG。
 
 ### 焦点色纪律
