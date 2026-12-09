@@ -255,8 +255,14 @@ s += edge_label(632, 300, '识别成功', 11.5, anchor='start')  # 放线右侧
 - `docs/map.html`：单文件可点版，缩略图内联，支持搜索、点开看大图、复制命令。
 
 > 上面两份都在**仓库**里（`skill/` 单独分发时不含 `docs/` 与 `tools/`）。
-> 需要重建时在仓库根跑 `python tools/build_catalog.py`；元数据在 `tools/catalog_meta.py`，
-> `python tools/build_catalog.py --check` 只校验是否落后，不渲染。
+> 元数据只有一处：`tools/catalog_meta.py`。重建与校验：
+>
+> ```bash
+> python tools/build_catalog.py            # docs/map.html（需本机 Edge/Chrome）
+> python tools/build_catalog.py --check    # 只校验是否落后，不渲染
+> python tools/build_map_poster.py         # examples/00-map.png 海报（同上）
+> python tools/build_map_poster.py --check # 只比对 00-map.json，不渲染
+> ```
 
 ### 自动质检（渲染后自动跑）
 ```bash

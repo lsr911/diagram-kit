@@ -13,6 +13,7 @@
 | 两个 README 首句里的模板数量 | 手写（其余文档不写死数字） |
 | `plugin/lib/templates.js` 的 DESCRIPTIONS | `tools/gen_descriptions.py` 生成 |
 | `docs/map.html` 离线目录 | `tools/build_catalog.py` 生成 |
+| `examples/00-map.png` 图型地图海报 | `tools/build_map_poster.py` 生成 |
 
 另外还要检查 `scripts/_budget.json` 的键都有对应模板。
 
@@ -184,6 +185,32 @@ def check_catalog(names: list[str], rep: Report) -> None:
              f'  修复：python tools/build_catalog.py（需 Edge/Chrome）')
 
 
+def check_poster(rep: Report) -> None:
+    """examples/00-map.png 也是生成物，靠 examples/00-map.json 判是否落后。
+
+    只比数字与分组指纹，不比 mtime（git 检出会刷新 mtime，不可信），也就不用
+    为了校验去启动浏览器——渲染仍然只在真正重建时发生。
+    """
+    script = ROOT / 'tools' / 'build_map_poster.py'
+    if not script.exists():
+        rep.warn('tools/build_map_poster.py 不存在，跳过图型地图海报检查')
+        return
+    env = dict(os.environ, PYTHONIOENCODING='utf-8')
+    try:
+        proc = subprocess.run([sys.executable, str(script), '--check'],
+                              capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', env=env)
+    except OSError as exc:
+        rep.warn(f'图型地图海报检查没跑起来：{exc}')
+        return
+    if proc.returncode == 0:
+        rep.ok('examples/00-map.png: 图型地图海报与模板一致')
+        return
+    detail = ' '.join(line.strip() for line in
+                      ((proc.stdout or '') + (proc.stderr or '')).splitlines() if line.strip())
+    rep.warn(f'{detail[:260]}  修复：python tools/build_map_poster.py')
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description='校验模板注册一致性')
     ap.add_argument('--strict', action='store_true', help='warn 也算失败（CI 用）')
@@ -203,6 +230,7 @@ def main(argv: list[str] | None = None) -> int:
     check_budget(names, rep)
     check_counts(names, rep)
     check_catalog(names, rep)
+    check_poster(rep)
 
     if not args.quiet:
         print('== 模板注册一致性 ==')

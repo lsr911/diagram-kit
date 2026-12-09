@@ -44,6 +44,7 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
    ```bash
    python tools/gen_descriptions.py     # plugin/lib/templates.js
    python tools/build_catalog.py        # docs/map.html (needs Edge/Chrome; --only your_type is faster)
+python tools/build_map_poster.py     # examples/00-map.png poster (also needs a browser)
    ```
    `--check` on either script tells you whether it is stale without writing anything.
 6. **Demo material (optional but welcome)**:
@@ -101,7 +102,8 @@ So: edit `skill/…`, then `python tools/sync_assets.py`. Never hand-edit
 
 ## 中文补充
 
-- 图型速查表在 `skill/SKILL.md`；`docs/map.html` 是离线目录（生成物：`python tools/build_catalog.py` 重建）。
+- 图型速查表在 `skill/SKILL.md`；`docs/map.html` 是离线目录、`examples/00-map.png` 是竖版海报，
+  两者都是生成物（`python tools/build_catalog.py` / `python tools/build_map_poster.py` 重建）。
 - 提交前跑这一组即可（先 `cd skill` 渲染与质检，再回仓库根跑门禁与生成）：
   ```bash
   cd skill
@@ -111,6 +113,7 @@ So: edit `skill/…`, then `python tools/sync_assets.py`. Never hand-edit
   python tools/sync_assets.py
   python tools/gen_descriptions.py
   python tools/build_catalog.py
+  python tools/build_map_poster.py
   python tools/check_registry.py
   ```
   `check_svg.py` 会自己展开通配符，所以 PowerShell / bash 下写法一致。
