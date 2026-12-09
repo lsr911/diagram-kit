@@ -48,6 +48,7 @@ const DESCRIPTIONS = {
   capacity_gauge: '容量水位图（阈值带）',
   kpi_cards: '关键指标数字卡（4~6 张大数字）',
   treemap: '矩形树图（占比）',
+  donut: '环形占比图（单色阶 + 一个焦点色，中心放总量）',
   funnel: '漏斗 / 转化率',
   fishbone: '鱼骨图（根因分析）',
   pareto: '帕累托图（降序柱 + 累计占比线，标出关键少数）',
