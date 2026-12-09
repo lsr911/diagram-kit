@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Say it in your agent, get the diagram.** 59 hand-built diagram templates that an AI agent can
+**Say it in your agent, get the diagram.** 60 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
 > You: “画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。”
@@ -63,7 +63,7 @@ python templates/run_all.py --report report.md  # render all + quality report
 ## The templates
 
 **Architecture** — layered · C4 context · C4 container · deployment · component dependency · DFD · data lineage · event flow · RAG pipeline ·
-architecture delta · service blueprint · DB schema · UML class · ER model
+architecture delta · service blueprint · DB schema · UML class · ER model · API contract
 
 ![Layered architecture](examples/01-architecture.png)
 

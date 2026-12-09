@@ -23,6 +23,7 @@ const DESCRIPTIONS = {
   service_blueprint: '服务蓝图（可见线）',
   db_schema: '数据库表结构（索引/约束）',
   uml_class: 'UML 类图',
+  api_contract: 'API 契约卡（请求/响应、错误码、鉴权限流、变更兼容性）',
   er_diagram: 'ER 数据模型',
   swimlane: '泳道流程图（角色 × 阶段）',
   sequence: '链路时序（步骤 + 耗时 + 问题标注）',

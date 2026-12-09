@@ -118,6 +118,7 @@ diagram-kit/
 | 优先级散点矩阵 | `priority_matrix.py` | 价值 × 工作量四象限 |
 | ER / 数据模型 | `er_diagram.py` | 实体框 + 字段 + 基数关系 |
 | UML 类图 | `uml_class.py` | 类框 + 继承三角 |
+| API 契约（一页写清） | `api_contract.py` | 请求/响应 + 错误码表 + 鉴权限流 + 兼容性 |
 | 漏斗 / 转化率 | `funnel.py` | 逐级流量与转化率 |
 | 鱼骨图（根因） | `fishbone.py` | 主干结果 + 四类原因 |
 | 飞轮 / 循环 | `flywheel.py` | 首尾相接的强化回路 |
