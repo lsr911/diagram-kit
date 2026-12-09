@@ -59,6 +59,7 @@ const DESCRIPTIONS = {
   release_timeline: '版本演进时间线',
   gantt: '甘特条（阶段排期 / 进度）',
   matrix_compare: '对比矩阵（✓/✗/△ 自动上色）',
+  adr_card: 'ADR 决策记录（选项对比 + 结论 + 代价与推翻条件）',
   raci_matrix: 'RACI 矩阵（任务 × 角色：R/A/C/I 自动上色）',
   priority_matrix: '优先级散点矩阵',
   swot: 'SWOT 分析（优势/劣势/机会/威胁四象限 + 落动作）',

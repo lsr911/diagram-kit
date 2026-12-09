@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**在 Agent 里说一句话，直接拿到能进汇报的图。** 57 个手写图模板，AI 可自己挑、自己填数据、
+**在 Agent 里说一句话，直接拿到能进汇报的图。** 58 个手写图模板，AI 可自己挑、自己填数据、
 自己质检，输出 2 倍 PNG。
 
 > 你：「画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。」
@@ -79,7 +79,7 @@ python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 
 ![日历热力图](examples/08-calendar-heatmap.png)
 
-**规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · RACI 矩阵 · SWOT · 优先级矩阵 · 风险矩阵 · WBS · SIPOC · 树状分类 · 组织架构
+**规划** — 时间轴 · 版本演进 · 甘特 · 对比矩阵 · ADR 决策记录 · RACI 矩阵 · SWOT · 优先级矩阵 · 风险矩阵 · WBS · SIPOC · 树状分类 · 组织架构
 
 ![架构演进](examples/04-architecture-delta.png)
 
