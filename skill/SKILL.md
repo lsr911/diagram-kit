@@ -118,6 +118,7 @@ diagram-kit/
 | 鱼骨图（根因） | `fishbone.py` | 主干结果 + 四类原因 |
 | 飞轮 / 循环 | `flywheel.py` | 首尾相接的强化回路 |
 | 矩形树图 | `treemap.py` | 面积 = 占比 |
+| 占比（环形，带焦点） | `donut.py` | 单色阶 + 一个语义焦点色；中心放总量 |
 | 组织架构图 | `org_chart.py` | 汇报线 + 部门职责 |
 | 看板（Kanban） | `kanban.py` | 列 = 状态，WIP 上限与阻塞 |
 | 用户旅程图 | `user_journey.py` | 阶段 × 行为/触点/情绪/痛点 |
