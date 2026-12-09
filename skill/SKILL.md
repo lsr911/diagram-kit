@@ -109,6 +109,7 @@ diagram-kit/
 | 数据血缘 / 影响面 | `data_lineage.py` | 四层从左到右，红色只画本次改动的链路 |
 | 事件流 / 消息流图 | `event_flow.py` | 生产者 → Topic → 消费组 |
 | 容量水位图 | `capacity_gauge.py` | 当前水位 + 三色阈值带 |
+| 错误预算燃尽（SLO） | `error_budget.py` | 剩余预算是主线，灰斜线是理想节奏，超出窗口不外推 |
 | 雷达 + 基线对比 | `radar_baseline.py` | 虚线基线 vs 实心当前 |
 | 版本演进时间线 | `release_timeline.py` | 横向版本卡，上下交替 |
 | 决策树 / 排查路径 | `decision_tree.py` | 判定问题 → 分支 → 处置动作 |
