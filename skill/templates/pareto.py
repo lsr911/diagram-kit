@@ -5,14 +5,13 @@
 VITAL 是"关键少数"的累计阈值（默认 80%，柱子上色与虚线都跟它走）。
 左轴上限由数据自动取整，不用手调。
 """
-import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 
-from diagram_lib import (C, edge_label, footnote, frame, legend, rect,  # noqa: E402
+from diagram_lib import (C, axis_scale, edge_label, footnote, frame, legend, rect,  # noqa: E402
                          svg_close, svg_open, text)
 
 # 顶层先应用 --theme，保证模块级颜色常量跟随主题
@@ -28,26 +27,6 @@ CAUSES = [('产品未识别', 38), ('语料缺失', 27), ('检索超时', 15),
 PLOT_L, PLOT_R = 150, 1210
 BASELINE, TOP = 640, 180
 VITAL = 80          # 累计到多少算“关键少数”
-
-
-def axis_scale(max_value: float) -> tuple[int, int]:
-    """左轴上限与刻度步长：按 1/2/2.5/5 档取整，刻度落在 3~5 个且上限包住最大值。
-
-    全程用 int 返回：range() 只吃整数，数据写成浮点（38.5）时也不能崩。
-    """
-    max_value = float(max_value)
-    if max_value <= 0:
-        return 10, 5
-    raw = max_value / 4.0
-    mag = 10 ** math.floor(math.log10(raw))
-    step = None
-    for mult in (1, 2, 2.5, 5, 10):
-        if mult * mag >= raw:
-            step = mult * mag
-            break
-    step = max(1, int(step or mag))
-    top = -(-max_value // step) * step          # 向上取整到 step 的整数倍
-    return max(int(top), step), step
 
 
 def prepare(causes):
