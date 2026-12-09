@@ -53,6 +53,27 @@ node tools/smoke-tools.mjs    # loads the plugin against a stub SDK; also proves
 All types across architecture, behaviour, data charts and planning — see
 [`lib/templates.js`](lib/templates.js) or the parent repository README.
 
+## Bundled Python assets (and why they are duplicated)
+
+`assets/scripts/` and `assets/templates/` are a committed copy of `skill/` at the
+repository root. That is deliberate:
+
+- `dsh plugin install ./plugin` installs **this folder**, so the Python files must
+  exist here at install time — the plugin cannot read outside its own directory.
+  Generating them on install would break clone → install, which is the advertised
+  path, and would make installation depend on `npm` lifecycle scripts running.
+- The duplication is cheap (72 files, ~0.28 MB of plain text) and is enforced
+  rather than trusted: `tools/sync_assets.py --check` runs in CI on Linux and
+  Windows and exits non-zero on any drift.
+
+```bash
+npm run build:assets    # python ../tools/sync_assets.py
+npm run check:assets    # python ../tools/sync_assets.py --check
+npm pack                # prepack re-syncs, so a tarball is never stale
+```
+
+Never edit `assets/` by hand — see [`assets/README.md`](assets/README.md).
+
 ## Configuration
 
 Set `DSH_DIAGRAM_PYTHON` (or pass `python`) when `python` is not on `PATH`.

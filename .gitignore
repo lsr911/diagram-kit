@@ -11,3 +11,4 @@ plugin/assets/templates/*.svg
 .tmp/
 out/
 skill/check-report*.md
+*.tgz
