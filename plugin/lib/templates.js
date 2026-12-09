@@ -16,6 +16,7 @@ const DESCRIPTIONS = {
   deployment: '部署拓扑图（分区 + 节点 + 链路）',
   component_dependency: '组件依赖图（强/弱依赖）',
   dfd: '数据流图（实体-处理-存储）',
+  data_lineage: '数据血缘（源表 → 明细 → 汇总 → 应用，标出影响面）',
   rag_pipeline: 'RAG / LLM 链路图（离线入库 + 在线问答，参数与兜底）',
   event_flow: '事件流 / 消息流图',
   architecture_delta: '架构演进对比（Before/After）',
