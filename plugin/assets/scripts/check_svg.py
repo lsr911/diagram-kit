@@ -287,8 +287,9 @@ def text_on_line(svg: str):
 
 BUDGETS: dict[str, int] = {}
 
-# 这些图型的斜线是结构本身（雷达轴、鱼骨刺），不应判为缺陷
-DIAGONAL_OK = {'radar', 'radar_baseline', 'radar_gap', 'fishbone', 'sankey'}
+# 这些图型的斜线是结构本身（雷达轴、鱼骨刺、燃尽图的理想节奏线），不应判为缺陷。
+# 规则本意是"盒子之间的连线别走斜线"；图表里的趋势/参考线不是连线。
+DIAGONAL_OK = {'radar', 'radar_baseline', 'radar_gap', 'fishbone', 'sankey', 'error_budget'}
 
 
 

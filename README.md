@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Say it in your agent, get the diagram.** 56 hand-built diagram templates that an AI agent can
+**Say it in your agent, get the diagram.** 57 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
 > You: “画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。”
@@ -73,7 +73,7 @@ decision tree · flywheel · user journey · kanban
 ![Flywheel](examples/03-flywheel.png)
 
 **Data** — bar compare · grouped bar · box plot · waterfall · pareto · sankey · slope · line trend · radar ·
-radar+baseline · heatmap · calendar heatmap · capacity gauge · KPI cards · treemap · donut · funnel · fishbone
+radar+baseline · heatmap · calendar heatmap · capacity gauge · error budget · KPI cards · treemap · donut · funnel · fishbone
 
 ![Sankey](examples/02-sankey.png)
 
