@@ -89,7 +89,7 @@
     <h1>diagram-kit 图型地图</h1>
     <p class="sub">51 种技术汇报常用图 · 按场景筛选 · 点开看示例与数据字典</p>
   </div>
-  <div class="meta-r">v0.8<br>3 套主题 · 51 模板
+  <div class="meta-r">v0.9<br>3 套主题 · 51 模板
     <div class="theme-switch">
       <button data-theme="blue" class="on">科技蓝</button>
       <button data-theme="red">朱砂红</button>
@@ -601,7 +601,7 @@ function filter() {
   stat.textContent = (curScene || k) ? `匹配 ${shown} 种` : `全部 ${cards.length} 种`;
 }
 /* 推荐组合 */
-const RECIPES = {"讲架构": [["架构三件套", ["c4_context", "arch_layers", "deployment"], "先圈范围（谁在系统外），再拆分层（内部怎么长），最后落基础设施（跑在哪里）。"], ["改造前后", ["architecture_delta", "component_dependency"], "先给增删改清单，再用依赖图说明波及面。"]], "讲效果": [["效果三板斧", ["bars_compare", "waterfall", "line_trend"], "先给结果（现在多好），再拆贡献（是谁挣来的），最后看趋势（能不能持续）。"], ["多维对标", ["radar_baseline", "heatmap"], "能力形状看差距，热力图看哪几个维度不均衡。"]], "讲排期": [["节奏三张", ["timeline", "gantt", "kanban"], "先讲里程碑（分几步），再排期（谁什么时候交），最后看当下在途卡片。"]], "讲根因 / 排障": [["排障四步", ["decision_tree", "fishbone", "state_machine"], "先给判定路径（怎么查），再拆原因（为什么），最后用状态机说清从哪里掉下去。"]], "讲体验": [["体验链路", ["user_journey", "service_blueprint", "flywheel"], "先看用户哪里不爽，再看底下是谁支撑，最后说明改完能不能转起来。"]], "讲数据模型": [["数据三层", ["er_diagram", "db_schema", "dfd"], "先看实体关系（谁和谁有关系），再看表结构（字段与索引），最后看数据怎么流转。"], ["模型到代码", ["er_diagram", "uml_class"], "先数据模型、再领域模型，说明存储结构与代码结构的对应。"]], "讲迁移": [["迁移四步", ["architecture_delta", "gantt", "risk_matrix", "kanban"], "先说改什么（前后对比），再说怎么排（节奏），然后说风险，最后用看板说当下在途。"], ["影响面", ["component_dependency", "architecture_delta"], "先给波及范围（谁被牵连），再给改动清单。"]], "讲取舍": [["决策三张", ["matrix_compare", "priority_matrix", "risk_matrix"], "先比方案（怎么选），再排优先级（先做哪个），最后给风险兜底。"]]};
+const RECIPES = {"讲架构": [["架构三件套", ["c4_context", "arch_layers", "deployment"], "先圈范围（谁在系统外），再拆分层（内部怎么长），最后落基础设施（跑在哪里）。"], ["改造前后", ["architecture_delta", "component_dependency"], "先给增删改清单，再用依赖图说明波及面。"], ["RAG 链路一次讲清", ["c4_context", "rag_pipeline", "c4_container"], "先圈系统边界（谁在外面），再画离线/在线两条链路（每段参数 + 兜底），最后拆成可部署单元。"]], "讲效果": [["效果三板斧", ["bars_compare", "waterfall", "line_trend"], "先给结果（现在多好），再拆贡献（是谁挣来的），最后看趋势（能不能持续）。"], ["多维对标", ["radar_baseline", "heatmap"], "能力形状看差距，热力图看哪几个维度不均衡。"], ["稳定性复盘", ["calendar_heatmap", "pareto", "fishbone"], "先看按天分布找坏窗口，再用帕累托找关键少数，最后鱼骨图归因。"]], "讲排期": [["节奏三张", ["timeline", "gantt", "kanban"], "先讲里程碑（分几步），再排期（谁什么时候交），最后看当下在途卡片。"], ["项目启动三件套", ["sipoc", "wbs", "raci_matrix"], "先用 SIPOC 对齐范围，再用 WBS 拆工作包与人天，最后用 RACI 定谁负责。"], ["上线门禁一页", ["ci_pipeline", "gantt", "risk_matrix"], "流水线阶段与失败占比 → 排期 → 风险矩阵，适合发布评审。"]], "讲根因 / 排障": [["排障四步", ["decision_tree", "fishbone", "state_machine"], "先给判定路径（怎么查），再拆原因（为什么），最后用状态机说清从哪里掉下去。"]], "讲体验": [["体验链路", ["user_journey", "service_blueprint", "flywheel"], "先看用户哪里不爽，再看底下是谁支撑，最后说明改完能不能转起来。"], ["Agent 一轮怎么跑", ["agent_loop", "rag_pipeline"], "Agent 的规划→调工具→观察→评估闭环，接上 RAG 链路的召回与生成。"]], "讲数据模型": [["数据三层", ["er_diagram", "db_schema", "dfd"], "先看实体关系（谁和谁有关系），再看表结构（字段与索引），最后看数据怎么流转。"], ["模型到代码", ["er_diagram", "uml_class"], "先数据模型、再领域模型，说明存储结构与代码结构的对应。"]], "讲迁移": [["迁移四步", ["architecture_delta", "gantt", "risk_matrix", "kanban"], "先说改什么（前后对比），再说怎么排（节奏），然后说风险，最后用看板说当下在途。"], ["影响面", ["component_dependency", "architecture_delta"], "先给波及范围（谁被牵连），再给改动清单。"]], "讲取舍": [["决策三张", ["matrix_compare", "priority_matrix", "risk_matrix"], "先比方案（怎么选），再排优先级（先做哪个），最后给风险兜底。"]]};
 const SEP = String.fromCharCode(10);
 const recipesBox = document.getElementById('recipes');
 let curRecipe = [];

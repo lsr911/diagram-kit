@@ -223,6 +223,16 @@ def card_html(stem: str, title: str, group_color: str, group_tint: str,
         f'      </button>')
 
 
+def recipe_stems() -> set[str]:
+    """页面骨架里"多图配方"引用的模板名（防止配方里写错模板名，点了没反应）。"""
+    text = (TOOLS / 'catalog_template.html').read_text(encoding='utf-8')
+    block = re.search(r'const RECIPES = (\{.*?\});', text, re.S)
+    if not block:
+        return set()
+    data = json.loads(block.group(1))
+    return {stem for items in data.values() for _name, stems, _desc in items for stem in stems}
+
+
 def build_page(thumbs: dict[str, dict]) -> str:
     template = (TOOLS / 'catalog_template.html').read_text(encoding='utf-8')
     style_of = {name: (color, tint) for name, color, tint in GROUPS}
@@ -276,6 +286,10 @@ def main(argv=None) -> int:
     unknown_group = sorted({c[2] for c in CARDS} - {g for g, _c, _t in GROUPS})
     if unknown_group:
         print(f'[ERROR] 这些分组不在 GROUPS 里：{unknown_group}')
+        return 1
+    bad_recipe = sorted(recipe_stems() - names)
+    if bad_recipe:
+        print(f'[ERROR] tools/catalog_template.html 的多图配方引用了不存在的模板：{bad_recipe}')
         return 1
 
     if args.check:
