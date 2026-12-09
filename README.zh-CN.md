@@ -30,7 +30,7 @@
 | 「这次上线要过哪些门禁、卡在哪」 | CI/CD 流水线（带失败占比） |
 | 「讲讲 Agent 的一轮在干什么」 | Agent 循环（ReAct）+ 硬预算 |
 
-背后是 Agent 从 **51 个模板**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
+背后是 Agent 从**模板库**里挑一个、填数据字典、渲染 SVG → 2 倍 PNG，交付前再跑一遍质检。
 
 ## 三种用法
 
@@ -58,7 +58,7 @@ python templates/c4_context.py --theme dark     # → c4_context-dark.png（2 �
 python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 ```
 
-## 51 个模板
+## 模板一览
 
 **架构** — 分层架构 · C4 上下文 · C4 容器图 · 部署拓扑 · 组件依赖 · 数据流 DFD · 事件流 · RAG 链路 · 架构演进 ·
 服务蓝图 · 表结构 · UML 类图 · ER 模型
@@ -117,7 +117,7 @@ python scripts/check_svg.py out/*.svg --fix   # 先自动修，再复检
 
 ![自动修复](examples/fix-before-after.gif)
 
-当前状态：**51 个模板，0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
+当前状态：**全部模板 0 error / 0 warn。** 每张图都有脚注、只用一个强调色、连线一律正交折线。
 
 ## 人也一样好用
 

@@ -30,7 +30,7 @@ Two lanes, one parameter + one fallback per stage — and the linter checked it 
 | “这次上线要过哪些门禁、卡在哪” | CI/CD pipeline with failure rates |
 | “讲讲 Agent 的一轮在干什么” | agent loop (ReAct) with a hard budget |
 
-Under the hood the agent picks one of **51 templates**, fills a data dict, renders SVG → 2× PNG,
+Under the hood the agent picks one of the bundled templates, fills a data dict, renders SVG → 2× PNG,
 and lints the result before handing it back.
 
 ## Three ways to use it
@@ -43,7 +43,7 @@ cp -r diagram-kit/skill ~/.claude/skills/diagram-kit
 python ~/.claude/skills/diagram-kit/scripts/check_env.py
 ```
 
-Then just ask. The skill knows which of the 51 types fits which question, what the layout rules are,
+Then just ask. The skill knows which type fits which question, what the layout rules are,
 and how to verify the output.
 
 **2. As a DSH plugin** — four tools: `diagram_render`, `diagram_templates`, `diagram_template`,
@@ -57,10 +57,10 @@ dsh plugin install ./diagram-kit/plugin
 
 ```bash
 python templates/c4_context.py --theme dark     # → c4_context-dark.png (2×)
-python templates/run_all.py --report report.md  # render 51 + quality report
+python templates/run_all.py --report report.md  # render all + quality report
 ```
 
-## The 51 templates
+## The templates
 
 **Architecture** — layered · C4 context · C4 container · deployment · component dependency · DFD · event flow · RAG pipeline ·
 architecture delta · service blueprint · DB schema · UML class · ER model
@@ -122,7 +122,7 @@ canvas — the two things that make a hand-made diagram look careless:
 
 ![Auto-fix](examples/fix-before-after.gif)
 
-Current state: **51 templates, 0 errors, 0 warnings.** Every figure carries a footnote, uses one
+Current state: **all templates, 0 errors, 0 warnings.** Every figure carries a footnote, uses one
 accent colour, and routes connectors orthogonally.
 
 The linter also catches theme mistakes — for example a hard-coded `fill="#FFFFFF"` that would turn

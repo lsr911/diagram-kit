@@ -10,7 +10,7 @@
 | `plugin/assets/templates/*.py` | `tools/sync_assets.py` 复制，必须逐字节一致 |
 | `tools/catalog_meta.py`（CARDS + DESC） | 手写（策展信息：展示名/分组/场景/关键词/描述） |
 | `skill/SKILL.md` 速查表 | 手写 |
-| 文档里的模板数量（README / DETAIL / locale / issue 表单…） | 手写 |
+| 两个 README 首句里的模板数量 | 手写（其余文档不写死数字） |
 | `plugin/lib/templates.js` 的 DESCRIPTIONS | `tools/gen_descriptions.py` 生成 |
 | `docs/map.html` 离线目录 | `tools/build_catalog.py` 生成 |
 
@@ -38,35 +38,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_SCRIPTS, ASSETS_SCRIPTS = PAIRS[0]
 TPL, ASSETS_TPL = PAIRS[1]
 
-# (相对路径, 正则) —— 正则第 1 个分组必须是"模板数量"，且要等于实际数量
-# 注意：这是文档文案的"事实清单"，新增带数字的文案时要把它登记进来（否则它会漏检）。
+# (相对路径, 正则) —— 正则第 1 个分组必须是"模板数量"，且要等于实际数量。
+#
+# 这里只留 2 处：两个 README 的首句。模板数量是"店面广告牌"，值得精确；
+# 其余文档一律不写死数字（用"全部模板"/"50+"），这样加模板时不必再追着一堆文案改。
+# 新增带精确数字的文案时才登记到这里。
 COUNT_CLAIMS = [
     ('README.md', r'(\d+) hand-built diagram templates'),
-    ('README.md', r'one of \*\*(\d+) templates\*\*'),
-    ('README.md', r'## The (\d+) templates'),
-    ('README.md', r'(\d+) templates, 0 errors'),
-    ('README.md', r'render (\d+) \+ quality report'),
-    ('README.md', r'which of the (\d+) types fits'),
     ('README.zh-CN.md', r'(\d+) 个手写图模板'),
-    ('README.zh-CN.md', r'\*\*(\d+) 个模板\*\*'),
-    ('README.zh-CN.md', r'## (\d+) 个模板'),
-    ('README.zh-CN.md', r'(\d+) 个模板，0 error'),
-    ('docs/intro.zh-CN.md', r'(\d+) 个手写 SVG 模板'),
-    ('docs/intro.zh-CN.md', r'(\d+) 个手写模板'),
-    ('docs/intro.zh-CN.md', r'(\d+) 种图'),
-    ('skill/SKILL.md', r'(\d+) 个可直接跑的模板'),
-    ('skill/SKILL.md', r'模板总数 (\d+) 个'),
-    ('skill/SKILL.md', r'批量：(\d+) 个模板全出深色版'),
-    ('skill/README.md', r'（(\d+) 个，按需选）'),
-    ('plugin/README.md', r'the (\d+) built-in templates'),
-    ('plugin/README.md', r'(\d+) types across'),
-    ('plugin/docs/DETAIL.md', r'内置的 (\d+) 个模板'),
-    ('plugin/docs/DETAIL.md', r'共 (\d+) 种'),
-    ('CONTRIBUTING.md', r'used by all (\d+) templates'),
-    ('.github/ISSUE_TEMPLATE/config.yml', r'about: (\d+) 个图型'),
-    ('.github/ISSUE_TEMPLATE/diagram-request.yml', r'速查表（(\d+) 个图型）'),
-    ('plugin/locale/zh.json', r'内置 (\d+) 个'),
-    ('plugin/locale/en.json', r'run (\d+) bundled'),
 ]
 
 

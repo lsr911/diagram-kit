@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "配图工具（diagram-kit）",
-    "description": "把 SVG/HTML 渲染成 2 倍分辨率 PNG，并内置 51 个架构图 / 流程图 / 时序图 / 数据图表 / 规划决策模板（蓝 / 朱砂红 / 深色三套主题）。",
+    "description": "把 SVG/HTML 渲染成 2 倍分辨率 PNG，并内置 50+ 个架构图 / 流程图 / 时序图 / 数据图表 / 规划决策模板（蓝 / 朱砂红 / 深色三套主题）。",
     "detail": "docs/DETAIL.md"
   }
 }

@@ -21,7 +21,7 @@ python scripts\render_svg.py --demo
 
 看到 `OK ... _diagram_kit_demo.png (900x420 @2.0x, 27 KB)` 且图片里有中文和卡片，就说明渲染链路正常。
 
-## 跑一个模板（51 个，按需选）
+## 跑一个模板（按需选）
 
 ```powershell
 python templates\arch_layers.py      # 分层架构图
@@ -104,7 +104,7 @@ diagram-kit/
 ├── scripts/
 │   ├── diagram_lib.py           # 原语库：text/box/hbox/arrow/callout/legend/hbars/stacked/waterfall
 │   └── render_svg.py            # SVG/HTML → PNG（自动找 Edge/Chrome，2x）
-├── templates/                   # 43 个可直接跑的模板（场景速查表见 SKILL.md）
+├── templates/                   # 全部模板（场景速查表见 SKILL.md）
 └── references/style-guide.md    # 配色、字号、留白、返工点清单
 ```
 
