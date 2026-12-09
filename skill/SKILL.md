@@ -104,6 +104,7 @@ diagram-kit/
 | C4 Container（系统内部单元） | `c4_container.py` | 边界内可部署单元 + 外部依赖，箭头标协议 |
 | RAG / LLM 链路（离线 + 在线） | `rag_pipeline.py` | 两条泳道；每卡两行：参数 + 失败兜底 |
 | 部署拓扑图 | `deployment.py` | 网络分区 + 节点 + 关键链路 |
+| 分片 / 一致性哈希 | `sharding.py` | 哈希环 + 加节点前后归属对照，标出迁哪个键 |
 | 风险矩阵（四象限） | `risk_matrix.py` | 概率 × 影响，风险分级 |
 | 趋势折线图 | `line_trend.py` | 指标随时间变化，双系列对比 |
 | 组件依赖图 | `component_dependency.py` | 服务方块 + 强/弱依赖连线 |
