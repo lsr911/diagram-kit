@@ -57,6 +57,7 @@ const DESCRIPTIONS = {
   matrix_compare: '对比矩阵（✓/✗/△ 自动上色）',
   raci_matrix: 'RACI 矩阵（任务 × 角色：R/A/C/I 自动上色）',
   priority_matrix: '优先级散点矩阵',
+  swot: 'SWOT 分析（优势/劣势/机会/威胁四象限 + 落动作）',
   risk_matrix: '风险矩阵（概率 × 影响）',
   tree: '树状分类图（能力地图 / 模块树）',
   wbs: 'WBS 工作分解结构（目标 → 阶段 → 工作包 + 人天）',
