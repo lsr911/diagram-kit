@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**在 Agent 里说一句话，直接拿到能进汇报的图。** 51 个手写图模板，AI 可自己挑、自己填数据、
+**在 Agent 里说一句话，直接拿到能进汇报的图。** 52 个手写图模板，AI 可自己挑、自己填数据、
 自己质检，输出 2 倍 PNG。
 
 > 你：「画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。」
@@ -65,7 +65,7 @@ python templates/run_all.py --report report.md  # 全量渲染 + 质检报告
 
 ![分层架构](examples/01-architecture.png)
 
-**行为** — 泳道流程 · 链路时序 · UML 时序 · 通用流程图 · 发布流水线 · Agent 循环 · 状态机 · 决策树 · 飞轮循环 ·
+**行为** — 泳道流程 · 链路时序 · UML 时序 · 通用流程图 · 发布流水线 · Agent 循环 · 测试金字塔 · 状态机 · 决策树 · 飞轮循环 ·
 用户旅程 · 看板
 
 ![飞轮循环](examples/03-flywheel.png)

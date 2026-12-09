@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**Say it in your agent, get the diagram.** 51 hand-built diagram templates that an AI agent can
+**Say it in your agent, get the diagram.** 52 hand-built diagram templates that an AI agent can
 drive directly — architecture, flows, sequence, charts, planning — exported as clean 2× PNG.
 
 > You: “画一张 RAG 链路图：离线入库和在线问答分开，标上每步的参数和兜底。”
@@ -67,7 +67,7 @@ architecture delta · service blueprint · DB schema · UML class · ER model
 
 ![Layered architecture](examples/01-architecture.png)
 
-**Behaviour** — swimlane · request sequence · UML sequence · flowchart · CI/CD pipeline · agent loop · state machine ·
+**Behaviour** — swimlane · request sequence · UML sequence · flowchart · CI/CD pipeline · agent loop · test pyramid · state machine ·
 decision tree · flywheel · user journey · kanban
 
 ![Flywheel](examples/03-flywheel.png)
