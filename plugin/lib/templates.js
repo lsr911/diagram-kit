@@ -14,6 +14,7 @@ const DESCRIPTIONS = {
   c4_context: 'C4 系统上下文图（外部角色与系统）',
   c4_container: 'C4 Container 图（系统内可部署单元 + 外部依赖）',
   deployment: '部署拓扑图（分区 + 节点 + 链路）',
+  sharding: '一致性哈希环（加节点只迁移 1/N，附前后归属对照）',
   component_dependency: '组件依赖图（强/弱依赖）',
   dfd: '数据流图（实体-处理-存储）',
   data_lineage: '数据血缘（源表 → 明细 → 汇总 → 应用，标出影响面）',
