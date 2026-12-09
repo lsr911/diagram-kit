@@ -36,6 +36,7 @@ const DESCRIPTIONS = {
   agent_loop: 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
   ci_pipeline: 'CI/CD 流水线阶段图（阶段 + 门禁 + 失败占比）',
   bars_compare: '柱状对比 + 堆叠占比条',
+  box_plot: '延迟箱线图（P25~P99 分位 + SLO 标尺）',
   grouped_bar: '分组柱状图（多期对比）',
   waterfall: '瀑布图（起点 → 各贡献项 → 终点）',
   sankey: '桑基图（流量 / 成本拆解）',

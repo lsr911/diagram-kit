@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import math
 import sys
 
 # 字体回退链：Windows(雅黑) -> macOS(苹方) -> Linux(Noto/思源/文泉驿)。
@@ -277,6 +278,27 @@ def edge_label(x, y, s, size=11.5, color=None, anchor='middle', pad=4, bg=None,
            f'width="{w + pad * 2:.1f}" height="{height:.1f}" rx="{pad}" fill="{bg}"/>\n')
     out += text(x, y, s, size, color, 'normal', anchor)
     return out
+
+
+def axis_scale(max_value: float) -> tuple[int, int]:
+    """数值轴的上限与刻度步长：(top, step)，取整到 1/2/2.5/5 档。
+
+    刻度落在 3~5 个之间、上限刚好包住最大值；全程用 int 返回，数据写成浮点
+    （38.5）时也不会崩。pareto / box_plot 共用，避免各写一份取整逻辑。
+    """
+    max_value = float(max_value)
+    if max_value <= 0:
+        return 10, 5
+    raw = max_value / 4.0
+    mag = 10 ** math.floor(math.log10(raw))
+    step = None
+    for mult in (1, 2, 2.5, 5, 10):
+        if mult * mag >= raw:
+            step = mult * mag
+            break
+    step = max(1, int(step or mag))
+    top = -(-max_value // step) * step          # 向上取整到 step 的整数倍
+    return max(int(top), step), step
 
 
 def hbars(rows, x, y, max_w, row_h=86, bar_h=30, label_w=300, scale_max=None,
