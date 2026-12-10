@@ -16,6 +16,10 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 640
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '甘特图示例'
 UNIT = '周'
 TOTAL = 16
 TASKS = [
@@ -32,7 +36,7 @@ LEFT, TOP, ROW_H = 340, 170, 58
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '甘特图示例', f'横轴按{UNIT}排期；深色是已完成进度，浅色是剩余')
+    s += frame(W, TITLE, f'横轴按{UNIT}排期；深色是已完成进度，浅色是剩余')
 
     chart_w = W - LEFT - 80
     col_w = chart_w / TOTAL

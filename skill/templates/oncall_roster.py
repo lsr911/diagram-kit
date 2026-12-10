@@ -22,6 +22,12 @@ from diagram_lib import C, footnote, frame, rect, svg_close, svg_open, text  # n
 
 # 顶层先应用 --theme，保证模块级颜色常量跟随主题
 from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
+
+# ---- 固定文案：要出别的语言版本，只改这几行（不影响布局）----
+# ---- chrome text: edit these lines to re-label the figure ----
+TITLE = '{year} 年 {month} 月值班表'
+SUBTITLE = '主值班负责响应，备值班负责兜底；周一切换，交接清单见底部'
+NOTE = '说明：示例姓名与配色；大促周可临时加第三备。值班表要挂在能被搜到的地方（群里滚动会丢）。'
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 YEAR, MONTH = 2026, 12
@@ -61,8 +67,8 @@ def build() -> str:
     H = Y0 + HEAD_H + 18 + grid_h + 150
 
     s = svg_open(W, H)
-    s += frame(W, f'{YEAR} 年 {MONTH} 月值班表',
-               '主值班负责响应，备值班负责兜底；周一切换，交接清单见底部')
+    s += frame(W, TITLE.format(year=YEAR, month=MONTH),
+               SUBTITLE)
 
     # 星期表头
     for i, name in enumerate(('周一', '周二', '周三', '周四', '周五', '周六', '周日')):
@@ -126,8 +132,7 @@ def build() -> str:
     parts = ' · '.join(f'{n} {c} 天' for n, c in sorted(primary.items(), key=lambda kv: -kv[1]))
     s += text(sx, by + 46, f'共 {total} 天：{parts}', 11.5, C['dark'], 'normal', 'start')
 
-    s += footnote('说明：示例姓名与配色；大促周可临时加第三备。'
-                  '值班表要挂在能被搜到的地方（群里滚动会丢）。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

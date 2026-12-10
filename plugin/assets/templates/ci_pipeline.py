@@ -20,6 +20,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1600, 520
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'CI/CD 流水线阶段图示例'
+SUBTITLE = '一次提交 → 上线要走哪些阶段、卡在哪道门禁；下方的条是最近 30 天的失败占比'
+
 # 阶段名, 执行内容, 耗时(P50), 门禁, 最近 30 天失败占比(%)
 STAGES = [
     ('Checkout', '拉代码 + 依赖缓存', '20s', '—', 2),
@@ -44,8 +49,8 @@ def fail_color(pct: int) -> str:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'CI/CD 流水线阶段图示例',
-               '一次提交 → 上线要走哪些阶段、卡在哪道门禁；下方的条是最近 30 天的失败占比')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     step = CARD_W + GAP
     for i, (name, what, cost, gate, fail) in enumerate(STAGES):

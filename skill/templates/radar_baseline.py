@@ -15,6 +15,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1200, 900
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '雷达图 + 基线对比示例'
+SUBTITLE = '虚线是基线/目标，实心是当前；两者之间的距离就是“还差多少”'
+NOTE = '说明：基线用虚线不填充，当前用实线浅填充；两圈数值重合时只给当前标数字。'
 CX, CY, R = 600, 470, 270
 AXES = ['产品识别', '知识覆盖', '检索召回', '答案质量', '兜底能力', '可运维']
 BASE = [55, 60, 62, 58, 52, 50]
@@ -33,7 +39,7 @@ def poly(values):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '雷达图 + 基线对比示例', '虚线是基线/目标，实心是当前；两者之间的距离就是“还差多少”')
+    s += frame(W, TITLE, SUBTITLE)
 
     for ring in (20, 40, 60, 80, 100):
         s += f'<polygon points="{poly([ring] * len(AXES))}" fill="none" stroke="{C["line"]}"/>\n'
@@ -70,7 +76,7 @@ def build() -> str:
     s += f'<line x1="880" y1="146" x2="930" y2="146" stroke="{C["blue"]}" stroke-width="2.6"/>\n'
     s += text(940, 151, '当前', 13, C['dark'], 'normal', 'start')
 
-    s += footnote('说明：基线用虚线不填充，当前用实线浅填充；两圈数值重合时只给当前标数字。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

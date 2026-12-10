@@ -18,6 +18,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'UML 接口调用时序图示例'
+SUBTITLE = '竖线是生命线、箭头是消息、自上而下是时间；适合接口联调与性能定位'
+NOTE = '说明：参与者 ≤ 6 个；消息按时间顺序排列，可只标关键接口与耗时，不必画满所有调用。'
 ACTORS = ['客户端', 'API 网关', '问答服务', '知识库', '兜底模型']
 MESSAGES = [
     (0, 1, 'POST /ask', '携带 sessionId、productId'),
@@ -45,7 +51,7 @@ def actor_x(i):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'UML 接口调用时序图示例', '竖线是生命线、箭头是消息、自上而下是时间；适合接口联调与性能定位')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 参与者头
     for i, name in enumerate(ACTORS):
@@ -87,7 +93,7 @@ def build() -> str:
     s += (f'<path d="M60,{MSG_TOP + MSG_STEP * len(MESSAGES) - 26} l-6,10 l12,0 z" fill="{C["line"]}"/>\n')
     s += text(46, MSG_TOP + MSG_STEP * len(MESSAGES) / 2, '时间', 12.5, C['grey'], 'normal', 'middle')
 
-    s += footnote('说明：参与者 ≤ 6 个；消息按时间顺序排列，可只标关键接口与耗时，不必画满所有调用。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

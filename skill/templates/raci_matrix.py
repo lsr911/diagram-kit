@@ -23,6 +23,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1240, 620
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'RACI 矩阵示例'
+SUBTITLE = '每行一个任务：R 执行 / A 最终负责 / C 咨询 / I 知会；每行应当有且只有一个 A'
+NOTE = '说明：A 必须唯一（多人 A 等于没人负责）；R 可以多人；C/I 只是沟通成本，不要滥用。'
+
 TASKS = ['需求评审', '方案设计', '开发联调', '验收发布']
 ROLES = ['PM', '架构', '开发', '测试']
 MATRIX = [
@@ -48,8 +54,8 @@ HEAD_H = 56
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'RACI 矩阵示例',
-               '每行一个任务：R 执行 / A 最终负责 / C 咨询 / I 知会；每行应当有且只有一个 A')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 表头
     s += rect(X0, Y0, LABEL_W, HEAD_H, C['blue'], C['blue'], rx=6, sw=0)
@@ -80,8 +86,7 @@ def build() -> str:
         s += rect(x, ly, 18, 18, fill, color, rx=4, sw=1.4)
         s += text(x + 26, ly + 14, f'{mark} = {label}', 12, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：A 必须唯一（多人 A 等于没人负责）；R 可以多人；'
-                  'C/I 只是沟通成本，不要滥用。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

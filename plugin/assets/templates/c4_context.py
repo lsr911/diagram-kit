@@ -17,6 +17,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'C4 系统上下文图示例'
+SUBTITLE = '中间是本系统，四周是使用它的人与它依赖的外部系统；一张图讲清边界'
+NOTE = '说明：只画与本系统直接交互的人与系统，内部模块放进 C4 容器图；箭头文字写清协议或动作。'
 SYSTEM = '智能问答平台'
 EXTERNAL = [
     ('客户（C 端）', '网页 / App 提问', 'L', '#4C8FD6'),
@@ -36,7 +42,7 @@ NODE_W, NODE_H = 260, 84
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'C4 系统上下文图示例', '中间是本系统，四周是使用它的人与它依赖的外部系统；一张图讲清边界')
+    s += frame(W, TITLE, SUBTITLE)
 
     cx, cy = W / 2, 430
     # 外部节点
@@ -84,7 +90,7 @@ def build() -> str:
         else:                                      # 竖直走廊：标签放右侧
             s += edge_label((x1 + x2) / 2 + 12, (y1 + y2) / 2 + 4, label, 11.5, anchor='start')
 
-    s += footnote('说明：只画与本系统直接交互的人与系统，内部模块放进 C4 容器图；箭头文字写清协议或动作。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

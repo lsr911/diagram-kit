@@ -23,6 +23,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 780, 560
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '日历热力图示例'
+NOTE = '说明：一格 = 一天，颜色四档按 LEVELS 分档；空格表示当天无数据或为零。'
+
 START = date(2026, 9, 7)          # 周一
 DAYS = [
     1, 2, 4, 3, 5, 2, 0, 3, 6, 9, 4, 2, 1, 0, 2, 3, 5, 7, 3, 1, 0,
@@ -52,7 +57,7 @@ def build() -> str:
     days = len(DAYS)
     weeks = (days + 6) // 7
     s = svg_open(W, H)
-    s += frame(W, '日历热力图示例',
+    s += frame(W, TITLE,
                f'{START.isoformat()} 起 {days} 天：每格一天，颜色越深表示当天问题数越多')
 
     # 星期标签（一 / 三 / 五）
@@ -105,7 +110,7 @@ def build() -> str:
               f'合计 {total} 次 · 峰值 {DAYS[peak_i]} 次（{peak_day.month}/{peak_day.day}）'
               f' · 零问题 {zero_days} 天', 12, C['dark'], 'bold', 'start')
 
-    s += footnote('说明：一格 = 一天，颜色四档按 LEVELS 分档；空格表示当天无数据或为零。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

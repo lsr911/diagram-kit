@@ -13,6 +13,11 @@ sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 from diagram_lib import C, frame, footnote, svg_close, svg_open, text  # noqa: E402
 
 W, H = 1400, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '桑基图示例'
+SUBTITLE = '左侧来源、右侧去向，带宽 = 流量大小；适合拆解“问题从哪来、落到哪类”'
 LEFT = [('人工排查', 45), ('自动归因', 30), ('业务反馈', 15), ('监控告警', 10)]
 RIGHT = [('产品识别问题', 32), ('语料缺失', 28), ('链路超时', 22), ('评分口径', 18)]
 FLOWS = [(0, 0, 18), (0, 1, 15), (0, 2, 12), (1, 0, 14), (1, 1, 10), (1, 3, 6),
@@ -25,7 +30,7 @@ TOP, BOTTOM = 170, 690
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '桑基图示例', '左侧来源、右侧去向，带宽 = 流量大小；适合拆解“问题从哪来、落到哪类”')
+    s += frame(W, TITLE, SUBTITLE)
 
     total = sum(v for _, v in LEFT)
     span = BOTTOM - TOP

@@ -17,6 +17,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 780
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '组件依赖图示例'
+SUBTITLE = '节点是服务、箭头是调用方向；实线=强依赖（同步），虚线=弱依赖（异步/可选）'
+NOTE = '说明：节点 ≤ 8；只画跨服务的依赖，服务内部模块调用省略；环路是重点治理对象。'
 NW, NH = 208, 76
 NODES = [
     ('Web 前端', '静态资源 + BFF', 120, 200, C['blue']),
@@ -46,7 +52,7 @@ def center(i):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '组件依赖图示例', '节点是服务、箭头是调用方向；实线=强依赖（同步），虚线=弱依赖（异步/可选）')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 先画线，后画块，避免线压住文字
     for edge in EDGES:
@@ -95,7 +101,7 @@ def build() -> str:
           f'stroke-dasharray="6 5"/>\n')
     s += text(450, 645, '弱依赖（异步 / 可选）', 12.5, C['dark'], 'normal', 'start')
 
-    s += footnote('说明：节点 ≤ 8；只画跨服务的依赖，服务内部模块调用省略；环路是重点治理对象。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 780
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '版本演进时间线示例'
+SUBTITLE = '横轴是时间、上下交替放版本卡片，适合讲“每个版本解决了什么”'
+NOTE = '说明：版本 ≤ 6 个；每个版本只写 2~3 条“能力/指标变化”，不要写成发版说明。'
 RELEASES = [
     ('V1.0', '2026-03', ['统一问答入口', '标准集 100 条'], C['grey']),
     ('V1.5', '2026-06', ['产品识别闭环', '准确率 82%'], C['blue']),
@@ -28,7 +34,7 @@ CARD_W, CARD_H = 300, 150
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '版本演进时间线示例', '横轴是时间、上下交替放版本卡片，适合讲“每个版本解决了什么”')
+    s += frame(W, TITLE, SUBTITLE)
 
     x0, x1 = 150, W - 150
     s += f'<line x1="{x0}" y1="{AXIS_Y}" x2="{x1}" y2="{AXIS_Y}" stroke="{C["line"]}" stroke-width="3"/>\n'
@@ -56,7 +62,7 @@ def build() -> str:
             ty += 26
 
     s += text(x0 - 20, AXIS_Y + 6, '时间', 12.5, C['grey'], 'bold', 'end')
-    s += footnote('说明：版本 ≤ 6 个；每个版本只写 2~3 条“能力/指标变化”，不要写成发版说明。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

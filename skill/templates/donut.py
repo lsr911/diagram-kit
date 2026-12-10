@@ -25,6 +25,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1200, 700
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '环形图示例'
+SUBTITLE = '同色阶排同类、只留一个焦点色；扇区超过 5 个就该换树图或柱状'
+NOTE = '说明：数值为示例；扇区 > 5 个改用 treemap，各段差距小时改用横向柱状——人眼比较长度比比较角度准。'
+
 # (名称, 数值, 是否焦点) —— 顺序即绘制顺序，建议手动按大小排好
 SEGMENTS = [
     ('长尾问题', 134, True),
@@ -69,8 +75,8 @@ def build() -> str:
             '再拆下去会出现两块同色——改用 treemap.py 或分组柱状。')
 
     s = svg_open(W, H)
-    s += frame(W, '环形图示例',
-               '同色阶排同类、只留一个焦点色；扇区超过 5 个就该换树图或柱状')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     total = sum(v for _n, v, _f in SEGMENTS) or 1
     # 非焦点段用同一蓝色的四档透明度，焦点段用语义色
@@ -129,8 +135,7 @@ def build() -> str:
     s += text(LEGEND_X, fy, '红色 = 本期要动手的那一块（只标一个，否则读者不知道看哪）',
               12, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：数值为示例；扇区 > 5 个改用 treemap，各段差距小时改用横向柱状——'
-                  '人眼比较长度比比较角度准。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

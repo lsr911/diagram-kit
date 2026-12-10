@@ -14,6 +14,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1400, 640
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '容量水位图示例'
+SUBTITLE = '条形是当前水位，背景三色是阈值带；一眼看出哪个先到瓶颈'
+NOTE = '说明：阈值按业务 SLA 设定，不要把 100% 当阈值；一条资源一行，最多 6 行。'
 ROWS = [('CPU 使用率', 68, '8 核'), ('内存占用', 82, '32G'), ('磁盘使用', 54, '500G'),
         ('接口 QPS', 91, '限流 2000'), ('平均时延', 42, '阈值 3s')]
 WARN, CRIT = 70, 85
@@ -24,7 +30,7 @@ ROW_H = 62
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '容量水位图示例', '条形是当前水位，背景三色是阈值带；一眼看出哪个先到瓶颈')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 阈值背景带
     for x0, x1, color, label in ((0, WARN, C['green_soft'], '正常'),
@@ -55,7 +61,7 @@ def build() -> str:
               f'stroke="{C["orange"] if v == WARN else C["red"]}" stroke-width="1.6" stroke-dasharray="6 5"/>\n')
         s += text(x, BY + BH + 62, label, 11.5, C['grey'])
 
-    s += footnote('说明：阈值按业务 SLA 设定，不要把 100% 当阈值；一条资源一行，最多 6 行。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

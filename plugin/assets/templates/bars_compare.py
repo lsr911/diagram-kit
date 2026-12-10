@@ -18,6 +18,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '柱状对比 + 堆叠占比示例'
+SUBTITLE = '上半区：前后对比柱状图；下半区：分数结构堆叠条'
+NOTE = '说明：柱状图两组颜色固定（浅色=优化前，深蓝=优化后）；堆叠条窄段不标数值，统一在右侧列出。'
 COMPARE = [('星河', 77.0, 94.0), ('潮汐', 74.0, 88.0), ('磐石', 74.2, 95.0),
            ('森语', 77.0, 98.0), ('云帆', 79.0, 90.0)]
 
@@ -27,7 +33,7 @@ SHARE = [('优化前', [(77.0, C['blue'], '#FFFFFF'), (18.0, C['orange'], '#3D2A
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '柱状对比 + 堆叠占比示例', '上半区：前后对比柱状图；下半区：分数结构堆叠条')
+    s += frame(W, TITLE, SUBTITLE)
     s += legend(900, 108, [('优化前', C['base_bar']), ('优化后', C['blue'])])
 
     base_y, top_y = 470, 170
@@ -60,7 +66,7 @@ def build() -> str:
         s += text(1140, y + 24, detail, 12.5, C['grey'], 'normal', 'start')
         y += 56
 
-    s += footnote('说明：柱状图两组颜色固定（浅色=优化前，深蓝=优化后）；堆叠条窄段不标数值，统一在右侧列出。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

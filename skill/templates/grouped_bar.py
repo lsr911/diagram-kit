@@ -14,6 +14,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1500, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '分组柱状图示例'
+SUBTITLE = '同一组里并列多个系列，回答“各模块在多期迭代中分别提升了多少”'
+NOTE = '说明：系列 ≤ 4，组数 ≤ 6；三档颜色由弱到强表示时间推进，数值标在柱顶。'
 GROUPS = ['网关', '路由', '检索', '生成', '兜底']
 SERIES = [
     ('改造前', [71.0, 68.0, 74.0, 79.0, 66.0], C['base_bar']),
@@ -26,7 +32,7 @@ BASE_Y, TOP_Y = 560, 175
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '分组柱状图示例', '同一组里并列多个系列，回答“各模块在多期迭代中分别提升了多少”')
+    s += frame(W, TITLE, SUBTITLE)
 
     scale = (BASE_Y - TOP_Y) / (HI - LO)
     for v in range(LO, HI + 1, 10):
@@ -57,7 +63,7 @@ def build() -> str:
         s += text(cx, BASE_Y + 28, gname, 15, C['dark'], 'bold')
 
     s += f'<line x1="120" y1="{BASE_Y}" x2="1380" y2="{BASE_Y}" stroke="{C["grey"]}" stroke-width="1.6"/>\n'
-    s += footnote('说明：系列 ≤ 4，组数 ≤ 6；三档颜色由弱到强表示时间推进，数值标在柱顶。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

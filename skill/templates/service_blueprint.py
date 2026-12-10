@@ -14,6 +14,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1520, 840
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '服务蓝图示例'
+SUBTITLE = '上半部分是用户看得到的，线以下是用户看不到的后台；用来说明“体验由哪些后台支撑”'
+NOTE = '说明：阶段 ≤ 6、行 ≤ 5；后台行只写“谁在做”，具体实现留在架构图里。'
 STAGES = ['提问', '识别', '检索', '生成', '反馈']
 ROWS = [
     ('用户可见', ['输入问题', '确认产品', '等待', '阅读答案', '点赞 / 点踩'], 'text'),
@@ -30,7 +36,7 @@ ROW_H = 128
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '服务蓝图示例', '上半部分是用户看得到的，线以下是用户看不到的后台；用来说明“体验由哪些后台支撑”')
+    s += frame(W, TITLE, SUBTITLE)
 
     for i, stage in enumerate(STAGES):
         x = LEFT + i * COL_W
@@ -58,7 +64,7 @@ def build() -> str:
     s += text(LEFT - 130, vy - 26, '可见线', 11.5, C['orange'], 'bold')
     s += text(LEFT + 220, vy - 12, '线以上：用户能感知　　线以下：用户看不见但决定体验', 11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：阶段 ≤ 6、行 ≤ 5；后台行只写“谁在做”，具体实现留在架构图里。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

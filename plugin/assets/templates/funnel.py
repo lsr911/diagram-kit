@@ -14,6 +14,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1300, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '漏斗 / 转化率图示例'
+SUBTITLE = '每一级都比上一级窄，两侧标数量与转化率；一眼看出流失最狠的一步'
+NOTE = '说明：级数 ≤ 6；每级只留一个关键判定，转化率按“相邻两级相除”计算。'
 STAGES = [
     ('提问进入', 10000, '会话入口'),
     ('产品识别成功', 8600, '识别率 86%'),
@@ -28,7 +34,7 @@ MAX_W = 760
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '漏斗 / 转化率图示例', '每一级都比上一级窄，两侧标数量与转化率；一眼看出流失最狠的一步')
+    s += frame(W, TITLE, SUBTITLE)
 
     base = STAGES[0][1]
     cx = 640
@@ -52,7 +58,7 @@ def build() -> str:
     s += text(60, TOP_Y + len(STAGES) * ROW_H + 24,
               f'整体转化：{STAGES[-1][1] / base * 100:.0f}%（{STAGES[-1][1]:,} / {base:,}）',
               13, C['dark'], 'bold', 'start')
-    s += footnote('说明：级数 ≤ 6；每级只留一个关键判定，转化率按“相邻两级相除”计算。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

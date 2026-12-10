@@ -16,6 +16,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '时间轴示例'
+SUBTITLE = '左侧时间，右侧事件卡；轴线上圆点用颜色区分阶段状态'
+NOTE = '说明：时间轴事件一般 4~7 条；每条说明控制在一句话内，细节放到正文表格里。'
 EVENTS = [
     ('2026-07', '基线摸底', '普通 RAG + 大模型兜底，2-4 分 76.24%', C['grey']),
     ('2026-09', '链路升级', '深度思考 RAG + 检索助手兜底，2-4 分 85.81%', C['blue']),
@@ -26,7 +32,7 @@ EVENTS = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '时间轴示例', '左侧时间，右侧事件卡；轴线上圆点用颜色区分阶段状态')
+    s += frame(W, TITLE, SUBTITLE)
     axis_x = 320
     y = 170
     s += f'<line x1="{axis_x}" y1="{y - 10}" x2="{axis_x}" y2="{y + len(EVENTS) * 140 - 60}" stroke="{C["line"]}" stroke-width="3"/>\n'
@@ -41,7 +47,7 @@ def build() -> str:
         s += text(axis_x + 60, cy - 6, title, 16, C['dark'], 'bold', 'start')
         s += text(axis_x + 60, cy + 26, desc, 13, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：时间轴事件一般 4~7 条；每条说明控制在一句话内，细节放到正文表格里。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -21,6 +21,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 CARD = C['card']
 
 W, H = 1620, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '状态机示例'
+SUBTITLE = '节点=状态，边=触发条件；斜向/回环的边显式给折点，避免穿框'
+NOTE = '说明：节点 ≤ 8 个；斜向/回环的边用折点绕开方块，标签放在折线中段。'
 NW, NH = 210, 78
 
 # 节点：id -> (x, y, 标题, 颜色)
@@ -63,7 +69,7 @@ def edge_path(a, b, points):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '状态机示例', '节点=状态，边=触发条件；斜向/回环的边显式给折点，避免穿框')
+    s += frame(W, TITLE, SUBTITLE)
 
     for _, (x, y, title, color) in STATES.items():
         s += (f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="10" fill="{CARD}" '
@@ -74,7 +80,7 @@ def build() -> str:
         s += edge_path(a, b, points)
         s += edge_label(lx, ly, label, 12)
 
-    s += footnote('说明：节点 ≤ 8 个；斜向/回环的边用折点绕开方块，标签放在折线中段。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

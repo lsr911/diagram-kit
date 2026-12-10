@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '看板示例'
+SUBTITLE = '列是状态、卡是工作项；列头写 WIP 上限，超限和阻塞要用颜色喊出来'
+NOTE = '说明：列 ≤ 5、每列卡 ≤ 5；只画“阻塞/超限”两类异常标记，其余状态靠列表达。'
 COLUMNS = [
     ('待处理', 6, [('语料补传批次 3', 'A', False), ('识别别名核对', 'B', False),
                   ('低分样本导出', 'A', False)]),
@@ -31,7 +37,7 @@ CARD_H, CARD_GAP = 74, 12
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '看板示例', '列是状态、卡是工作项；列头写 WIP 上限，超限和阻塞要用颜色喊出来')
+    s += frame(W, TITLE, SUBTITLE)
 
     for i, (name, wip, cards) in enumerate(COLUMNS):
         x = 60 + i * (COL_W + COL_GAP)
@@ -60,7 +66,7 @@ def build() -> str:
             s += text(x + COL_W / 2, TOP + HEAD_H + 18 + len(cards) * (CARD_H + CARD_GAP) + 6,
                       '超出 WIP 上限，先清空再加', 11, '#C00000', 'bold')
 
-    s += footnote('说明：列 ≤ 5、每列卡 ≤ 5；只画“阻塞/超限”两类异常标记，其余状态靠列表达。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

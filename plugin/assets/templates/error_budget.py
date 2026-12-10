@@ -24,6 +24,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1500
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '错误预算燃尽图示例'
+NOTE = '说明：数值为示例；预算 = 1 − SLO，比如 99.9% 的 SLO 对应每月 43 分钟不可用。斜率突然变陡就是该冻结发布的时候。'
+
 WINDOW = 30                       # 预算窗口天数
 # 已用预算（累计百分比），每天一个点；长度 = 已过天数
 BURN = [
@@ -59,7 +64,7 @@ def build() -> str:
     H = 740
 
     s = svg_open(W, H)
-    s += frame(W, '错误预算燃尽图示例',
+    s += frame(W, TITLE,
                f'{WINDOW} 天窗口，已过 {days_passed} 天；灰斜线是"匀速花完"的理想节奏')
 
     # y 轴刻度（剩余预算）
@@ -136,8 +141,7 @@ def build() -> str:
         s += text(x + 20, 148, label, 11.5, C['grey'], 'normal', 'start')
         s += text(x + 20, 182, value, 26, color, 'bold', 'start')
 
-    s += footnote('说明：数值为示例；预算 = 1 − SLO，比如 99.9% 的 SLO 对应每月 43 分钟不可用。'
-                  '斜率突然变陡就是该冻结发布的时候。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

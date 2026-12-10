@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '组织架构图示例'
+SUBTITLE = '上层是汇报线、下层是职责分工；适合讲“这事谁负责、怎么协同”'
+NOTE = '说明：层级 ≤ 3；只画到“小组/职责”这一层，具体人名放表格，避免人员变动就要重画。'
 ROOT = ('质量与效能中心', '统一质量标准 · 共享评测能力')
 UNITS = [
     ('测试工程组', '负责人 A', [('评测平台', '标准集与跑批'), ('自动化', '接口与 UI')], C['blue']),
@@ -29,7 +35,7 @@ ITEM_W, ITEM_H = 150, 66
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '组织架构图示例', '上层是汇报线、下层是职责分工；适合讲“这事谁负责、怎么协同”')
+    s += frame(W, TITLE, SUBTITLE)
 
     rx = (W - ROOT_W) / 2
     s += (f'<rect x="{rx}" y="140" width="{ROOT_W}" height="{ROOT_H}" rx="10" fill="{C["light"]}" '
@@ -72,7 +78,7 @@ def build() -> str:
             s += text(ix + ITEM_W / 2, item_y + 28, iname, 13, C['dark'], 'bold')
             s += text(ix + ITEM_W / 2, item_y + 50, iduty, 10.5, C['grey'])
 
-    s += footnote('说明：层级 ≤ 3；只画到“小组/职责”这一层，具体人名放表格，避免人员变动就要重画。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

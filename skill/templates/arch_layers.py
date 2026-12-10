@@ -19,6 +19,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1600, 760
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '分层架构示例'
+SUBTITLE = '三层结构：能力层 → 执行层 → 分析层，每层四张卡片'
+NOTE = '说明：示例数据，替换 LAYERS 即可复用；层间可再加纵向箭头表示上下游。'
+
 LAYERS = [
     ('① 能力层：AI 问答能力', C['blue'], [
         ('深度思考 / 深度检索', '灰度放开 · ES 优化'),
@@ -43,7 +49,7 @@ LAYERS = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '分层架构示例', '三层结构：能力层 → 执行层 → 分析层，每层四张卡片')
+    s += frame(W, TITLE, SUBTITLE)
     s += legend(980, 108, [('能力层', C['blue']), ('执行层', C['green']), ('分析层', C['orange'])])
 
     card_w, card_h, gap_x = 340, 92, 32
@@ -60,7 +66,7 @@ def build() -> str:
                            color, width=1.6)
         y += card_h + 36
 
-    s += footnote('说明：示例数据，替换 LAYERS 即可复用；层间可再加纵向箭头表示上下游。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

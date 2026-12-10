@@ -15,6 +15,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '用户旅程图示例'
+SUBTITLE = '横向是阶段、纵向是行为/触点/情绪/痛点；情绪用折线，一眼看出高峰与低谷'
+NOTE = '说明：阶段 ≤ 6、行 ≤ 5；只写用户能看到/感受到的，内部系统名不要出现在这张图上。'
 STAGES = ['发现问题', '自助查询', '提问', '得到答案', '复盘 / 反馈']
 ROWS = [
     ('用户行为', ['报障群求助', '搜索知识库', '对话框提问', '阅读答案', '点踩或追问'], 'text'),
@@ -30,7 +36,7 @@ ROW_H = 118
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '用户旅程图示例', '横向是阶段、纵向是行为/触点/情绪/痛点；情绪用折线，一眼看出高峰与低谷')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 阶段表头
     for i, stage in enumerate(STAGES):
@@ -72,7 +78,7 @@ def build() -> str:
 
     s += text(60, TOP + len(ROWS) * ROW_H + 42, '情绪分：1 = 很糟　3 = 一般　5 = 很顺；连续两个低谷就是优先改造点。',
               12.5, C['grey'], 'normal', 'start')
-    s += footnote('说明：阶段 ≤ 6、行 ≤ 5；只写用户能看到/感受到的，内部系统名不要出现在这张图上。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

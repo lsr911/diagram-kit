@@ -17,6 +17,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 640
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '对比矩阵示例'
+SUBTITLE = '行是维度、列是方案；✓ / ✗ / △ 三种符号自动上色'
+NOTE = '说明：列数 ≤ 4，行数 ≤ 6；数字类结论放最后一列并加粗，不要塞整段话。'
 COLS = ['对比维度', '改造前（人工）', '改造后（skill / 脚本）', '提升']
 ROWS = [
     ('单批处理耗时', '2 人天', '≤1 小时', '−94%'),
@@ -42,7 +48,7 @@ def cell(x, y, w, value):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '对比矩阵示例', '行是维度、列是方案；✓ / ✗ / △ 三种符号自动上色')
+    s += frame(W, TITLE, SUBTITLE)
 
     x0, y0 = 60, 150
     # 表头
@@ -66,7 +72,7 @@ def build() -> str:
             x += COL_W[i + 1]
         y += ROW_H
 
-    s += footnote('说明：列数 ≤ 4，行数 ≤ 6；数字类结论放最后一列并加粗，不要塞整段话。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

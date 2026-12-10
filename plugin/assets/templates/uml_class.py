@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'UML 类图示例'
+SUBTITLE = '上框类名、下框属性与方法；空心三角表示继承，子类从父类底边汇入'
+NOTE = '说明：类 ≤ 6 个、每类成员 ≤ 4 行；只画关键方法，构造函数与 getter 省略。'
 CW, ROW_H, HEAD_H = 300, 24, 40
 CLASSES = [
     ('BaseBot', [('+ id: str', 'field'), ('+ answer(q): str', 'method')], 590, 150, C['grey']),
@@ -28,7 +34,7 @@ EDGES = [(1, 0, '继承'), (2, 0, '继承'), (3, 0, '继承')]
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'UML 类图示例', '上框类名、下框属性与方法；空心三角表示继承，子类从父类底边汇入')
+    s += frame(W, TITLE, SUBTITLE)
 
     pos = {}
     for i, (name, members, x, y, color) in enumerate(CLASSES):
@@ -58,7 +64,7 @@ def build() -> str:
               f'fill="{CARD}" stroke="{C["dark"]}" stroke-width="1.6"/>\n')
         s += text(tx + 12, y_bus - 6, label, 10.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：类 ≤ 6 个、每类成员 ≤ 4 行；只画关键方法，构造函数与 getter 省略。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

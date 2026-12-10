@@ -16,6 +16,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1300, 720
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '热力图示例'
+SUBTITLE = '矩阵数值 → 颜色深浅；数值直接写在格子里，避免只靠颜色判断'
+NOTE = '说明：行 ≤ 8、列 ≤ 6；数值写进格子，深色底上用白字；色阶只做辅助。'
 ROWS = ['云帆', '星河', '潮汐', '磐石', '森语']
 COLS = ['产品识别', '知识覆盖', '检索召回', '答案质量', '兜底能力']
 DATA = [
@@ -36,7 +42,7 @@ def mix(a: str, b: str, t: float) -> str:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '热力图示例', '矩阵数值 → 颜色深浅；数值直接写在格子里，避免只靠颜色判断')
+    s += frame(W, TITLE, SUBTITLE)
 
     left, top = 200, 170
     cell_w, cell_h = 190, 84
@@ -64,7 +70,7 @@ def build() -> str:
     s += text(lx - 12, ly + 12, f'{lo}', 11.5, C['grey'], 'normal', 'end')
     s += text(lx + lw + 12, ly + 12, f'{hi}', 11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：行 ≤ 8、列 ≤ 6；数值写进格子，深色底上用白字；色阶只做辅助。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

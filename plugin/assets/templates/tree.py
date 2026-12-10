@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 780
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '树状分类图示例'
+SUBTITLE = '根 → 分支 → 叶子，适合讲能力地图、模块归属、问题分类体系'
+NOTE = '说明：分支 3~5 个、每支叶子 2~4 个最易读；超过 4 个分支建议改成两列或拆图。'
 ROOT = '智能问答产品能力'
 BRANCHES = [
     ('理解', ['产品识别', '意图澄清', '多轮记忆'], C['blue']),
@@ -30,7 +36,7 @@ LEAF_W, LEAF_H = 180, 46
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '树状分类图示例', '根 → 分支 → 叶子，适合讲能力地图、模块归属、问题分类体系')
+    s += frame(W, TITLE, SUBTITLE)
 
     root_x, root_y = (W - ROOT_W) / 2, 130
     s += (f'<rect x="{root_x}" y="{root_y}" width="{ROOT_W}" height="{ROOT_H}" rx="10" '
@@ -65,7 +71,7 @@ def build() -> str:
                   f'stroke="{color}" stroke-width="1.4"/>\n')
             s += text(cx, ly + 29, leaf, 13.5, C['dark'])
 
-    s += footnote('说明：分支 3~5 个、每支叶子 2~4 个最易读；超过 4 个分支建议改成两列或拆图。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

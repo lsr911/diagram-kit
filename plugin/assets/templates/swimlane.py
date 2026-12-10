@@ -20,6 +20,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1720, 900
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '泳道流程图示例'
+SUBTITLE = '四条泳道、六个阶段：每个任务落在“谁 + 哪个阶段”的格子里'
+NOTE = '说明：TASKS 里一个元组就是一张卡片；空着的格子表示该角色在该阶段无动作。'
 STAGES = ['① 需求', '② 设计', '③ 开发', '④ 测试', '⑤ 发布', '⑥ 运营']
 LANES = ['产品', '研发', '测试', '运营']
 TASKS = [
@@ -43,7 +49,7 @@ LANE_TOP, LANE_H = 158, 156
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '泳道流程图示例', '四条泳道、六个阶段：每个任务落在“谁 + 哪个阶段”的格子里')
+    s += frame(W, TITLE, SUBTITLE)
 
     for i, name in enumerate(STAGES):
         s += text(COL_X0 + i * COL_STEP + BOX_W / 2, 140, name, 14.5, C['blue'], 'bold')
@@ -74,7 +80,7 @@ def build() -> str:
     s += path(f'M{W - 120},{bottom + 4} L{W - 120},{bottom + 40} L150,{bottom + 40} L150,{bottom + 4}',
               C['green'], 'arrowG')
     s += text(W / 2, bottom + 66, '闭环：运营与测试结论回流到需求/语料，进入下一轮', 13.5, C['green'], 'bold')
-    s += footnote('说明：TASKS 里一个元组就是一张卡片；空着的格子表示该角色在该阶段无动作。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

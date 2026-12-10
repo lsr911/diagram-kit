@@ -24,6 +24,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 820
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'Agent 循环图示例（ReAct）'
+SUBTITLE = '每一轮：规划 → 调工具 → 观察 → 评估；评估通过出循环，超出预算强制停'
+NOTE = '说明：外圈虚线 = 不满意回到 Planner 再走一轮；预算耗尽的处理是"降级为直接回答"，不是静默失败。'
+
 # 四个环节：名称 -> (标题, 说明, x, y, 宽, 高)
 STEPS = {
     'planner': ('Planner', '拆解任务 · 选工具', 570, 150, 260, 84),
@@ -59,8 +65,8 @@ def port(name: str, side: str, offset: float = 0) -> tuple[float, float]:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'Agent 循环图示例（ReAct）',
-               '每一轮：规划 → 调工具 → 观察 → 评估；评估通过出循环，超出预算强制停')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 连线先画
     for a, side_a, off_a, b, side_b, off_b, via, label, lpos, dashed in EDGES:
@@ -86,8 +92,7 @@ def build() -> str:
     # 预算卡（右下角）
     s += hbox(1030, 640, 300, 118, '硬预算（超限即停）', BUDGET, C['orange'])
 
-    s += footnote('说明：外圈虚线 = 不满意回到 Planner 再走一轮；预算耗尽的处理是"降级为直接回答"，'
-                  '不是静默失败。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

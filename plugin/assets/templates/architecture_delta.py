@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1560, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '架构演进对比示例'
+SUBTITLE = '左 Before、右 After，中间列出增删改；适合讲“这次改造到底动了什么”'
+NOTE = '说明：两侧节点 ≤ 6 个、变更 ≤ 6 条；只画发生变化的部分，没动的组件不必出现。'
 PANEL_W, PANEL_H = 540, 400
 PANEL_Y = 170
 NW, NH = 220, 72
@@ -55,7 +61,7 @@ def panel(x0, title, nodes, tint):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '架构演进对比示例', '左 Before、右 After，中间列出增删改；适合讲“这次改造到底动了什么”')
+    s += frame(W, TITLE, SUBTITLE)
 
     left_x, right_x = 60, 960
     s += panel(left_x, 'Before · 现状', BEFORE, C['lighter'])
@@ -81,7 +87,7 @@ def build() -> str:
     s += (f'<path d="M{cx + 290},{PANEL_Y + PANEL_H / 2} L{right_x - 10},{PANEL_Y + PANEL_H / 2}" '
           f'fill="none" stroke="{C["grey"]}" stroke-width="2" marker-end="url(#arrow)"/>\n')
 
-    s += footnote('说明：两侧节点 ≤ 6 个、变更 ≤ 6 条；只画发生变化的部分，没动的组件不必出现。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

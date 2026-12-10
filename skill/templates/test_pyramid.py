@@ -22,6 +22,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 760
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '测试金字塔示例'
+SUBTITLE = '越往下越快越便宜、覆盖越广；越往上越慢越贵、只留主干场景'
+NOTE = '说明：占比与耗时为示例值；判据是"倒金字塔"预警——上层占比一旦超过下层，先补单元测试再谈覆盖率。'
+
 # (层名, 内容, 用例占比 %, 单次耗时, 颜色) —— 自下而上
 LAYERS = [
     ('单元测试', '函数 / 类级别，外部依赖全 mock', 68, '< 10 ms', C['blue']),
@@ -48,8 +54,8 @@ def layer_width(i: int, n: int) -> float:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '测试金字塔示例',
-               '越往下越快越便宜、覆盖越广；越往上越慢越贵、只留主干场景')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     n = len(LAYERS)
     for i, (name, what, ratio, cost, color) in enumerate(LAYERS):
@@ -86,8 +92,7 @@ def build() -> str:
     s += text(804, 198, '跑一次二十分钟、谁都不敢改代码。', 11.5, C['grey'], 'normal', 'start')
     s += text(804, 228, '判据：单元测试占比 < 50% 就该先补下盘。', 11.5, C['red'], 'normal', 'start')
 
-    s += footnote('说明：占比与耗时为示例值；判据是"倒金字塔"预警——上层占比一旦超过下层，'
-                  '先补单元测试再谈覆盖率。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

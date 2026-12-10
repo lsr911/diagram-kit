@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'ER 数据模型示例'
+SUBTITLE = '矩形是实体、行是字段、PK 标主键；连线标基数，适合讲数据模型与埋点'
+NOTE = '说明：实体 ≤ 6 个、每实体字段 ≤ 7 行；只画关键字段，完整 DDL 放附录。'
 EW, ROW_H, HEAD_H = 280, 26, 38
 ENTITIES = [
     ('qa_session', [('id', 'bigint', True), ('product_id', 'varchar', False),
@@ -31,7 +37,7 @@ RELATIONS = [(0, 1, '1:N', '一次会话多条消息'), (1, 2, 'N:M', '消息引
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'ER 数据模型示例', '矩形是实体、行是字段、PK 标主键；连线标基数，适合讲数据模型与埋点')
+    s += frame(W, TITLE, SUBTITLE)
 
     pos = {}
     for i, (name, fields, x, y) in enumerate(ENTITIES):
@@ -63,7 +69,7 @@ def build() -> str:
         s += text(mid, y1 - 18, card, 12, C['green'], 'bold')
         s += text(mid, y1 + 26, label, 10.5, C['grey'])
 
-    s += footnote('说明：实体 ≤ 6 个、每实体字段 ≤ 7 行；只画关键字段，完整 DDL 放附录。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 
