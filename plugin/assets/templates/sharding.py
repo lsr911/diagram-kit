@@ -23,7 +23,6 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1500
-H = 720
 
 NODES = [
     ('node-A', 20, C['blue']),
@@ -46,6 +45,11 @@ NEW_NODE = ('node-E（新）', 160, C['red'])
 CX, CY, R = 400, 400, 190
 TABLE_X = 800
 TABLE_Y = 240
+ROW_STEP = 52
+
+# 画布高度跟着"示例键行数"走：多写两个键是页面变高，不是把结论卡切掉
+_TABLE_BOTTOM = TABLE_Y + 16 + len(KEYS) * ROW_STEP
+H = max(CY + R + 120, _TABLE_BOTTOM + 18 + 96 + 70)
 
 
 def polar(r: float, deg: float) -> tuple[float, float]:
@@ -133,7 +137,7 @@ def build() -> str:
                   C['red'] if changed else C['grey'], 'bold' if changed else 'normal', 'start')
         s += text(cols[3], ry + 28, '迁移' if changed else '不动', 11.5,
                   C['red'] if changed else C['green'], 'bold', 'start')
-        ry += 52
+        ry += ROW_STEP
 
     # 结论
     cy2 = ry + 18

@@ -23,7 +23,7 @@ from diagram_lib import C, footnote, frame, rect, svg_close, svg_open, text  # n
 from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
-W, H = 1500, 760
+W = 1500
 
 # 每层：层名 + 节点（第一个是"源头"，如改了它，右边的红色链路都会受影响）
 LAYERS = [
@@ -54,6 +54,11 @@ COL_GAP = 96
 X0 = 70
 Y_TOP = 220
 ROW_GAP = 26
+
+# 行数按"节点最多的那一列"推导：加一层节点是页面变高，不是压出画布
+MAX_ROWS = max(len(nodes) for _layer, nodes in LAYERS)
+BLOCK_BOTTOM = Y_TOP + MAX_ROWS * NODE_H + (MAX_ROWS - 1) * ROW_GAP
+H = BLOCK_BOTTOM + 214
 
 
 def node_rect(col: int, idx: int) -> tuple[float, float]:
@@ -102,7 +107,7 @@ def build() -> str:
     tables = sum(1 for col, _i in IMPACT if col in (1, 2))
     apps = sum(1 for col, _i in IMPACT if col == 3)
     block_bottom = Y_TOP + 4 * NODE_H + 3 * ROW_GAP
-    cy = block_bottom + 40
+    cy = BLOCK_BOTTOM + 40
     s += rect(X0, cy, 620, 62, C['red_soft'], C['red'], rx=8, sw=1.4)
     s += text(X0 + 20, cy + 26,
               f'改 {ROOT}：影响 {tables} 张明细/汇总表 + {apps} 个下游应用',

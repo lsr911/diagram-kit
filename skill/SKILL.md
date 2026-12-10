@@ -42,6 +42,29 @@ description: "结构化配图生成：手写 SVG + 无头浏览器渲染成 PNG�
 
 ## 3. 布局硬规则（踩过的坑，直接照做）
 
+0. **容器尺寸必须能由数据推出来**（优先级最高的一条）。
+   ```python
+   MAX_ROWS = max(len(nodes) for _l, nodes in LAYERS)
+   CELL_H = HEAD_H + PAD_TOP + (max(len(c[4]) for c in CELLS) - 1) * STEP + PAD_BOTTOM
+   H = BLOCK_BOTTOM + CALLOUT_H + FOOTNOTE_ROOM
+   ```
+   凡是"用户会增删条目"的列表（表格行、卡片、要点、示例键、注释），画布高度、
+   行高、带高都要从 `len()` / `max(len())` 算出来，**不要写死数字**。
+   写死会以两种方式坏掉：
+   - 加一条 → 内容压出画布（`check_svg` 能抓到，但要等渲染时才发现）；
+   - 加一条 → 文字顶穿卡片/带子（**任何检查都抓不到**，只能靠这条规则）。
+   这条规则来自 4 次真实返工：`swot`（第 5 条要点顶穿象限）、`adr_card`（脚注被结论带压住）、
+   `story_map`（第二行卡片溢出 MVP 带）、`api_contract`（第 5 个错误码把表格顶出画布）。
+
+   确实无法推导时（环形/雷达/树图等结构固定），就**加断言报错**而不是静默画坏：
+   ```python
+   if len(SEGMENTS) > MAX_SLICES:
+       raise ValueError(f'扇区 {len(SEGMENTS)} 个，超过色阶能区分的 {MAX_SLICES} 个；改用 treemap.py')
+   ```
+   改完数据后务必重新跑：`python templates/xxx.py --theme blue` +
+   `python scripts/check_svg.py "templates/xxx*.svg" --strict`。
+   仓库根另有 `python tools/audit_fixed_sizes.py` 可列出"仍是固定画布 + 按数据排布"的模板。
+
 1. **文字永不溢出**：中文按每字 ≈ 字号 px 估算宽度；方框内文字宽度 ≤ 框宽 − 32px。长句手动拆成多行（`text()` 逐行画），不要指望自动换行。
 2. **标签不压线**：横向箭头上的文字放在箭头上方 10px；多段箭头文字错开 y。
 3. **图例放右上角空白处**，不要压在第一行卡片上方；图例与首个元素至少间隔 40px。
