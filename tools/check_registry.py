@@ -11,7 +11,7 @@
 | `tools/catalog_meta.py`（CARDS + DESC） | 手写（策展信息：展示名/分组/场景/关键词/描述） |
 | `skill/SKILL.md` 速查表 | 手写 |
 | 两个 README 首句里的模板数量 | 手写（其余文档不写死数字） |
-| `plugin/lib/templates.js` 的 DESCRIPTIONS | `tools/gen_descriptions.py` 生成 |
+| `plugin/lib/templates.js` 的描述/展示名（中英四张表） | `tools/gen_descriptions.py` 生成 |
 | `docs/map.html` 离线目录 | `tools/build_catalog.py` 生成 |
 | `examples/00-map.png` 图型地图海报 | `tools/build_map_poster.py` 生成 |
 
@@ -82,6 +82,23 @@ def compare_dirs(src: Path, dst: Path, label: str, rep: Report) -> None:
                   f'（跑 python tools/sync_assets.py）')
     if not (missing or extra or differing):
         rep.ok(f'{label}: {len(sources(src))} 个源文件逐字节一致')
+
+
+def check_en_metadata(names: list[str], rep: Report) -> None:
+    """英文元数据（TITLE_EN / DESC_EN）必须与模板一一对应 —— 否则英文用户会看到空名。"""
+    try:
+        from catalog_meta import DESC_EN, TITLE_EN
+    except ImportError as exc:                      # noqa: BLE001
+        rep.warn(f'读不到 catalog_meta 的英文表：{exc}')
+        return
+    for label, table in (('TITLE_EN', TITLE_EN), ('DESC_EN', DESC_EN)):
+        missing = sorted(set(names) - set(table))
+        extra = sorted(set(table) - set(names))
+        if missing or extra:
+            rep.error(f'catalog_meta.{label} 与模板不一致：缺 {missing[:6]}，多 {extra[:6]}'
+                      f'  修复：在 catalog_meta.py 补齐英文条目后跑 python tools/gen_descriptions.py')
+            return
+    rep.ok(f'英文元数据：TITLE_EN / DESC_EN 覆盖全部 {len(names)} 个模板')
 
 
 def check_js_descriptions(names: list[str], rep: Report) -> None:
@@ -185,6 +202,28 @@ def check_catalog(names: list[str], rep: Report) -> None:
              f'  修复：python tools/build_catalog.py（需 Edge/Chrome）')
 
 
+def check_skill_en(rep: Report) -> None:
+    """英文速查表的模板清单由 tools/gen_skill_en.py 生成，这里是它的 --check。"""
+    script = ROOT / 'tools' / 'gen_skill_en.py'
+    if not script.exists():
+        rep.warn('tools/gen_skill_en.py 不存在，跳过英文速查表检查')
+        return
+    env = dict(os.environ, PYTHONIOENCODING='utf-8')
+    try:
+        proc = subprocess.run([sys.executable, str(script), '--check'],
+                              capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', env=env)
+    except OSError as exc:
+        rep.warn(f'英文速查表检查没跑起来：{exc}')
+        return
+    if proc.returncode == 0:
+        rep.ok('skill/SKILL.en.md: 英文模板清单与 catalog_meta 一致')
+        return
+    detail = ' '.join(line.strip() for line in
+                      ((proc.stdout or '') + (proc.stderr or '')).splitlines() if line.strip())
+    rep.error(f'{detail[:240]}  修复：python tools/gen_skill_en.py')
+
+
 def check_poster(rep: Report) -> None:
     """examples/00-map.png 也是生成物，靠 examples/00-map.json 判是否落后。
 
@@ -226,11 +265,13 @@ def main(argv: list[str] | None = None) -> int:
     compare_dirs(TPL, ASSETS_TPL, '模板副本 skill/templates ↔ plugin/assets/templates', rep)
     compare_dirs(SKILL_SCRIPTS, ASSETS_SCRIPTS, '脚本副本 skill/scripts ↔ plugin/assets/scripts', rep)
     check_js_descriptions(names, rep)
+    check_en_metadata(names, rep)
     check_skill_table(names, rep)
     check_budget(names, rep)
     check_counts(names, rep)
     check_catalog(names, rep)
     check_poster(rep)
+    check_skill_en(rep)
 
     if not args.quiet:
         print('== 模板注册一致性 ==')

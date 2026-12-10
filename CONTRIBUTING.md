@@ -33,6 +33,9 @@ No third-party Python packages are required. Rendering uses the Edge/Chrome alre
    - `tools/catalog_meta.py` → display name, group, scene tags, search keywords **and the
      plugin description** (`DESC`); the plugin's description table and the catalog are both
      generated from this file
+   - `tools/catalog_meta.py` → also `TITLE_EN` and `DESC_EN` (one line each). They are not
+     optional: `check_registry.py` fails if the English tables and the templates disagree, and
+     they feed `diagram_templates(lang="en")` and the English skill table
    - `skill/SKILL.md` → the scenario table
    - the two READMEs: add the type to its group line, and bump the count in the first sentence
      (the only places that state a number — everything else says "all templates")

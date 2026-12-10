@@ -53,6 +53,17 @@ node tools/smoke-tools.mjs    # loads the plugin against a stub SDK; also proves
 All types across architecture, behaviour, data charts and planning — see
 [`lib/templates.js`](lib/templates.js) or the parent repository README.
 
+## Language
+
+`diagram_templates` takes an optional `lang`:
+
+- `lang: "en"` → English titles and descriptions (use this when the user writes English);
+- default (`zh`) → Chinese titles and descriptions.
+
+Every entry still carries `description_zh`, so an English listing can fall back to the
+Chinese text if a translation is missing. The **diagram chrome** (title, footnote, fixed
+labels inside a template) stays Chinese regardless — see `skill/SKILL.en.md` §6.
+
 ## Bundled Python assets (and why they are duplicated)
 
 `assets/scripts/` and `assets/templates/` are a committed copy of `skill/` at the

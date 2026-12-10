@@ -33,6 +33,23 @@ Two lanes, one parameter + one fallback per stage — and the linter checked it 
 Under the hood the agent picks one of the bundled templates, fills a data dict, renders SVG → 2× PNG,
 and lints the result before handing it back.
 
+## Language: English discovery, Chinese chrome
+
+A quick honest map of what is translated, so you know what you are getting:
+
+| Layer | Language |
+|---|---|
+| This README, `skill/SKILL.en.md`, `docs/intro.en.md`, plugin tool descriptions (`diagram_templates(lang="en")`), every template's name/keywords in `tools/catalog_meta.py` | **English** |
+| Diagram **data** — the dict you fill in | any language (UTF-8) |
+| Diagram **chrome** — the title, subtitle, footnote and fixed labels inside a template (e.g. `鉴权`, `请求体`) | **Chinese** (string literals in the template) |
+| `SKILL.md`, `docs/map.html`, `docs/intro.zh-CN.md` | Chinese |
+
+So: you can describe the figure you want in English, the agent can pick the
+right template, and your English data renders correctly. What you *cannot* do
+yet is get an English title/footnote without editing the template — that is a
+three-line edit (`frame(...)` and `footnote(...)` near the top), no layout work.
+Full comparison in [`skill/SKILL.en.md`](skill/SKILL.en.md) §6.
+
 ## Three ways to use it
 
 **1. As a skill (Claude / Codex / any agent that reads `SKILL.md`)**
