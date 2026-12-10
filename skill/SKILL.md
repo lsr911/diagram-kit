@@ -5,6 +5,8 @@ description: "结构化配图生成：手写 SVG + 无头浏览器渲染成 PNG�
 
 # diagram-kit · 结构化配图生成（架构图 / 流程图 / 图表）
 
+> English quick reference: [`SKILL.en.md`](SKILL.en.md) — decision path, layout rules and the full template list in English.
+
 把"一张能贴进 Word / Wiki / PPT 的图"从 30 分钟的手工排版压缩成"改一个 Python 字典 + 跑一条命令"。
 
 **适用范围**：架构图、分层图、端到端流程图、泳道图（角色 × 阶段）、时序/链路时间轴、柱状图、堆叠占比图、瀑布图（贡献拆解）、阶梯图、状态机、数据表图。
