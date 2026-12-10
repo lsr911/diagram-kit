@@ -53,6 +53,21 @@ python tools/build_map_poster.py     # examples/00-map.png poster (also needs a 
    ```
    Keep GIFs under ~2 MB; prefer a static PNG for a single chart.
 
+### Size from the data, not from the sample
+
+Before you pick a canvas height or a card height, ask what happens when someone
+adds one row to your data list:
+
+- canvas height, row height and band height must be computed from `len()` /
+  `max(len())`, not typed in - otherwise the fifth bullet or the fifth error code
+  falls off the page;
+- if the shape really is fixed (radar axes, a hash ring), raise a clear
+  `ValueError` when the data no longer fits instead of quietly drawing it wrong.
+
+This is rule 0 in `skill/SKILL.md`; it came from four separate reworks (SWOT,
+ADR, story map, API contract). `python tools/audit_fixed_sizes.py` lists the
+templates that are still fixed-canvas with data-driven content.
+
 ### House rules (they are what makes the output look designed)
 
 | Rule | Why |
