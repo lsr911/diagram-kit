@@ -49,6 +49,7 @@ const DESCRIPTIONS = {
   heatmap: '热力图（矩阵分布 / 密度）',
   calendar_heatmap: '日历热力图（一屏看一个季度，按天着色）',
   capacity_gauge: '容量水位图（阈值带）',
+  capacity_plan: '容量规划曲线（可承载 QPS × 月成本，标推荐档位）',
   error_budget: '错误预算燃尽图（剩余预算 + 耗尽预测 + 理想节奏）',
   kpi_cards: '关键指标数字卡（4~6 张大数字）',
   treemap: '矩形树图（占比）',
