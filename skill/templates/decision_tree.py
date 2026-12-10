@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 800
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '决策树 / 排查路径图示例'
+SUBTITLE = '每一步都是可判定的问题，分支末端直接给处置动作，适合值班手册'
+NOTE = '说明：判定问题必须能用“是/否”或三档回答；叶子节点写动作，不写“进一步分析”。'
 ROOT = ('问答结果异常', '值班第一步：先定位是“答不出”还是“答不对”')
 B潮汐CHES = [
     ('是否返回固定话术？', [
@@ -34,7 +40,7 @@ B潮汐CHES = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '决策树 / 排查路径图示例', '每一步都是可判定的问题，分支末端直接给处置动作，适合值班手册')
+    s += frame(W, TITLE, SUBTITLE)
 
     root_w, root_h = 420, 86
     rx, ry = (W - root_w) / 2, 140
@@ -73,7 +79,7 @@ def build() -> str:
             s += text(cx, ay + 58, action, 11.5, C['grey'])
             s += text(cx, ay + 78, '→ 按此分支处置', 10.5, C['grey'])
 
-    s += footnote('说明：判定问题必须能用“是/否”或三档回答；叶子节点写动作，不写“进一步分析”。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

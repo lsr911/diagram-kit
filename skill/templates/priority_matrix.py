@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1300, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '优先级散点矩阵示例'
+SUBTITLE = '横轴工作量、纵轴价值；左上角是“先做”，右下角是“先别做”'
+NOTE = '说明：价值/工作量先各自打分再落点；一张图 ≤ 8 个事项，否则按主题拆成多张。'
 ITEMS = [
     ('兜底改异步', 92, 38, C['green']),
     ('识别加澄清', 86, 52, C['green']),
@@ -28,7 +34,7 @@ PX, PY, PW, PH = 200, 170, 800, 520
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '优先级散点矩阵示例', '横轴工作量、纵轴价值；左上角是“先做”，右下角是“先别做”')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 四象限底色与名称
     quads = [
@@ -58,7 +64,7 @@ def build() -> str:
         s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3.4" fill="{CARD}"/>\n'
         s += text(x + 16, y + 5, name, 12, C['dark'], 'bold', 'start')
 
-    s += footnote('说明：价值/工作量先各自打分再落点；一张图 ≤ 8 个事项，否则按主题拆成多张。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

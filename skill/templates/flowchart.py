@@ -23,6 +23,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 900
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '通用流程图示例'
+SUBTITLE = '主干竖直、分支左右分开；判定用菱形，连线一律正交折线'
+NOTE = '说明：节点 6 个 + 判定 1 个；分支标签写在折线中段上方，回环/异常走画布外侧。'
+
 # 节点：id -> (标题, 副标题, x, y, 宽, 高, 样式)
 NODES = {
     'start': ('收到客服工单', '渠道：在线 / 电话', 610, 110, 280, 54, 'start'),
@@ -92,7 +98,7 @@ def draw_edge(a, b, via, label, lpos) -> str:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '通用流程图示例', '主干竖直、分支左右分开；判定用菱形，连线一律正交折线')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 先画连线，再画节点：节点压住线头更干净
     for a, b, via, label, lpos in EDGES:
@@ -112,7 +118,7 @@ def build() -> str:
     s += text(cx, cy - 4, DECISION[0], 15.5, C['dark'], 'bold')
     s += text(cx, cy + 19, DECISION[1], 11.5, C['grey'])
 
-    s += footnote('说明：节点 6 个 + 判定 1 个；分支标签写在折线中段上方，回环/异常走画布外侧。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

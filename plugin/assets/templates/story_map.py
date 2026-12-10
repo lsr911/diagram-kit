@@ -22,6 +22,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1660
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '用户故事地图示例'
+SUBTITLE = '横轴是用户走过的阶段，纵轴是分几次做完；同一列自上而下就是优先级'
+NOTE = '说明：一条竖线 = 一个阶段要做的全部故事；一条横线 = 一次发布的范围。MVP 那条虚线以上必须是"能独立跑通的最小闭环"。'
+
 SLICES = [
     ('第 1 版 · MVP', C['blue']),
     ('第 2 版', C['green']),
@@ -64,8 +70,8 @@ def build() -> str:
     H = Y0 + HEAD_H + 30 + total_h + 120
 
     s = svg_open(W, H)
-    s += frame(W, '用户故事地图示例',
-               '横轴是用户走过的阶段，纵轴是分几次做完；同一列自上而下就是优先级')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 阶段头（backbone）
     for i, (name, _tasks) in enumerate(COLUMNS):
@@ -103,8 +109,7 @@ def build() -> str:
     s += (f'<line x1="{X0 - 12}" y1="{y_line}" x2="{band_right}" y2="{y_line}" '
           f'stroke="{C["orange"]}" stroke-width="1.6" stroke-dasharray="8 5"/>\n')
 
-    s += footnote('说明：一条竖线 = 一个阶段要做的全部故事；一条横线 = 一次发布的范围。'
-                  'MVP 那条虚线以上必须是"能独立跑通的最小闭环"。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -194,10 +194,19 @@ Be aware of this before shipping a figure to an English-speaking audience:
 | Diagram **chrome**: title, subtitle, footnote and the fixed labels inside a template (e.g. "鉴权", "请求体") | **Chinese**, because they are string literals in the template |
 | `SKILL.md`, `docs/map.html`, `docs/intro.zh-CN.md` | Chinese |
 
-To get an English figure today, edit the strings at the top of the template you
-copied — the `frame(...)` title/subtitle and the `footnote(...)` call — plus any
-fixed label in `build()`. They are ordinary Python literals, so this is a few
-minutes per template and does not touch the layout.
+To get an English figure, edit the three constants at the top of the template
+you copied:
+
+```python
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'RAG / LLM pipeline'
+SUBTITLE = 'offline ingest and online answering; per-stage knobs and fallbacks'
+NOTE = 'Note: sample values; tune to your corpus and SLA. Arrows show flow, not latency.'
+```
+
+They are ordinary literals, so changing them cannot move a box. Any remaining
+fixed label inside `build()` (things like `鉴权`, `请求体`) is also a plain
+string — grep it and translate in place.
 
 ## 7. Delivering the figure
 

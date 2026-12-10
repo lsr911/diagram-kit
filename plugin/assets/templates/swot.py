@@ -22,6 +22,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 800
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'SWOT 分析示例'
+SUBTITLE = '内看优势劣势、外看机会威胁；四格填完要能落成动作，否则只是四张便签'
+NOTE = '说明：每格 2~4 条最易读，超过 4 条会自动加高但仍建议精简；SO/ST/WO/WT 四种组合各对应一类动作。'
+
 # (代号, 名称, 所属行, 颜色, [要点...])
 CELLS = [
     ('S', '优势 Strengths', '内部', C['green'], [
@@ -88,8 +94,8 @@ def row_scope(row: int) -> str:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'SWOT 分析示例',
-               '内看优势劣势、外看机会威胁；四格填完要能落成动作，否则只是四张便签')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 列/行表头
     s += text(X0 + CELL_W / 2, Y0 - 30, '有利（帮我）', 12.5, C['grey'], 'bold')
@@ -127,8 +133,7 @@ def build() -> str:
         s += text(x + 16, ay + 24, tag, 12.5, color, 'bold', 'start')
         s += text(x + 16, ay + 44, desc, 11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：每格 2~4 条最易读，超过 4 条会自动加高但仍建议精简；'
-                  'SO/ST/WO/WT 四种组合各对应一类动作。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -20,6 +20,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 820
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '帕累托图示例'
+SUBTITLE = '柱按缺陷数降序，折线是累计占比；前几类到 80% 就是该先动手的地方'
+
 # 原始数据：原因 -> 缺陷数（不必有序，脚本会降序并算累计占比）
 CAUSES = [('产品未识别', 38), ('语料缺失', 27), ('检索超时', 15),
           ('评分口径', 9), ('多轮丢上下文', 6), ('其他', 5)]
@@ -62,7 +67,7 @@ def build() -> str:
         return BASELINE - v / axis_max * (BASELINE - TOP)
 
     s = svg_open(W, H)
-    s += frame(W, '帕累托图示例', '柱按缺陷数降序，折线是累计占比；前几类到 80% 就是该先动手的地方')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 左轴 + 网格 + 刻度
     s += f'<line x1="{PLOT_L}" y1="{TOP}" x2="{PLOT_L}" y2="{BASELINE}" stroke="{C["line"]}" stroke-width="1.4"/>\n'

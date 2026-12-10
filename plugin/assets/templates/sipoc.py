@@ -22,6 +22,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1600, 780
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'SIPOC 图示例'
+SUBTITLE = '供应商 → 输入 → 过程 → 输出 → 客户：先对齐边界，再谈优化'
+NOTE = '说明：SIPOC 只对齐边界，不展开分支与异常；过程列 4~6 步最合适，再细就该画流程图了。'
+
 SUPPLIERS = ['产品团队', '业务专家', '运维 / SRE']
 INPUTS = ['需求文档', '标注语料', '线上日志']
 PROCESS = ['需求与口径对齐', '语料接入与清洗', '评测与调优', '灰度与发布']
@@ -37,8 +43,8 @@ BODY_Y, BODY_H = 226, 440
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'SIPOC 图示例',
-               '供应商 → 输入 → 过程 → 输出 → 客户：先对齐边界，再谈优化')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     x = X0
     for key, label, width in COLS:
@@ -75,8 +81,7 @@ def build() -> str:
         s += arrow(ax, BODY_Y + BODY_H / 2, ax + GAP - 6, BODY_Y + BODY_H / 2, C['grey'], width=1.6)
         x += width + GAP
 
-    s += footnote('说明：SIPOC 只对齐边界，不展开分支与异常；过程列 4~6 步最合适，'
-                  '再细就该画流程图了。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

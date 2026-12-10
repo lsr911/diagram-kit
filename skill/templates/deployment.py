@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1520, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '部署拓扑图示例'
+SUBTITLE = '按网络分区摆放节点，标出实例数与关键链路；适合架构评审与容量评估'
+NOTE = '说明：节点数 ≤ 10；只画关键链路，同区内部调用可省略；实例数与规格写进副标题。'
 ZONES = [
     ('接入区（DMZ）', 80, 150, 400, 520, C['blue']),
     ('应用区', 520, 150, 470, 520, C['green']),
@@ -37,7 +43,7 @@ LINKS = [(0, 1, 'HTTPS'), (1, 2, 'HTTP'), (2, 3, 'gRPC'),
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '部署拓扑图示例', '按网络分区摆放节点，标出实例数与关键链路；适合架构评审与容量评估')
+    s += frame(W, TITLE, SUBTITLE)
 
     for name, x, y, w, h, color in ZONES:
         s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{C["lighter"]}" '
@@ -90,7 +96,7 @@ def build() -> str:
         s += text(x1 + (12 if to_right else -12), y1 - 8, label, 11, C['grey'],
                   'normal', 'start' if to_right else 'end')
 
-    s += footnote('说明：节点数 ≤ 10；只画关键链路，同区内部调用可省略；实例数与规格写进副标题。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

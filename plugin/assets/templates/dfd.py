@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '数据流图（DFD）示例'
+SUBTITLE = '外部实体 → 处理过程 → 数据存储，箭头标数据流向；适合讲数据链路与治理'
+NOTE = '说明：处理过程用编号（P1/P2）便于正文引用；数据存储只画与本流程相关的，不要照搬库表。'
 ENTITIES = [('客户 / 坐席', '提问与反馈', 'E1'), ('运营人员', '语料与标注', 'E2')]
 PROCESSES = [('P1', '问答编排', '识别 → 检索 → 生成'), ('P2', '效果评测', '跑批 → 打分 → 归因'),
              ('P3', '知识更新', '补语料 / 改配置')]
@@ -34,7 +40,7 @@ SW, SH = 230, 70
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '数据流图（DFD）示例', '外部实体 → 处理过程 → 数据存储，箭头标数据流向；适合讲数据链路与治理')
+    s += frame(W, TITLE, SUBTITLE)
 
     for x, label, w in ((COL_E, '外部实体', EW), (COL_P, '处理过程', PW), (COL_S, '数据存储', SW)):
         s += text(x + w / 2, 130, label, 13, C['grey'], 'bold')
@@ -105,7 +111,7 @@ def build() -> str:
               f'fill="none" stroke="{C["orange"]}" stroke-width="1.8" marker-end="url(#arrowO)"/>\n')
         s += text(corridor + 8, (y1 + y2) / 2 + 4, label, 11, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：处理过程用编号（P1/P2）便于正文引用；数据存储只画与本流程相关的，不要照搬库表。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

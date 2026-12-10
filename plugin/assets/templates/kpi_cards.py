@@ -17,6 +17,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 620
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '指标卡片示例'
+SUBTITLE = '四个数字讲完一页效果；主数字最大，变化用小三角 + 颜色'
+NOTE = '说明：主数字不超过 6 个字符；变化百分比与主数字口径必须一致，脚注写清分母。'
 CARDS = [
     ('2-4 分准确率', '93.16%', '优化前 76.24%', '▲ +16.92pp', C['green']),
     ('1-4 分准确率', '97.18%', '优化前 91.40%', '▲ +5.78pp', C['green']),
@@ -27,7 +33,7 @@ CARDS = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '指标卡片示例', '四个数字讲完一页效果；主数字最大，变化用小三角 + 颜色')
+    s += frame(W, TITLE, SUBTITLE)
 
     gap, margin = 30, 60
     card_w = (W - margin * 2 - gap * (len(CARDS) - 1)) / len(CARDS)
@@ -41,7 +47,7 @@ def build() -> str:
         s += f'<line x1="{x + 24}" y1="392" x2="{x + card_w - 24}" y2="392" stroke="{C["line"]}"/>\n'
         s += text(x + card_w / 2, 428, delta, 15, color, 'bold')
 
-    s += footnote('说明：主数字不超过 6 个字符；变化百分比与主数字口径必须一致，脚注写清分母。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

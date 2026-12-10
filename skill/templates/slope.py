@@ -18,6 +18,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1400, 820
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '斜率图示例'
+SUBTITLE = '左改造前、右改造后，同一条线看一名指标的变化；线越陡，变化越大'
+NOTE = '说明：6 个监控指标，同批 200 条用例前后对比；绿/红是重点，其余灰色用于看整体位移。'
+
 # 名称, 改造前, 改造后（同口径，越高越好）
 ITEMS = [('问答准确率', 68.4, 78.2), ('检索命中率', 74.2, 81.5), ('文档覆盖率', 61.0, 72.8),
          ('评分一致性', 79.5, 80.1), ('响应时延达标', 74.0, 66.0), ('多轮稳定性', 58.5, 69.2)]
@@ -47,7 +53,7 @@ def spread(values, gap=20.0):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '斜率图示例', '左改造前、右改造后，同一条线看一名指标的变化；线越陡，变化越大')
+    s += frame(W, TITLE, SUBTITLE)
 
     deltas = [after - before for _, before, after in ITEMS]
     up_i = max(range(len(ITEMS)), key=lambda i: deltas[i])
@@ -105,8 +111,7 @@ def build() -> str:
         s += text(x + 16, 132, title, 13.5, color, 'bold', 'start')
         s += text(x + 16, 154, sub, 12, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：6 个监控指标，同批 200 条用例前后对比；绿/红是重点，'
-                  '其余灰色用于看整体位移。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

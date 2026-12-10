@@ -24,6 +24,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1560
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'API 契约示例'
+SUBTITLE = '一页写清：怎么调、返回什么、错了怎么办、哪些字段不能随便改'
+NOTE = '说明：错误码里"客户端该怎么做"比错误码本身更重要；破坏性变更必须提前一个版本写在这张图上。'
+
 CODE_HEAD, CODE_LINE = 40, 24
 ERR_ROW, ERR_GAP = 64, 10
 CHG_ROW = 34
@@ -98,8 +104,8 @@ def code_block(x, y, w, lines, title, accent):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'API 契约示例',
-               '一页写清：怎么调、返回什么、错了怎么办、哪些字段不能随便改')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 标题行：方法 + 路径 + 说明
     s += rect(X0, Y0 - 26, 116, 34, C['blue'], C['blue'], rx=6, sw=0)
@@ -150,8 +156,7 @@ def build() -> str:
         s += text(rx + RIGHT_W - 48, cy + 2, '兼容' if compatible else '破坏性', 10.5, color, 'bold')
         cy += CHG_ROW
 
-    s += footnote('说明：错误码里"客户端该怎么做"比错误码本身更重要；'
-                  '破坏性变更必须提前一个版本写在这张图上。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -14,6 +14,12 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1560, 860
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '鱼骨图示例'
+SUBTITLE = '主干是结果，斜骨是原因类别，细刺是具体原因；右侧箭头指向要解释的现象'
+NOTE = '说明：类别 4~6 个、每类原因 2~3 条；圆点表示影响权重（1~3），便于排优先级。'
 EFFECT = '低分答案占比偏高'
 CATEGORIES = [
     ('产品识别', [('型号未匹配', 3), ('别名不全', 2)]),
@@ -30,7 +36,7 @@ TICK_W, TICK_H = 78, 30           # 细刺长度
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '鱼骨图示例', '主干是结果，斜骨是原因类别，细刺是具体原因；右侧箭头指向要解释的现象')
+    s += frame(W, TITLE, SUBTITLE)
 
     # 主干 + 结果框
     s += (f'<line x1="{SPINE_X0}" y1="{SPINE_Y}" x2="{SPINE_X1}" y2="{SPINE_Y}" '
@@ -67,7 +73,7 @@ def build() -> str:
                 s += (f'<circle cx="{px - 16 - w * 11}" cy="{py + sign * 7}" r="3.2" '
                       f'fill="{C["orange"]}"/>\n')
 
-    s += footnote('说明：类别 4~6 个、每类原因 2~3 条；圆点表示影响权重（1~3），便于排优先级。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

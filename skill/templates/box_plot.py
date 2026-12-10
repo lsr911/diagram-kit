@@ -21,6 +21,11 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1400
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '延迟箱线图示例'
+NOTE = '说明：数值为示例；箱体是 P25~P75、竖线是中位数、须到 P95、圆点是 P99。'
 SLO = 2000                        # 毫秒
 
 # (服务名, P25, P50, P75, P95, P99)
@@ -51,7 +56,7 @@ def build() -> str:
         return PLOT_X0 + value / axis_max * PLOT_W
 
     s = svg_open(W, H)
-    s += frame(W, '延迟箱线图示例',
+    s += frame(W, TITLE,
                f'横条是分位区间、竖线是 SLO={SLO} ms；柱状图只给一个数，看不出尾延迟')
 
     # 刻度与网格
@@ -109,7 +114,7 @@ def build() -> str:
     s += text(84, ny + 44, '尾延迟（P99）与中位数（P50）差 5 倍以上时，优先查慢查询、冷缓存与重试风暴。',
               11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：数值为示例；箱体是 P25~P75、竖线是中位数、须到 P95、圆点是 P99。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

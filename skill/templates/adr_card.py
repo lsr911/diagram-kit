@@ -23,6 +23,8 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1460
 
+# ---- 固定文案：要出别的语言版本，只改下面几行（不影响布局）----
+# ---- chrome text: edit these lines to re-label the figure ----
 TITLE = 'ADR-014：向量库选型'
 STATUS = '已采纳'
 DATE = '2026-11-28'
@@ -38,6 +40,8 @@ OPTIONS = [
 DECISION = '选 Milvus 自建：唯一同时满足量级与 P95 的方案。'
 NEGATIVES = '代价：多一套有状态服务；需投入 1 人 2 周做备份与扩容演练。'
 REVISIT = '推翻条件：量级超过 1 亿，或运维人力不足 0.5 人时，重新评估托管方案。'
+NOTE = ('说明：一页一条决策；选项写"当时考虑过什么"，代价写"我们接受了什么"，'
+        '推翻条件写"什么变了就该重开"。')
 
 X0, Y0 = 70, 200
 CARD_W = 440
@@ -91,8 +95,7 @@ def build() -> str:
     s += text(X0 + 24, dy + 72, NEGATIVES, 12, C['dark'], 'normal', 'start')
     s += text(X0 + 24, dy + 100, REVISIT, 12, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：一页一条决策；选项写"当时考虑过什么"，代价写"我们接受了什么"，'
-                  '推翻条件写"什么变了就该重开"。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

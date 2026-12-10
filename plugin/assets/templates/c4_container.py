@@ -25,6 +25,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 700
 
+# ---- 固定文案：要出别的语言版本，只改这几行（不影响布局）----
+# ---- chrome text: edit these lines to re-label the figure ----
+TITLE = 'C4 Container 图示例 · {system}'
+SUBTITLE = '系统边界内是本次可部署的单元，边界外是角色与第三方服务；箭头标注调用协议'
+NOTE = '说明：容器 = 可独立部署/运行的最小单元，不是 Docker 容器；协议写在箭头上，第三方依赖画在边界外。'
+
 SYSTEM = '问答服务'
 
 # 系统内部单元：名称 -> (标题, 技术栈, x, y, 宽, 高)
@@ -69,8 +75,8 @@ def port(name: str, side: str, offset: float = 0) -> tuple[float, float]:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, f'C4 Container 图示例 · {SYSTEM}',
-               '系统边界内是本次可部署的单元，边界外是角色与第三方服务；箭头标注调用协议')
+    s += frame(W, TITLE.format(system=SYSTEM),
+               SUBTITLE)
 
     # 系统边界
     s += rect(360, 150, 780, 470, C['lighter'], C['blue'], rx=14, sw=1.6, dash='8 6')
@@ -97,8 +103,7 @@ def build() -> str:
     s += rect(1180, 122, 14, 14, C['orange_soft'], C['orange'], rx=3, sw=1.4)
     s += text(1202, 133, '外部系统 / 角色', 11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：容器 = 可独立部署/运行的最小单元，不是 Docker 容器；'
-                  '协议写在箭头上，第三方依赖画在边界外。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

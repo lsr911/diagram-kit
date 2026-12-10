@@ -14,6 +14,11 @@ from diagram_lib import C, frame, footnote, svg_close, svg_open, text, theme_fro
 theme_from_argv()
 
 W, H = 1300, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '矩形树图示例'
+SUBTITLE = '面积 = 占比，颜色 = 分组；比饼图更容易看清小份额，适合讲“用例分布”'
 ITEMS = [
     ('星河', 1248, C['blue']),
     ('磐石', 859, C['blue']),
@@ -51,7 +56,7 @@ def layout(items, x0, y0, x1, y1, horizontal=True):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '矩形树图示例', '面积 = 占比，颜色 = 分组；比饼图更容易看清小份额，适合讲“用例分布”')
+    s += frame(W, TITLE, SUBTITLE)
 
     total = sum(i[1] for i in ITEMS)
     for x, y, w, h, (name, value, color) in layout(ITEMS, X0, Y0, X1, Y1):

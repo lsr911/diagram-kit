@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1300, 900
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '飞轮 / 循环图示例'
+SUBTITLE = '六个环节首尾相接，中心是累积的资产；强调“越转越快”，不是单向流程'
+NOTE = '说明：步骤 3~6 个、每步四字以内；箭头方向必须首尾闭合，否则不是飞轮。'
 HUB = ('知识飞轮', '每转一圈，语料更准、答案更好')
 STEPS = [
     ('知识输入', '业务方登记文档', C['blue']),
@@ -32,7 +38,7 @@ NODE_R = 78
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '飞轮 / 循环图示例', '六个环节首尾相接，中心是累积的资产；强调“越转越快”，不是单向流程')
+    s += frame(W, TITLE, SUBTITLE)
 
     n = len(STEPS)
     pts = []
@@ -68,7 +74,7 @@ def build() -> str:
         s += text(x, y + 20, sub, 10.5, C['grey'])
         s += text(x, y - NODE_R - 14, f'{i + 1}', 12, color, 'bold')
 
-    s += footnote('说明：步骤 3~6 个、每步四字以内；箭头方向必须首尾闭合，否则不是飞轮。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 760
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '趋势折线图示例'
+SUBTITLE = '横轴时间、纵轴指标；两条线一起看“主指标升、辅助指标降”的配合关系'
+NOTE = '说明：纵轴不从 0 开始时必须在轴头注明；只给主系列标数值，避免两条线数字打架。'
 X = ['7 月', '8 月', '9 月', '10 月', '11 月', '12 月']
 SERIES = [
     ('问答准确率', [76.2, 78.5, 85.8, 91.4, 93.2, 94.0], C['blue'], True),
@@ -27,7 +33,7 @@ PLOT_X, PLOT_Y, PLOT_W, PLOT_H = 150, 180, 1180, 440
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '趋势折线图示例', '横轴时间、纵轴指标；两条线一起看“主指标升、辅助指标降”的配合关系')
+    s += frame(W, TITLE, SUBTITLE)
 
     def y_of(v):
         return PLOT_Y + PLOT_H - (v - Y_LO) / (Y_HI - Y_LO) * PLOT_H
@@ -59,7 +65,7 @@ def build() -> str:
         s += text(lx + 44, 129, name, 13, C['dark'], 'normal', 'start')
         lx += 250
 
-    s += footnote('说明：纵轴不从 0 开始时必须在轴头注明；只给主系列标数值，避免两条线数字打架。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

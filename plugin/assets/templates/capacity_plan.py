@@ -24,6 +24,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1500
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '容量规划曲线示例'
+NOTE = '说明：数值为示例；单节点安全承载必须来自压测，不要用理论 QPS。横轴是"可承载"而不是"当前流量"，因为扩容决策买的是上限。'
+
 NOW_QPS = 1800
 SLO_QPS = 900
 MARGIN = 0.3
@@ -58,7 +63,7 @@ def build() -> str:
         return PLOT_B - cost_k / cost_top * (PLOT_B - PLOT_T)
 
     s = svg_open(W, H)
-    s += frame(W, '容量规划曲线示例',
+    s += frame(W, TITLE,
                f'横轴是能扛多少 QPS、纵轴是月成本；竖线是当前峰值，推荐档位按留 {int(MARGIN * 100)}% 余量取')
 
     # 纵轴：月成本（千元）
@@ -146,8 +151,7 @@ def build() -> str:
               '成本随节点数近似线性，所以决策看的是"余量够不够"，不是"单价便宜"。',
               11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：数值为示例；单节点安全承载必须来自压测，不要用理论 QPS。'
-                  '横轴是"可承载"而不是"当前流量"，因为扩容决策买的是上限。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -18,6 +18,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 700
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '瀑布图示例'
+SUBTITLE = '起点 + 各贡献项 = 终点；虚线把上一段顶部连到下一段底部'
+NOTE = '说明：单段贡献 = 该项变化 × 该项权重；合计与实测值的尾差来自四舍五入，脚注里写明即可。'
 BASE = 76.24
 STEPS = [('星河', 3.42, '2-4 分 +17.0pt'),
          ('潮汐', 2.82, '+14.0pt'),
@@ -28,9 +34,9 @@ STEPS = [('星河', 3.42, '2-4 分 +17.0pt'),
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '瀑布图示例', '起点 + 各贡献项 = 终点；虚线把上一段顶部连到下一段底部')
+    s += frame(W, TITLE, SUBTITLE)
     s += waterfall(170, 170, 1150, 380, BASE, STEPS, lo=70, hi=100, bar_w=80, gap=190)
-    s += footnote('说明：单段贡献 = 该项变化 × 该项权重；合计与实测值的尾差来自四舍五入，脚注里写明即可。', W, H)
+    s += footnote(NOTE, W, H)
     s += text(60, 640, '', 12, C['grey'])
     s += svg_close()
     return s

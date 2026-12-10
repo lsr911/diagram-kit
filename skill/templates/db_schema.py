@@ -15,6 +15,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1500, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '数据库表结构示例'
+SUBTITLE = '比 ER 更细一层：字段类型、索引与约束；适合评审数据模型落地细节'
+NOTE = '说明：表 ≤ 3 张、每表字段 ≤ 7 行；完整 DDL 放附录，这里只讲“为什么这么设计”。'
 TW, HEAD_H, ROW_H = 420, 44, 30
 TABLES = [
     ('qa_session', [
@@ -40,7 +46,7 @@ NOTES = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '数据库表结构示例', '比 ER 更细一层：字段类型、索引与约束；适合评审数据模型落地细节')
+    s += frame(W, TITLE, SUBTITLE)
 
     x = 120
     for name, rows, color in TABLES:
@@ -68,7 +74,7 @@ def build() -> str:
         s += text(164, ny, note, 12, C['grey'], 'normal', 'start')
         ny += 30
 
-    s += footnote('说明：表 ≤ 3 张、每表字段 ≤ 7 行；完整 DDL 放附录，这里只讲“为什么这么设计”。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

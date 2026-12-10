@@ -17,6 +17,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1200, 900
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '雷达图示例'
+SUBTITLE = '同一组维度上比较两个方案的相对强弱（0–100）'
+NOTE = '说明：维度 4~7 个最佳；两个以上系列时只给最后一个标数值，避免重叠。'
 CX, CY, R = 600, 470, 280
 
 AXES = ['产品识别', '知识覆盖', '检索召回', '答案质量', '兜底能力', '稳定性']
@@ -34,7 +40,7 @@ def point(i: int, value: float):
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '雷达图示例', '同一组维度上比较两个方案的相对强弱（0–100）')
+    s += frame(W, TITLE, SUBTITLE)
     s += legend(760, 108, [(name, color) for name, _, color, _ in SERIES], gap=170)
 
     # 网格环
@@ -74,7 +80,7 @@ def build() -> str:
                     anchor = 'end'
                 s += text(tx, ty + 4, f'{v}', 12, color, 'bold', anchor)
 
-    s += footnote('说明：维度 4~7 个最佳；两个以上系列时只给最后一个标数值，避免重叠。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

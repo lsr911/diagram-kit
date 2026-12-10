@@ -25,6 +25,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1500
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '数据血缘示例'
+SUBTITLE = '改上游一张表，右边哪些看板会跟着变？红色链路就是影响面'
+NOTE = '说明：节点名用真实表名更省沟通成本；红色只画"本次改动"的那条链路，其余保持灰线，避免整张图都在喊。'
+
 # 每层：层名 + 节点（第一个是"源头"，如改了它，右边的红色链路都会受影响）
 LAYERS = [
     ('源系统', ['订单库 ods_order', '用户库 ods_user']),
@@ -68,8 +74,8 @@ def node_rect(col: int, idx: int) -> tuple[float, float]:
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '数据血缘示例',
-               '改上游一张表，右边哪些看板会跟着变？红色链路就是影响面')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 层标题：紧贴本列的块顶，不画多余的竖线
     for col, (layer, _nodes) in enumerate(LAYERS):
@@ -116,8 +122,7 @@ def build() -> str:
               f'上线前先跑一遍这 {apps} 个应用的口径校验，再动上游字段。',
               11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：节点名用真实表名更省沟通成本；红色只画"本次改动"的那条链路，'
-                  '其余保持灰线，避免整张图都在喊。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

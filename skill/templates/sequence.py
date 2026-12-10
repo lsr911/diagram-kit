@@ -17,6 +17,12 @@ from diagram_lib import theme_from_argv as _theme_from_argv  # noqa: E402
 _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1720, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '链路时序示例'
+SUBTITLE = '左侧时间轴 + 步骤卡，右侧放问题与影响面说明'
+NOTE = '说明：时间以“第一步发起”为 0 点；一句话只讲一个因果，细节进正文。'
 STEPS = [
     ('0s', '客户端 → 服务', '① 发起请求', '建立会话、发送问题', C['blue']),
     ('+25s', '服务 → 外部', '② 外部检索返回', '命中知识后返回正文', C['blue']),
@@ -34,7 +40,7 @@ CALLOUTS = [
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '链路时序示例', '左侧时间轴 + 步骤卡，右侧放问题与影响面说明')
+    s += frame(W, TITLE, SUBTITLE)
 
     y = 160
     for i, (t, actor, title, desc, color) in enumerate(STEPS):
@@ -54,7 +60,7 @@ def build() -> str:
         s += callout(1290, cy, 380, 150, title, lines, fill, stroke, 14.5, 12)
         cy += 170
 
-    s += footnote('说明：时间以“第一步发起”为 0 点；一句话只讲一个因果，细节进正文。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

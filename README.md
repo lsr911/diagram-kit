@@ -45,9 +45,16 @@ A quick honest map of what is translated, so you know what you are getting:
 | `SKILL.md`, `docs/map.html`, `docs/intro.zh-CN.md` | Chinese |
 
 So: you can describe the figure you want in English, the agent can pick the
-right template, and your English data renders correctly. What you *cannot* do
-yet is get an English title/footnote without editing the template — that is a
-three-line edit (`frame(...)` and `footnote(...)` near the top), no layout work.
+right template, and your English data renders correctly. For an English
+title/footnote, edit the three constants at the top of the template you copied —
+`TITLE`, `SUBTITLE`, `NOTE`. They are plain strings, so nothing moves:
+
+```python
+TITLE = 'RAG / LLM pipeline'
+SUBTITLE = 'offline ingest and online answering'
+NOTE = 'Note: sample values; tune to your corpus and SLA.'
+```
+
 Full comparison in [`skill/SKILL.en.md`](skill/SKILL.en.md) §6.
 
 ## Three ways to use it

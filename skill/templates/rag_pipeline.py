@@ -23,6 +23,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1700, 700
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'RAG / LLM 链路图示例'
+SUBTITLE = '上排离线入库、下排在线问答；每张卡两行——第一行参数，第二行失败兜底'
+NOTE = '说明：参数为示例值，按自己的语料与 SLA 调；离线与在线分两条泳道，箭头只表示数据流向，不表示耗时。'
+
 # 名称, [参数, 兜底]
 OFFLINE = [
     ('文档接入', ['PDF / Word / Markdown', '解析失败 → 死信队列']),
@@ -46,8 +52,8 @@ Y_OFF, Y_ON = 210, 500
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'RAG / LLM 链路图示例',
-               '上排离线入库、下排在线问答；每张卡两行——第一行参数，第二行失败兜底')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 泳道标题
     s += text(X0, Y_OFF - 26, '离线入库（每日 02:00 增量）', 14, C['dark'], 'bold', 'start')
@@ -94,8 +100,7 @@ def build() -> str:
     s += text(note_x + 16, Y_OFF + 74, '空召回转人工，', 11, C['grey'], 'normal', 'start')
     s += text(note_x + 16, Y_OFF + 94, '超时走模板答复。', 11, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：参数为示例值，按自己的语料与 SLA 调；离线与在线分两条泳道，'
-                  '箭头只表示数据流向，不表示耗时。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -24,6 +24,11 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W = 1500
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '一致性哈希示例'
+NOTE = '说明：角度为示例位置；真实实现每个物理节点会挂 100+ 个虚拟节点来均衡负载。'
+
 NODES = [
     ('node-A', 20, C['blue']),
     ('node-B', 120, C['green']),
@@ -75,7 +80,7 @@ def build() -> str:
     moved = sum(1 for _k, d in KEYS if owner(d, ring_nodes) != owner(d, base_nodes))
 
     s = svg_open(W, H)
-    s += frame(W, '一致性哈希示例',
+    s += frame(W, TITLE,
                f'顺时针找第一个节点；加一个节点后，只有 {moved}/{len(KEYS)} 个示例键换了归属')
 
     # 环
@@ -147,7 +152,7 @@ def build() -> str:
                                      '这就是不用全量重刷的原因。', 11.5, C['grey'], 'normal', 'start')
     s += text(TABLE_X + 4, cy2 + 78, '代价：节点分布靠虚拟节点打散，否则容易倾斜。', 11.5, C['grey'], 'normal', 'start')
 
-    s += footnote('说明：角度为示例位置；真实实现每个物理节点会挂 100+ 个虚拟节点来均衡负载。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

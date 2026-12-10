@@ -23,6 +23,12 @@ _ACTIVE_THEME, _ = _theme_from_argv()
 
 W, H = 1500, 800
 
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = 'WBS 工作分解结构示例'
+SUBTITLE = '目标 → 阶段 → 工作包（带人天）；工作包要能直接排期，再往下拆就该进任务系统了'
+NOTE = '说明：工作包 2~8 人天最合适；超过 10 人天继续拆，低于 1 人天就并到相邻工作包。'
+
 ROOT = '问答系统重构'
 GOAL = '目标：准确率 68% → 80%，P95 ≤ 3.5s'
 
@@ -42,8 +48,8 @@ ELBOW_Y = 230
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, 'WBS 工作分解结构示例',
-               '目标 → 阶段 → 工作包（带人天）；工作包要能直接排期，再往下拆就该进任务系统了')
+    s += frame(W, TITLE,
+               SUBTITLE)
 
     # 目标
     root_x = (W - ROOT_W) / 2
@@ -88,7 +94,7 @@ def build() -> str:
               14, C['dark'], 'bold')
     s += rect(W / 2 - 220, 676, 440, 2, C['line'], C['line'], rx=1, sw=0)
 
-    s += footnote('说明：工作包 2~8 人天最合适；超过 10 人天继续拆，低于 1 人天就并到相邻工作包。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 

@@ -16,6 +16,12 @@ theme_from_argv()
 CARD = C['card']
 
 W, H = 1300, 820
+
+# ---- 固定文案：要出别的语言版本，只改这三行（不影响布局）----
+# ---- chrome text: edit these three lines to re-label the figure ----
+TITLE = '风险矩阵示例'
+SUBTITLE = '横轴概率、纵轴影响；右上角优先处理，左下角可接受并观察'
+NOTE = '说明：等级 = 影响 × 概率；同一格出现多个风险时纵向排开，编号与正文风险清单对应。'
 RISKS = [
     ('R1', '语料更新滞后', 3, 3, 'H'),
     ('R2', '产品识别误判', 3, 2, 'H'),
@@ -31,7 +37,7 @@ LEVEL_COLOR = {'H': C['red'], 'M': C['orange'], 'L': C['green']}
 
 def build() -> str:
     s = svg_open(W, H)
-    s += frame(W, '风险矩阵示例', '横轴概率、纵轴影响；右上角优先处理，左下角可接受并观察')
+    s += frame(W, TITLE, SUBTITLE)
 
     cell_w, cell_h = GRID_W / 3, GRID_H / 3
     # 背景色块
@@ -77,7 +83,7 @@ def build() -> str:
         s += f'<rect x="{lx}" y="{200 + i * 40}" width="18" height="14" fill="{color}"/>\n'
         s += text(lx + 26, 212 + i * 40, label, 12.5, C['dark'], 'normal', 'start')
 
-    s += footnote('说明：等级 = 影响 × 概率；同一格出现多个风险时纵向排开，编号与正文风险清单对应。', W, H)
+    s += footnote(NOTE, W, H)
     s += svg_close()
     return s
 
