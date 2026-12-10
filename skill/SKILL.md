@@ -151,6 +151,7 @@ diagram-kit/
 | 占比（环形，带焦点） | `donut.py` | 单色阶 + 一个语义焦点色；中心放总量 |
 | 组织架构图 | `org_chart.py` | 汇报线 + 部门职责 |
 | 看板（Kanban） | `kanban.py` | 列 = 状态，WIP 上限与阻塞 |
+| 值班排班（谁主谁备） | `oncall_roster.py` | 月历网格，主/备双人 + 周一切接点 |
 | 用户旅程图 | `user_journey.py` | 阶段 × 行为/触点/情绪/痛点 |
 | 架构演进对比 | `architecture_delta.py` | Before/After 双拓扑 + 变更清单 |
 | 服务蓝图 | `service_blueprint.py` | 可见线 + 前台/后台/支撑 |

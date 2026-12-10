@@ -34,6 +34,7 @@ const DESCRIPTIONS = {
   flywheel: '飞轮 / 循环图',
   user_journey: '用户旅程图（阶段 × 情绪）',
   kanban: '看板（WIP 限制 / 阻塞）',
+  oncall_roster: '值班表（按月网格，主/备双人 + 周一切换）',
   flowchart: '通用流程图（起止 + 处理 + 判定菱形分支）',
   test_pyramid: '测试金字塔（分层策略 + 用例占比与耗时）',
   agent_loop: 'Agent 循环图（ReAct：规划 → 调工具 → 观察 → 评估 + 硬预算）',
